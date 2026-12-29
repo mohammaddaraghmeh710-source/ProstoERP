@@ -57,7 +57,7 @@ Namespace My
         <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.ConnectionString),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("Data Source=WS-121\SA;Initial Catalog=Prosto_ERP;User ID=sa;Password=REPLACE_WITH_LOCAL_SECRET")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("Server=YOUR_SERVER;Database=YOUR_DATABASE;Integrated Security=True;")>  _
         Public ReadOnly Property Prosto_ERPConnectionString() As String
             Get
                 Return CType(Me("Prosto_ERPConnectionString"),String)
@@ -67,7 +67,7 @@ Namespace My
         <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.ConnectionString),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("Data Source=WS-174;Initial Catalog=Prosto_ERP;User ID=sa;Password=REPLACE_WITH_LOCAL_SECRET")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("Server=YOUR_SERVER;Database=YOUR_DATABASE;Integrated Security=True;")>  _
         Public ReadOnly Property Prosto_ERPConnectionString1() As String
             Get
                 Return CType(Me("Prosto_ERPConnectionString1"),String)
@@ -77,7 +77,7 @@ Namespace My
         <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.ConnectionString),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("Data Source=WS-174;Initial Catalog=Prosto_ERP_Empty;User ID=sa;Password=REPLACE_WITH_LOCAL_SECRET")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("Server=YOUR_SERVER;Database=YOUR_DATABASE;Integrated Security=True;")>  _
         Public ReadOnly Property Prosto_ERP_EmptyConnectionString() As String
             Get
                 Return CType(Me("Prosto_ERP_EmptyConnectionString"),String)
@@ -87,7 +87,7 @@ Namespace My
         <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.ConnectionString),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("Data Source=WS-174;Initial Catalog=Prosto_Live;User ID=sa;Password=REPLACE_WITH_LOCAL_SECRET")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("Server=YOUR_SERVER;Database=YOUR_DATABASE;Integrated Security=True;")>  _
         Public ReadOnly Property Prosto_LiveConnectionString() As String
             Get
                 Return CType(Me("Prosto_LiveConnectionString"),String)
@@ -97,8 +97,7 @@ Namespace My
         <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.ConnectionString),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("Data Source=WS-174;Initial Catalog=Prosto_ERP;Persist Security Info=True;User ID="& _ 
-            "sa;Password=REPLACE_WITH_LOCAL_SECRET")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("Server=YOUR_SERVER;Database=YOUR_DATABASE;Integrated Security=True;")>  _
         Public ReadOnly Property Prosto_ERPConnectionString2() As String
             Get
                 Return CType(Me("Prosto_ERPConnectionString2"),String)

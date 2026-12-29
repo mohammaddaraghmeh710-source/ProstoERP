@@ -4,6 +4,7 @@
     <add connectionString="Server=YOUR_SERVER;Database=YOUR_DATABASE;Integrated Security=True;" providerName="System.Data.SqlClient" name="Prosto_ERP_ConnectionConnection" />
   </connectionStrings>
   <appSettings>
+    <add key="ValidationSettings:UnobtrusiveValidationMode" value="None" />
     <add key="LegacySmtp.Username" value="REPLACE_WITH_LOCAL_VALUE" />
     <add key="LegacySmtp.Password" value="REPLACE_WITH_LOCAL_VALUE" />
     <add key="PasswordReset.ApiBaseUrl" value="REPLACE_WITH_LOCAL_VALUE" />
@@ -63,6 +64,7 @@
     </httpCompression>
     <validation validateIntegratedModeConfiguration="false" />
     <modules>
+      <add name="CustomerPortalScope" type="CRM.CustomerPortalScope, CRM" preCondition="managedHandler" />
       <remove name="webDAV" />
       <remove name="ScriptModule" />
       <add name="ScriptModule" preCondition="managedHandler" type="System.Web.Handlers.ScriptModule, System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31BF3856AD364E35" />
@@ -191,5 +193,21 @@
         </requestFiltering>
       </security>
     </system.webServer>
+  </location>
+  <location path="Modules/ContentManagementAjax.aspx">
+    <system.web><httpRuntime maxRequestLength="53248" executionTimeout="120" /></system.web>
+    <system.webServer><security><requestFiltering><requestLimits maxAllowedContentLength="54525952" /></requestFiltering></security></system.webServer>
+  </location>
+  <location path="Modules/Information_Pages/Edit.aspx">
+    <system.web><httpRuntime maxRequestLength="53248" executionTimeout="120" /></system.web>
+    <system.webServer><security><requestFiltering><requestLimits maxAllowedContentLength="54525952" /></requestFiltering></security></system.webServer>
+  </location>
+  <location path="Modules/Employees/Requests/Data.aspx"><system.web><httpRuntime maxRequestLength="11264" executionTimeout="120" /></system.web><system.webServer><security><requestFiltering><requestLimits maxAllowedContentLength="11534336" /></requestFiltering></security></system.webServer></location>
+  <location path="Modules/Academy/Learning.ashx">
+    <system.web><httpRuntime maxRequestLength="525312" executionTimeout="900" /></system.web>
+    <system.webServer><security><requestFiltering><requestLimits maxAllowedContentLength="537919488" /></requestFiltering></security></system.webServer>
+  </location>
+  <location path="FileManager/Academy">
+    <system.webServer><security><requestFiltering><fileExtensions allowUnlisted="false"><clear /></fileExtensions></requestFiltering></security></system.webServer>
   </location>
 </configuration>

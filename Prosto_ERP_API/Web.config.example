@@ -1,6 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <appSettings>
+    <add key="CircularNotifications.Enabled" value="false" />
+    <add key="CircularNotifications.PortalBaseUrl" value="http://localhost:52219/" />
     <add key="PasswordReset.HashKey" value="REPLACE_WITH_LOCAL_VALUE" />
     <add key="MobileApi.AllowHttp" value="true" />
     <add key="webpages:Version" value="3.0.0.0" />
@@ -41,7 +43,7 @@
       </dependentAssembly>
       <dependentAssembly>
         <assemblyIdentity name="Newtonsoft.Json" culture="neutral" publicKeyToken="30ad4fe6b2a6aeed" />
-        <bindingRedirect oldVersion="0.0.0.0-12.0.0.0" newVersion="12.0.0.0" />
+        <bindingRedirect oldVersion="0.0.0.0-13.0.0.0" newVersion="13.0.0.0" />
       </dependentAssembly>
       <dependentAssembly>
         <assemblyIdentity name="System.Web.Optimization" publicKeyToken="31bf3856ad364e35" />

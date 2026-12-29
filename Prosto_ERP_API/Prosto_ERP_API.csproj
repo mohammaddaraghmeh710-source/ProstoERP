@@ -47,7 +47,8 @@
   <ItemGroup>
     <Reference Include="Encryptor, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\Encryptor.dll</HintPath>
+      <HintPath>..\lib\Encryptor.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="MailKit">
       <HintPath>..\packages\MailKit.4.17.0\lib\net48\MailKit.dll</HintPath>
@@ -228,7 +229,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Areas\HelpPage\HelpPage.css" />
-    <Content Include="bin\Encryptor.dll" />
     <Content Include="Content\bootstrap-theme.css" />
     <Content Include="Content\bootstrap-theme.min.css" />
     <Content Include="Content\bootstrap.css" />

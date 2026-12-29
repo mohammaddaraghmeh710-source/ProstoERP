@@ -1,21 +1,35 @@
 # ProstoERP
 
-ASP.NET ERP solution. Open `ERP_Prosto.sln` in Visual Studio and restore NuGet packages before building.
+## Start on another Windows development machine
+
+1. Install Visual Studio with ASP.NET and web development, IIS Express, .NET Framework 4.7.2 and 4.8 targeting packs, and a compatible SQL Server instance.
+2. Restore the separately supplied SQL Server backup (.bak). Give the Windows account running IIS Express access to the restored database. Do not rerun all scripts under Database on a restored database.
+3. In a fresh checkout, run this PowerShell command in the folder containing ERP_Prosto.sln. Substitute the SQL instance and restored database name.
+
+    `./Setup-Local.ps1 -Server '.\SQLEXPRESS' -Database 'Prosto_Live'`
+
+4. Open ERP_Prosto.sln in Visual Studio, restore NuGet packages, then build the solution. Alternatively use Developer PowerShell for Visual Studio:
+
+    ```powershell
+    MSBuild.exe ERP_Prosto.sln /t:Restore /p:RestorePackagesConfig=true
+    MSBuild.exe ERP_Prosto.sln /t:Build /p:Configuration=Debug
+    ```
+
+5. Start both Portal (http://localhost:52219/) and Prosto_ERP_API (http://localhost:3001/) using IIS Express.
 
 ## Local configuration
 
-Copy these example files before building or running, then supply your local configuration:
+Setup-Local.ps1 uses Windows authentication and generates six ignored files from the matching .example templates. It stops if any of these files exist. On a configured workstation, compare existing files with the templates manually and keep local credentials private.
 
-- `Portal/Web.config.example` to `Portal/Web.config`
-- `Prosto_ERP_API/Web.config.example` to `Prosto_ERP_API/Web.config`
-- `Prosto_ERP_ClassLibrary/app.config.example` to `Prosto_ERP_ClassLibrary/app.config`
+- Portal/Web.config
+- Prosto_ERP_API/Web.config
+- Prosto_ERP_API/Authentication/AuthenticationAttribute.cs
+- Prosto_ERP_ClassLibrary/app.config
+- Prosto_ERP_ClassLibrary/My Project/Settings.settings
+- Prosto_ERP_ClassLibrary/My Project/Settings.Designer.vb
 
-Set database connections, integration credentials, PasswordReset.HashKey, URLs, and storage paths for your environment. Local configurations, build outputs, downloaded packages, and the BioTime integration test containing local database credentials are excluded from Git.
+The script generates credentials for local portal-to-API calls and a new password-reset key. Existing password reset links may not work with this key. Configure email, Microsoft sign-in and external clients separately if needed. Circular email notifications default to off.
 
-Database scripts and test tools are in `Database/`. Review each module's README before running them against a database.
+Files stored on disk under Portal/FileManager or Portal/App_Data are separate from the database backup. Their contents are not included in this handoff. Existing media and attachment links may therefore be unavailable. Retain folder protection settings and grant the application write access only where needed. The setup script creates the local HRRequests access guard.
 
-## Additional local templates
-
-Some source, test, and documentation files also contained local credentials. Their originals remain on the original workstation and are ignored; sanitized `.example` versions are published instead. On a fresh clone, copy each `*.example` file to the same path with the `.example` suffix removed and replace the placeholders with your environment values before building. This includes `AuthenticationAttribute.cs` and `My Project/Settings.Designer.vb`. Do not commit the restored local files.
-
-Runtime attachments under Portal/App_Data and Portal/FileManager, and the local employee allocation CSV, are excluded. Recreate storage folders with the permissions required by your deployment.
+Keep backups, generated local files, build outputs and employee data out of Git. Review module-specific documentation in Database before applying any subsequent migrations.

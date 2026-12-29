@@ -75,10 +75,6 @@
       <HintPath>..\packages\AjaxControlToolkit.17.1.1.0\lib\net40\AjaxControlToolkit.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="CKEditor.NET, Version=3.5.3.0, Culture=neutral, PublicKeyToken=e379cdf2f8354999, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\CKEditor.NET.dll</HintPath>
-    </Reference>
     <Reference Include="ClosedXML, Version=0.80.0.0, Culture=neutral, PublicKeyToken=fd1eb21b62ae805b, processorArchitecture=MSIL">
       <HintPath>..\packages\ClosedXML.0.80.1\lib\net40-client\ClosedXML.dll</HintPath>
       <Private>True</Private>
@@ -87,16 +83,10 @@
       <HintPath>..\packages\DocumentFormat.OpenXml.2.5\lib\DocumentFormat.OpenXml.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="EchoSupportTasksClassLibrary">
-      <HintPath>..\EchoSupportTasksClassLibrary\bin\Debug\EchoSupportTasksClassLibrary.dll</HintPath>
-    </Reference>
     <Reference Include="Encryptor, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\Encryptor.dll</HintPath>
-    </Reference>
-    <Reference Include="itextsharp, Version=5.0.5.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\itextsharp.dll</HintPath>
+      <HintPath>..\lib\Encryptor.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
@@ -1383,16 +1373,6 @@
     <Content Include="assets\vendor\libs\toastr\toastr.js" />
     <Content Include="assets\vendor\libs\typeahead-js\typeahead.css" />
     <Content Include="assets\vendor\libs\typeahead-js\typeahead.js" />
-    <Content Include="bin\AjaxControlToolkit.dll" />
-    <Content Include="bin\CKEditor.NET.dll" />
-    <Content Include="bin\ClosedXML.dll" />
-    <Content Include="bin\DocumentFormat.OpenXml.dll" />
-    <Content Include="bin\EchoSupportTasksClassLibrary.dll" />
-    <Content Include="bin\Encryptor.dll" />
-    <Content Include="bin\Newtonsoft.Json.dll" />
-    <Content Include="bin\RestClient.Net.Abstractions.dll" />
-    <Content Include="bin\RestClient.Net.dll" />
-    <Content Include="bin\RestSharp.dll" />
     <Content Include="ckeditor\adapters\adapters\jquery.js" />
     <Content Include="ckeditor\adapters\build-config.js" />
     <Content Include="ckeditor\adapters\ckeditor.js" />
@@ -2580,7 +2560,6 @@
     <Content Include="ckeditor\samples\toolbarconfigurator\font\fontello.woff" />
     <Content Include="ckeditor\samples\toolbarconfigurator\lib\codemirror\LICENSE" />
     <Content Include="ckeditor\skins\moono-lisa\readme.md" />
-    <Content Include="bin\vs5AAD.tmp" />
     <Content Include="assets\json\invoice-list.json" />
     <Content Include="assets\json\jstree-data.json" />
     <Content Include="assets\json\locales\de.json" />
