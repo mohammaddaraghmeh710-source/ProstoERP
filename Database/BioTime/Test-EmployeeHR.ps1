@@ -40,6 +40,14 @@ try{
  INSERT dbo.UsersMembers VALUES(1,1,1,N'Admin',1,1,1,0),(10,4,5,N'Owner',1,1,1,0),(20,4,5,N'Other tenant',2,2,1,0),(30,4,30,N'Inactive',1,1,0,0),(40,7,40,N'Retired',1,1,1,0);
  INSERT dbo.AttendanceIntegrationSettings VALUES(1,N'https://synthetic.example.test/',0x01,0x02,0);
 '@)
+ [void](Query $test.ConnectionString 'ALTER TABLE dbo.AttendanceIntegrationSettings ADD Version rowversion')
+ $adminSql=[regex]::Match($helper,'(?s)Const sql As String = "(SELECT b.ID AS Brand_ID.*?)"').Groups[1].Value
+ if(!$adminSql){throw 'Admin HR context query not found.'}
+ function AdminContext([int]$actor,[int]$brand){return ,(Query $test.ConnectionString ("DECLARE @Actor int=$actor,@Brand int=$brand;"+$adminSql))}
+ Check ((AdminContext 1 1).Rows.Count -eq 1) 'Current administrator can read brand HR catalog settings'
+ Check ((AdminContext 10 1).Rows.Count -eq 0) 'Employee cannot read HR catalog settings'
+ Check ((AdminContext 30 1).Rows.Count -eq 0) 'Inactive actor cannot read HR catalog settings'
+ Check ((AdminContext 1 999).Rows.Count -eq 0) 'Unknown HR catalog brand rejected'
  $row=Context 10 10
  Check ($row.Rows.Count -eq 1 -and $row.Rows[0].Employee_Number -eq 5 -and $row.Rows[0].Brand_ID -eq 1) 'Owner resolves own API routing identity'
  Check ($row.Rows[0].HrUrl -eq 'https://synthetic.example.test/' -and $row.Columns.Count -eq 6 -and !$row.Columns.Contains('FullName_Ar') -and !$row.Columns.Contains('BrandName')) 'Context returns routing/settings only, no display fields'
@@ -51,6 +59,7 @@ try{
  Check ((Context 1 10).Rows.Count -eq 0) 'Ambiguous employee number within brand rejected'
  [void](Query $test.ConnectionString 'UPDATE dbo.UsersMembers SET IsActive=0 WHERE ID=11; UPDATE dbo.Brands SET IsActive=0 WHERE ID=1')
  Check ((Context 1 10).Rows.Count -eq 0) 'Inactive target brand rejected'
+ Check ((AdminContext 1 1).Rows.Count -eq 0) 'Inactive HR catalog brand rejected'
  [void](Query $test.ConnectionString 'UPDATE dbo.Brands SET IsActive=1 WHERE ID=1; UPDATE dbo.UsersMembers SET IsDeleted=1 WHERE ID=10')
  Check ((Context 1 10).Rows.Count -eq 0) 'Deleted target rejected'
 }finally{

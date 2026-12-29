@@ -33,6 +33,8 @@ Public Class EditInformationPage
             item.Selected = CBool(customer("IsSelected")) : lstCustomers.Items.Add(item)
         Next
         lblVersion.Text = "صفحة جديدة"
+        btnSave.Text = If(PageID = 0, "حفظ الصفحة", "حفظ التعديلات")
+        ddlStatus.SelectedValue = "1"
         If PageID = 0 Then Return
         Dim data = InformationPagesData.Query("dbo.Select_Information_Page", InformationPagesData.P("@Actor", SqlDbType.Int, Actor), InformationPagesData.P("@ID", SqlDbType.Int, PageID), InformationPagesData.P("@Admin", SqlDbType.Bit, True))
         Dim row = data.Rows(0)
@@ -89,8 +91,8 @@ Public Class EditInformationPage
                 InformationPagesData.P("@TitleEn", SqlDbType.NVarChar, InformationPagesData.RequiredText(txtTitleEn.Text, 250, "العنوان الإنجليزي"), 250),
                 InformationPagesData.P("@SummaryAr", SqlDbType.NVarChar, InformationPagesData.RequiredText(txtSummaryAr.Text, 2000, "الملخص العربي"), 2000),
                 InformationPagesData.P("@SummaryEn", SqlDbType.NVarChar, InformationPagesData.RequiredText(txtSummaryEn.Text, 2000, "الملخص الإنجليزي"), 2000),
-                InformationPagesData.P("@DetailsAr", SqlDbType.NVarChar, InformationPagesData.CleanHtml(txtDetailsAr.Text), -1),
-                InformationPagesData.P("@DetailsEn", SqlDbType.NVarChar, InformationPagesData.CleanHtml(txtDetailsEn.Text), -1),
+                InformationPagesData.P("@DetailsAr", SqlDbType.NVarChar, InformationPagesData.CleanInformationHtml(txtDetailsAr.Text), -1),
+                InformationPagesData.P("@DetailsEn", SqlDbType.NVarChar, InformationPagesData.CleanInformationHtml(txtDetailsEn.Text), -1),
                 InformationPagesData.P("@Order", SqlDbType.Int, order), InformationPagesData.P("@Published", SqlDbType.Bit, ddlStatus.SelectedValue = "1"),
                 InformationPagesData.P("@Mode", SqlDbType.VarChar, ddlMode.SelectedValue, 10),
                 InformationPagesData.P("@StartUtc", SqlDbType.DateTime2, startUtc), InformationPagesData.P("@EndUtc", SqlDbType.DateTime2, endUtc),

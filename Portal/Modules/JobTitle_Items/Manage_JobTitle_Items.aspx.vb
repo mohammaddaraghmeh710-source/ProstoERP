@@ -132,14 +132,14 @@ Public Class Manage_JobTitle_Items
     End Sub
 
     Private Sub FillMaintenanceCompanies()
-        Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
-            Dim data = db.Select_Maintenance_Companies_All().Where(Function(x) x.IsDeleted = 0).ToList()
-            ddlMaintenanceCompany.DataSource = data
-            ddlMaintenanceCompany.DataTextField = "Title_Ar"
-            ddlMaintenanceCompany.DataValueField = "ID"
-            ddlMaintenanceCompany.DataBind()
-        End Using
-        ddlMaintenanceCompany.Items.Insert(0, New ListItem("الكل", ""))
+        ddlMaintenanceCompany.Items.Clear()
+        For Each row As System.Data.DataRow In CRMData.Query("dbo.CRM_Maintenance_Options",CRMData.P("@Actor_ID",System.Data.SqlDbType.Int,SessionManager.GetInstance.Users.UserID),CRMData.P("@Include_Unavailable",System.Data.SqlDbType.Bit,True)).Rows
+            Dim item As New ListItem(Convert.ToString(row("Name_AR")),Convert.ToString(row("ID")))
+            item.Attributes("data-brand-ids")=Convert.ToString(row("Brand_IDs"))
+            item.Attributes("data-available")=If(CBool(row("Is_Available")),"1","0")
+            ddlMaintenanceCompany.Items.Add(item)
+        Next
+        ddlMaintenanceCompany.Items.Insert(0,New ListItem("جميع عملاء الصيانة",""))
     End Sub
 
     Private Sub FillItemTypes()
@@ -307,7 +307,13 @@ Public Class Manage_JobTitle_Items
         ElseIf e.CommandName = "DeleteItem" Then
             Dim id As Integer = CInt(e.CommandArgument)
             Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
-                db.Update_JobTitle_Items_IsDeleted_ByID(id, 1, SessionManager.GetInstance.Users.UserID)
+                Using changes As New AdminRecords(Me,db)
+                    If Not changes.CanDelete(ID) Then Return
+                    db.Update_JobTitle_Items_IsDeleted_ByID(id, 1, SessionManager.GetInstance.Users.UserID)
+                    changes.Record(ID,"delete")
+                    changes.Commit()
+                    ScriptManager.RegisterStartupScript(Me,Me.GetType(),"deleted","SystemAdministration.notice('تم حذف السجل بنجاح.');",True)
+                End Using
             End Using
             BindData()
 
@@ -316,4 +322,15 @@ Public Class Manage_JobTitle_Items
 
 #End Region
 
+    Protected Sub MaintenanceMetadata(sender As Object,e As EventArgs) Handles Me.PreRender
+        If SessionManager.GetInstance.Users Is Nothing Then Return
+        Dim lookup=CRMData.Query("dbo.CRM_Maintenance_Options",CRMData.P("@Actor_ID",System.Data.SqlDbType.Int,SessionManager.GetInstance.Users.UserID),CRMData.P("@Include_Unavailable",System.Data.SqlDbType.Bit,True))
+        For Each item As ListItem In ddlMaintenanceCompany.Items
+            For Each row As System.Data.DataRow In lookup.Rows
+                If item.Value<>Convert.ToString(row("ID")) Then Continue For
+                item.Attributes("data-brand-ids")=Convert.ToString(row("Brand_IDs"))
+                item.Attributes("data-available")=If(CBool(row("Is_Available")),"1","0")
+            Next
+        Next
+    End Sub
 End Class

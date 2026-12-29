@@ -6,7 +6,7 @@ $cn=[Data.SqlClient.SqlConnection]::new([string]($config.configuration.connectio
 try {
  $cn.Open(); $tx=$cn.BeginTransaction()
  try {
-  foreach($file in @('001_Schema.sql','003_Access_Restore_Schema.sql','005_Brand_Access_Schema.sql','006_Brand_Access_Procedures.sql','004_Access_Restore_Procedures.sql','002_Procedures.sql','007_Audience_Schema.sql','008_Audience_Procedures.sql')) {
+  foreach($file in @('001_Schema.sql','003_Access_Restore_Schema.sql','005_Brand_Access_Schema.sql','006_Brand_Access_Procedures.sql','004_Access_Restore_Procedures.sql','002_Procedures.sql','007_Audience_Schema.sql','008_Audience_Procedures.sql','009_Unlimited_Details.sql')) {
    foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot $file)),'(?im)^\s*GO\s*$')) {
     if([string]::IsNullOrWhiteSpace($batch)){continue}
     $cmd=$cn.CreateCommand();$cmd.Transaction=$tx;$cmd.CommandText=$batch

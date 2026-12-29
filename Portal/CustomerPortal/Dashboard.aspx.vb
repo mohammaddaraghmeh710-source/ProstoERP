@@ -22,16 +22,11 @@ Public Class CustomerDashboard
     Protected Sub Page_Load(sender As Object, e As EventArgs) Handles Me.Load
         If Not IsPostBack Then
             LogRead("dashboard-view")
-            Dim requestedCircular = Request.Unvalidated.QueryString("circular")
+            Dim requestedCircular=Request.QueryString("circular")
             If requestedCircular IsNot Nothing Then
-                Dim circularID As Integer
-                If Not Integer.TryParse(requestedCircular, circularID) OrElse circularID <= 0 Then
-                    Response.StatusCode = 400
-                    Response.TrySkipIisCustomErrors = True
-                    litMessage.Text = AlertMarkup("رقم التعميم غير صحيح.", True)
-                Else
-                    customerCircularReader.InitialID = circularID
-                End If
+                Dim id As Integer
+                If Not Integer.TryParse(requestedCircular,id) OrElse id<=0 Then Throw New System.Web.HttpException(400,"رقم التعميم غير صحيح")
+                Response.Redirect("Circulars.aspx?ID=" & id.ToString(),False) : Context.ApplicationInstance.CompleteRequest() : Return
             End If
         End If
     End Sub
@@ -47,20 +42,10 @@ Public Class CustomerDashboard
         phone.Text = DisplayValue(profile("Phone")) : email.Text = DisplayValue(profile("Email")) : contactCount.Text = Convert.ToString(profile("ContactCount"))
         Dim data = Rows("contacts") : contacts.DataSource = data : contacts.DataBind() : emptyContacts.Visible = data.Rows.Count = 0
         Dim news = NewsData.CustomerItems()
-        Dim newsBrands = CustomerPortalData.CustomerQuery("dbo.Customer_ContentBrands")
-        circularBrandFilter.DataSource = newsBrands : circularBrandFilter.DataTextField = "Name_AR" : circularBrandFilter.DataValueField = "BrandID" : circularBrandFilter.DataBind()
-        circularBrandFilter.Items.Insert(0, New ListItem("جميع العلامات التجارية", ""))
-        Dim circularData = CustomerPortalData.CustomerQuery("dbo.Customer_Circulars")
-        customerCirculars.DataSource = circularData : customerCirculars.DataBind()
-        circularCount.Text = circularData.Rows.Count.ToString("N0") & " تعميم"
-        Dim newsBrandFilter = DirectCast(Field("newsBrandFilter"), DropDownList)
-        newsBrandFilter.DataSource = newsBrands : newsBrandFilter.DataTextField = "Name_AR" : newsBrandFilter.DataValueField = "BrandID" : newsBrandFilter.DataBind()
-        newsBrandFilter.Items.Insert(0, New ListItem("جميع العلامات التجارية", ""))
-        DirectCast(Field("brandNews"), Repeater).DataSource = news : DirectCast(Field("brandNews"), Repeater).DataBind()
-        DirectCast(Field("newsIndicators"), Repeater).DataSource = news : DirectCast(Field("newsIndicators"), Repeater).DataBind()
+
+        EmployeePortalHome.BindNews(DirectCast(Field("newsFeed"),UserControl),news,True,3)
         Field("newsEmpty").Visible = news.Rows.Count = 0
         Field("newsCarouselBody").Visible = news.Rows.Count > 0
-        Field("newsIndicators").Visible = news.Rows.Count > 1
         If openPanel IsNot Nothing Then
             Dim kind = If(openPanel = "contactDeleteModal", "Modal", "Offcanvas")
             ClientScript.RegisterStartupScript(Me.GetType(), "customer-editor", "document.addEventListener('DOMContentLoaded',function(){bootstrap." & kind & ".getOrCreateInstance(document.getElementById('" & openPanel & "')).show();},{once:true});", True)

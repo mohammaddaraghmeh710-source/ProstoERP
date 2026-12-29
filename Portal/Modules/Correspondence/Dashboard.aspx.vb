@@ -9,6 +9,27 @@ Public Class CorrespondenceDashboard
     Protected litStatusChart As Literal
     Protected litKindChart As Literal
     Protected rptLinks As Repeater
+    Protected archivePanel As Panel
+    Protected archiveThread As DropDownList
+    Protected archiveReason As TextBox
+
+    Protected Sub ArchiveSelected(sender As Object, e As EventArgs)
+        Dim id As Integer
+        Dim reason = archiveReason.Text.Trim()
+        Try
+            If Not Integer.TryParse(archiveThread.SelectedValue, id) OrElse id <= 0 Then Throw New ArgumentException("اختر المراسلة المطلوب أرشفتها.")
+            If reason.Length = 0 OrElse reason.Length > 1000 Then Throw New ArgumentException("أدخل سبب الأرشفة بما لا يتجاوز 1000 حرف.")
+            CorrespondenceData.Query("dbo.Correspondence_Archive",
+                CorrespondenceData.P("@Actor", SqlDbType.Int, SessionManager.GetInstance.Users.UserID),
+                CorrespondenceData.P("@ThreadID", SqlDbType.Int, id),
+                CorrespondenceData.P("@Reason", SqlDbType.NVarChar, reason, 1000))
+            archiveReason.Text = ""
+            litMessage.Text = "<div class=""alert alert-success"" role=""status"">تمت أرشفة المراسلة رقم " & id.ToString() & " وأصبحت للقراءة فقط.</div>"
+        Catch ex As Exception
+            litMessage.Text = "<div class=""alert alert-danger"" role=""alert"">" & Server.HtmlEncode(CorrespondenceData.ErrorText(ex)) & "</div>"
+        End Try
+        BindDashboard()
+    End Sub
 
     Protected Overrides Sub OnInit(e As EventArgs)
         MyBase.OnInit(e)
@@ -25,11 +46,23 @@ Public Class CorrespondenceDashboard
     End Sub
 
     Protected Sub Page_Load(sender As Object, e As EventArgs) Handles Me.Load
-        If IsPostBack Then Return
+        If Not IsPostBack Then BindDashboard()
+    End Sub
+
+    Private Sub BindDashboard()
         Try
-            ' Authorized global statistics only; this read never opens a thread or acknowledges messages.
+            ' Browsing metadata never opens a thread or acknowledges messages.
             Dim table = CorrespondenceData.Query("dbo.Correspondence_Browse", CorrespondenceData.P("@Actor", SqlDbType.Int, SessionManager.GetInstance.Users.UserID), CorrespondenceData.P("@All", SqlDbType.Bit, True))
             Dim all = table.AsEnumerable().ToList()
+            Dim selected = archiveThread.SelectedValue
+            archiveThread.Items.Clear()
+            archiveThread.Items.Add(New ListItem("اختر المراسلة", ""))
+            For Each row In all.Where(Function(r) Bool(r("InactiveCreator")) AndAlso IsDBNull(r("ArchivedAt")) AndAlso IsDBNull(r("CloseDate"))).OrderByDescending(Function(r) CInt(r("ID")))
+                Dim id = row("ID").ToString()
+                archiveThread.Items.Add(New ListItem("#" & id & " · " & row("Title").ToString() & " · " & row("OtherName").ToString(), id))
+            Next
+            archivePanel.Visible = archiveThread.Items.Count > 1
+            If archiveThread.Items.FindByValue(selected) IsNot Nothing Then archiveThread.SelectedValue = selected
             Dim active = all.Where(Function(r) CStr(r("State")) = "active").Count()
             Dim overdue = all.Where(Function(r) CStr(r("State")) = "overdue").Count()
             Dim closed = all.Where(Function(r) CStr(r("State")) = "closed").Count()
@@ -44,6 +77,7 @@ Public Class CorrespondenceDashboard
                 Metric("تكليفات متأخرة", overdueTasks, "fa-list-check", "danger") & "</div>"
             rptLinks.DataSource = New Object() {
                 New With {.Title = "مراسلاتي", .Description = "المحادثات والردود والتكليفات الخاصة بك", .Icon = "fa-comments", .Color = "primary", .Url = "ManageCorrespondence.aspx"},
+                New With {.Title = "صلاحيات المراسلات", .Description = "الأدوار والمستلمون والتنبيهات وسجل التعديلات", .Icon = "fa-shield", .Color = "info", .Url = "Permissions.aspx"},
                 New With {.Title = "إدارة الأولويات", .Description = "إضافة الأولويات وترتيبها وتفعيلها", .Icon = "fa-flag", .Color = "warning", .Url = "Catalogs.aspx?kind=P"},
                 New With {.Title = "إدارة أسباب الإنهاء", .Description = "أسباب الإنهاء ونقل المسؤولية", .Icon = "fa-circle-check", .Color = "success", .Url = "Catalogs.aspx?kind=R"}
             }

@@ -19,6 +19,9 @@ Public Class ManageCorrespondence
             Return Request.QueryString("contextKey") IsNot Nothing AndAlso Request.QueryString("controlID") = AttachmentUpload.ClientID
         End Get
     End Property
+    Protected Function Permitted(mask As Integer) As Boolean
+        Return (CorrespondenceData.Flags(ActorID) And mask) = mask
+    End Function
     Protected IsAdministrator As Boolean
     Protected ReadOnly Property ActorID As Integer
         Get
@@ -68,6 +71,10 @@ Public Class ManageCorrespondence
             Response.Redirect("Dashboard.aspx")
             Return
         End If
+        If Not IsPostBack Then
+            Dim noticeID As Integer
+            If Integer.TryParse(Request.QueryString("notice"),noticeID) AndAlso noticeID>0 Then CorrespondenceData.Query("dbo.Correspondence_ReadNotice",CorrespondenceData.P("@Actor",SqlDbType.Int,ActorID),CorrespondenceData.P("@NoticeID",SqlDbType.Int,noticeID))
+        End If
         EnsureUploadDraft()
         If IsUploadRequest Then Return
         hfSendSucceeded.Value = "0"
@@ -84,7 +91,7 @@ Public Class ManageCorrespondence
             pnlAdminFilters.Visible = Supervisory
             pnlList.Visible = Not Supervisory
             pnlOversight.Visible = Supervisory
-            lnkNew.Visible = {1, 2, 3, 4}.Contains(currentType)
+            lnkNew.Visible = Permitted(1)
             If Not IsPostBack Then
                 ViewState("SelectedThreadID") = SelectedThreadID
                 CorrespondenceData.FillCatalog(ddlPriority, ActorID, "P", 1)
@@ -94,6 +101,13 @@ Public Class ManageCorrespondence
                 FillBranches(options)
                 txtPerson.Text = If(Request.QueryString("person"), "")
                 txtTitleSearch.Text = If(Request.QueryString("title"), "")
+                If Not Supervisory Then
+                    ddlFilter.Items.Remove(ddlFilter.Items.FindByValue("active"))
+                    ddlFilter.Items.Insert(1, New ListItem("جديدة", "new"))
+                    ddlFilter.Items.Insert(2, New ListItem("بانتظار ردك", "mine"))
+                    ddlFilter.Items.Insert(3, New ListItem("بانتظار الطرف الآخر", "other"))
+                    ddlFilter.Items.Insert(4, New ListItem("تم الرد", "answered"))
+                End If
                 Dim filter = ddlFilter.Items.FindByValue(Request.QueryString("filter"))
                 If filter IsNot Nothing Then ddlFilter.SelectedValue = filter.Value
                 Dim kind = ddlKind.Items.FindByValue(Request.QueryString("kind"))
@@ -110,6 +124,7 @@ Public Class ManageCorrespondence
         End Try
     End Sub
     Protected Overrides Sub OnPreRender(e As EventArgs)
+        If SessionManager.GetInstance.Users IsNot Nothing Then uploadArea.Visible = Permitted(16)
         If Supervisory Then
             MyBase.OnPreRender(e) : Return
         End If
@@ -156,20 +171,66 @@ Public Class ManageCorrespondence
         If endDate Then parsed = parsed.AddDays(1)
         Return TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(parsed, DateTimeKind.Unspecified), TimeZoneInfo.FindSystemTimeZoneById("Jordan Standard Time"))
     End Function
+    Private Function ConversationState(thread As DataRow, lastSender As Integer, unread As Boolean) As String
+        Select Case CStr(thread("State"))
+            Case "archived", "closed"
+                Return CStr(thread("State"))
+        End Select
+        If Supervisory OrElse Not CBool(thread("IsParticipant")) OrElse lastSender = 0 Then Return "open"
+        If lastSender = ActorID Then Return "other"
+        If Not unread Then Return "mine"
+        Return If(CInt(thread("CreatedBy")) = ActorID OrElse Not IsDBNull(thread("FirstReplyDate")), "answered", "new")
+    End Function
+
+    Protected Function StateBadges(code As String, state As Object, due As Object) As String
+        Dim caption As String, color As String
+        Select Case code
+            Case "new"
+                caption = "جديدة" : color = "primary"
+            Case "mine"
+                caption = "بانتظار ردك" : color = "warning"
+            Case "other"
+                caption = "بانتظار الطرف الآخر" : color = "info"
+            Case "answered"
+                caption = "تم الرد" : color = "success"
+            Case "closed"
+                caption = "منتهية" : color = "secondary"
+            Case "archived"
+                caption = "مؤرشفة" : color = "secondary"
+            Case Else
+                caption = "مفتوحة" : color = "primary"
+        End Select
+        Dim html = "<span class=""badge bg-label-" & color & """>" & caption & "</span>"
+        If CStr(state) = "overdue" AndAlso Not IsDBNull(due) Then
+            Dim elapsed = DateTime.UtcNow - CDate(due)
+            Dim duration = If(elapsed.TotalDays >= 1, elapsed.Days & " يوم", If(elapsed.TotalHours >= 1, elapsed.Hours & " س", If(elapsed.TotalMinutes >= 1, elapsed.Minutes & " د", "أقل من دقيقة")))
+            html &= " <span class=""badge bg-label-danger"" title=""الموعد المحدد " & Server.HtmlEncode(CorrespondenceData.DisplayDate(due)) & """>متأخرة · " & duration & "</span>"
+        End If
+        Return html
+    End Function
+
     Protected Sub FillData()
         Dim fromDate = FilterDate(txtFrom.Text, False), toDate = FilterDate(txtTo.Text, True)
         If fromDate IsNot Nothing AndAlso toDate IsNot Nothing AndAlso CDate(fromDate) >= CDate(toDate) Then Throw New ArgumentException("نهاية الفترة يجب ألا تسبق بدايتها.")
         ' Name, title and number are filtered locally over the complete authorized result.
+        Dim selected = ddlFilter.SelectedValue
+        Dim personal = Not Supervisory AndAlso {"new", "mine", "other", "answered"}.Contains(selected)
         Dim rows = CorrespondenceData.Query("dbo.Correspondence_Browse",
             CorrespondenceData.P("@Actor", SqlDbType.Int, ActorID), CorrespondenceData.P("@All", SqlDbType.Bit, Supervisory),
             CorrespondenceData.P("@Person", SqlDbType.NVarChar, "", 200), CorrespondenceData.P("@Title", SqlDbType.NVarChar, "", 200),
-            CorrespondenceData.P("@Filter", SqlDbType.VarChar, ddlFilter.SelectedValue, 16),
+            CorrespondenceData.P("@Filter", SqlDbType.VarChar, If(personal, "all", selected), 16),
             CorrespondenceData.P("@Brand", SqlDbType.Int, If(Supervisory, CInt(ddlBrand.SelectedValue), 0)), CorrespondenceData.P("@Branch", SqlDbType.Int, If(Supervisory, CInt(ddlBranch.SelectedValue), 0)),
             CorrespondenceData.P("@Sender", SqlDbType.NVarChar, If(Supervisory, txtSender.Text.Trim(), ""), 200), CorrespondenceData.P("@Receiver", SqlDbType.NVarChar, If(Supervisory, txtReceiver.Text.Trim(), ""), 200),
             CorrespondenceData.P("@From", SqlDbType.DateTime, fromDate), CorrespondenceData.P("@To", SqlDbType.DateTime, toDate),
             CorrespondenceData.P("@Kind", SqlDbType.Int, CInt(ddlKind.SelectedValue)), CorrespondenceData.P("@Priority", SqlDbType.Int, CInt(ddlPriority.SelectedValue)))
-        Dim allRows = rows.AsEnumerable().ToList()
-        rows.DefaultView.Sort = "PriorityRank DESC, LastMessageDate DESC, ID DESC"
+        rows.Columns.Add("ConversationState", GetType(String))
+        For Each row As DataRow In rows.Rows
+            row("ConversationState") = ConversationState(row, If(IsDBNull(row("LastSenderID")), 0, CInt(row("LastSenderID"))), CInt(row("UnreadCount")) > 0)
+        Next
+        If personal Then rows.DefaultView.RowFilter = "ConversationState = '" & selected & "'"
+        Dim allRows = rows.DefaultView.Cast(Of DataRowView)().Select(Function(item) item.Row).ToList()
+        rows.Columns.Add("UnreadFirst", GetType(Integer), "IIF(UnreadCount > 0, 1, 0)")
+        rows.DefaultView.Sort = "UnreadFirst DESC, LastMessageDate DESC, ID DESC"
         lstThreads.DataSource = rows.DefaultView
         lstThreads.DataBind()
         If Supervisory Then
@@ -236,7 +297,9 @@ Public Class ManageCorrespondence
         litThreadID.Text = SelectedThreadID.ToString()
         litOtherName.Text = Convert.ToString(thread("OtherName")) : imgOther.ImageUrl = CorrespondenceData.Avatar(thread("OtherImage"))
         litTitle.Text = Convert.ToString(thread("Title")) : litBrief.Text = Convert.ToString(thread("Brief"))
-        lblState.Text = CorrespondenceData.StateText(thread("State")) : lblState.CssClass = "badge " & CorrespondenceData.StateCss(thread("State"))
+        Dim last = messages.AsEnumerable().LastOrDefault()
+        Dim code = ConversationState(thread, If(last Is Nothing, 0, CInt(last("SenderID"))), last IsNot Nothing AndAlso Not CBool(last("IsRead")))
+        lblState.Text = StateBadges(code, thread("State"), thread("DueDate"))
         litDates.Text = DetailItem("تاريخ الإنشاء", CorrespondenceData.DisplayDate(thread("CreatedDate")))
         If Not IsDBNull(thread("CloseDate")) Then litDates.Text &= DetailItem("تاريخ الإغلاق", CorrespondenceData.DisplayDate(thread("CloseDate")))
         If Not IsDBNull(thread("ArchivedAt")) Then litDates.Text &= DetailItem("تاريخ الأرشفة", CorrespondenceData.DisplayDate(thread("ArchivedAt")))
@@ -253,22 +316,15 @@ Public Class ManageCorrespondence
         pnlArchive.Visible = CBool(thread("CanArchive"))
         pnlArchiveAction.Visible = pnlArchive.Visible
         WriteSync(CBool(thread("CanReply")), CBool(thread("CanClose")), If(CBool(thread("CanReply")), "", litClosedText.Text))
-        lnkTransfer.Visible = Not IsDBNull(thread("CreatedBy")) AndAlso CInt(thread("CreatedBy")) = ActorID AndAlso Not Supervisory AndAlso Convert.ToString(thread("ClosureKind")) = "transfer"
+        lnkTransfer.Visible = Permitted(131) AndAlso Not IsDBNull(thread("CreatedBy")) AndAlso CInt(thread("CreatedBy")) = ActorID AndAlso Not Supervisory AndAlso Convert.ToString(thread("ClosureKind")) = "transfer"
         lnkTransfer.NavigateUrl = "AddCorrespondence.aspx?related=" & SelectedThreadID.ToString()
-        Dim organization = CorrespondenceData.ThreadQuery("dbo.Correspondence_Organization", ActorID, SelectedThreadID)
-        litOrganization.Text = If(CBool(thread("LegacyOrganization")), "<div class=""alert alert-warning"">هذه المراسلة سابقة لحفظ التبعية التنظيمية؛ بيانات وقت الإنشاء غير متاحة، ولا تُستبدل بالبيانات الحالية في التقارير.</div>", "")
-        For Each row As DataRow In organization.Rows
-            litOrganization.Text &= "<div class=""border-bottom pb-2 mb-2""><strong>" & Server.HtmlEncode(Convert.ToString(row("FullName"))) & "</strong><div class=""small mt-1"">وقت الإنشاء: " & OrgText(row, False) & "</div><div class=""small text-muted mt-1"">حاليًا: " & OrgText(row, True) & "</div></div>"
-        Next
+        litOrganization.Text = ""
         Dim related = CorrespondenceData.ThreadQuery("dbo.Correspondence_Related", ActorID, SelectedThreadID)
         litRelated.Text = ""
         For Each row As DataRow In related.Rows
             litRelated.Text &= "<a class=""btn btn-sm btn-label-secondary me-1 mb-2"" data-thread-id=""" & CInt(row("ID")).ToString() & """ href=""" & ThreadLink(row("ID")) & """>مراسلة مرتبطة #" & CInt(row("ID")).ToString() & " — " & Server.HtmlEncode(CStr(row("Title"))) & "</a>"
         Next
-        pnlAudit.Visible = IsAdministrator
-        If IsAdministrator Then
-            rptAudit.DataSource = CorrespondenceData.ThreadQuery("dbo.Correspondence_AuditList", ActorID, SelectedThreadID) : rptAudit.DataBind()
-        End If
+        pnlAudit.Visible = False
         rptMessages.DataSource = messages : rptMessages.DataBind()
         conversationBound = True
     End Sub
@@ -313,6 +369,9 @@ Public Class ManageCorrespondence
             ViewState("SelectedThreadID") = requested
             txtReply.Text = ""
             If requested > 0 Then FillConversation(hfVisible.Value = "1")
+            Dim noticeID As Integer
+            If requested>0 AndAlso Integer.TryParse(hfNotice.Value,noticeID) AndAlso noticeID>0 Then CorrespondenceData.Query("dbo.Correspondence_ReadNotice",CorrespondenceData.P("@Actor",SqlDbType.Int,ActorID),CorrespondenceData.P("@NoticeID",SqlDbType.Int,noticeID))
+            hfNotice.Value="0"
             FillData()
         Catch ex As Exception
             HideConversation() : ShowError(ex)
@@ -357,7 +416,7 @@ Public Class ManageCorrespondence
             Dim thread = GetThread()
             If Not CBool(thread("CanClose")) Then Throw New ArgumentException("يمكن للمنشئ إنهاء المحادثة بعد رد الطرف الآخر.")
             pnlOutcome.Visible = Bool(thread("RequiresCompletion"))
-            CorrespondenceData.FillCatalog(ddlClosureKind, ActorID, "R", 0, pnlOutcome.Visible)
+            CorrespondenceData.FillCatalog(ddlClosureKind, ActorID, "R", 0, pnlOutcome.Visible AndAlso Permitted(128))
             If ddlClosureKind.Items.FindByValue("3") IsNot Nothing Then ddlClosureKind.SelectedValue = "3"
             txtCloseReason.Text = "" : rblOutcome.ClearSelection() : litCloseError.Text = "" : CloseModal.Show()
         Catch ex As Exception
@@ -409,10 +468,12 @@ Public Class ManageCorrespondence
         End If
     End Sub
     Protected Sub AttachmentUpload_UploadStart(sender As Object, e As AjaxControlToolkit.AjaxFileUploadStartEventArgs)
+        If Not Permitted(16) Then Throw New HttpException(403, "رفع المرفقات غير مسموح.")
         If SessionManager.GetInstance.Users Is Nothing Then Throw New HttpException(401,"انتهت الجلسة")
         If Not CBool(GetThread()("CanReply")) Then Throw New HttpException(403,"غير مسموح بالرد")
     End Sub
     Protected Sub AttachmentUpload_UploadComplete(sender As Object, e As AjaxControlToolkit.AjaxFileUploadEventArgs)
+        If Not Permitted(16) Then Throw New HttpException(403, "رفع المرفقات غير مسموح.")
         If SessionManager.GetInstance.Users Is Nothing Then Throw New HttpException(401,"انتهت الجلسة")
         If Not CBool(GetThread()("CanReply")) Then Throw New HttpException(403,"غير مسموح بالرد")
         Dim extension = IO.Path.GetExtension(e.FileName).ToLowerInvariant()

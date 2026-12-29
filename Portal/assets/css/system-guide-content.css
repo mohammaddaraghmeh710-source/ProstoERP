@@ -1,0 +1,56 @@
+@font-face {
+    font-family: "ERP Almarai";
+    src: url("../../fonts/arabicFont/Almarai-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "ERP Almarai";
+    src: url("../../fonts/arabicFont/Almarai-Bold.woff2") format("woff2");
+    font-weight: 600 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+.guide-rich-content.ck-content {
+    font-family: "ERP Almarai", Tahoma, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    min-inline-size: 0;
+}
+
+.guide-rich-content.ck-content[dir="ltr"] {
+    font-family: Arial, "ERP Almarai", Tahoma, sans-serif;
+}
+
+.guide-rich-content :is(h1, h2, h3, h4, h5, h6, p, td, th, blockquote, figcaption, ul, ol) {
+    font-family: inherit;
+    line-height: inherit;
+}
+
+.guide-rich-content :is(p, ul, ol, blockquote) {
+    margin-block: 0 .75em;
+}
+
+.guide-rich-content :is(h1, h2, h3, h4, h5, h6) {
+    margin-block: .6em .4em;
+}
+
+.guide-rich-content h1 { font-size: 2em; }
+.guide-rich-content h2 { font-size: 1.5em; }
+.guide-rich-content h3 { font-size: 1.25em; }
+.guide-rich-content h4 { font-size: 1.125em; }
+.guide-rich-content h5 { font-size: 1em; }
+.guide-rich-content h6 { font-size: .875em; }
+
+.guide-rich-content :is(figure.table, table) { max-inline-size: 100%; }
+.guide-rich-content table { border-collapse: collapse; }
+.guide-rich-content img { max-inline-size: 100%; }
+.guide-rich-content .guide-lead { font-size: 1.125em; font-weight: 600; }
+.guide-rich-content .guide-callout {
+    border-inline-start: .25rem solid var(--bs-primary, #5a8dee);
+    padding-inline-start: .75rem;
+}

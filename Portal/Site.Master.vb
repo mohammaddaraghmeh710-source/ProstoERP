@@ -26,6 +26,8 @@
             Dim user = SessionManager.GetInstance.Users
 
             If user IsNot Nothing Then
+                Dim employeeId As Integer = Convert.ToInt32(user.UserID)
+                lnkMyProfile.HRef = "/Modules/Employees/HRProfile.aspx?EmployeeID=" & employeeId.ToString()
 
                 Dim UserType As String = db.Select_Users_Types_ByID(user.UserType).FirstOrDefault().Title_Ar
 
@@ -57,14 +59,36 @@
 
                 ' ===================== رابط "ملفي الشخصي" =====================
                 ' استعمال UserID من السيشن
-                Dim employeeId As Integer = Convert.ToInt32(user.UserID)
-                lnkMyProfile.HRef = "/modules/Employees/MyProfile.aspx?EmployeeID=" & employeeId.ToString()
+
 
             End If
 
         Catch ex As Exception
             ' ممكن تضيف Logging هنا إذا حاب
         End Try
+    End Sub
+
+    Protected Overrides Sub OnPreRender(e As EventArgs)
+        If SessionManager.GetInstance.Users IsNot Nothing Then
+            Dim user=SessionManager.GetInstance.Users
+            If user.UserType=1 Then
+                litEmployeeInformationNavigation.Text="<li class='menu-item'><a class='menu-link' href='/Modules/Information_Pages/Manage.aspx'><i class='menu-icon tf-icons bx bx-file'></i><div>الصفحات المعلوماتية</div></a></li>"
+            Else
+                Try
+                    Dim pages=InformationPagesData.Query("dbo.Select_Information_Pages",InformationPagesData.P("@Actor",System.Data.SqlDbType.Int,user.UserID))
+                    Dim menu As New System.Text.StringBuilder("<li class='menu-item employee-information-menu'><a href='javascript:void(0)' class='menu-link menu-toggle'><i class='menu-icon tf-icons bx bx-file'></i><div>الصفحات المعلوماتية</div></a><ul class='menu-sub'>")
+                    For Each row As System.Data.DataRow In pages.Rows
+                        menu.Append("<li class='menu-item'><a class='menu-link' href='/Modules/Information_Pages/View.aspx?ID=").Append(CInt(row("ID"))).Append("'><div>").Append(Server.HtmlEncode(Convert.ToString(row("Title_Ar")))).Append("</div></a></li>")
+                    Next
+                    If pages.Rows.Count=0 Then menu.Append("<li class='menu-item'><span class='menu-link text-muted'>لا توجد صفحات متاحة</span></li>")
+                    litEmployeeInformationNavigation.Text=menu.Append("</ul></li>").ToString()
+                Catch ex As Exception
+                    litEmployeeInformationNavigation.Text=""
+                    System.Diagnostics.Trace.TraceError("Employee information navigation: {0}",ex.GetType().Name)
+                End Try
+            End If
+        End If
+        MyBase.OnPreRender(e)
     End Sub
 
     Protected Sub btnLogout_Click(ByVal sender As Object, ByVal e As EventArgs) Handles btnLogout.Click
@@ -103,10 +127,8 @@
     Protected Sub BindFeedbackCount()
         If SessionManager.GetInstance.Users Is Nothing Then Return
         Try
-            Using data As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext()
-                litFeedbackCount.Text=data.Select_Employee_Feedback_UnreadCount(SessionManager.GetInstance.Users.UserID).Single().UnreadRequests.ToString()
-                upFeedbackCount.Update()
-            End Using
+            litFeedbackCount.Text = SupportDeskData.Notices(SupportDeskData.Current()).Rows.Count.ToString()
+            upFeedbackCount.Update()
         Catch ex As Exception
             System.Diagnostics.Trace.TraceError("Feedback count: {0}",ex)
         End Try

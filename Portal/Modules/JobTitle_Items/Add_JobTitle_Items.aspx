@@ -1,9 +1,9 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="Add_JobTitle_Items.aspx.vb" Inherits="CRM.Add_JobTitle_Items" %>
-<%@ Register Assembly="CKEditor.NET" Namespace="CKEditor.NET" TagPrefix="CKEditor" %>
+
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-    <script defer src="/assets/js/tool-suppliers.js?v=20261021ba"></script>
+    <script defer src="/assets/js/tool-suppliers.js?v=20261024maintenance"></script>
     <style>
         .hint-box {
             background: #f7fbff;
@@ -42,33 +42,17 @@
         .kv span { font-size: 13px; color:#2f3a45; word-break: break-word; }
         .draft-actions { display:flex; gap:8px; justify-content:flex-end; margin-top: 10px; }
         .section-title { display:flex; align-items:center; justify-content:space-between; gap: 10px; }
-        .sticky-save {
-            position: sticky;
-            bottom: 10px;
-            z-index: 10;
-            background: rgba(255,255,255,.85);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(0,0,0,.08);
-            border-radius: 16px;
-            padding: 10px;
-            display:flex;
-            align-items:center;
-            justify-content:space-between;
-            gap: 10px;
-            margin-top: 14px;
-        }
 
         @media (max-width: 576px) {
             .draft-grid { grid-template-columns: 1fr; }
-            .sticky-save { flex-direction: column; align-items: stretch; }
-        }
+
     </style>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server"><asp:UpdatePanel ID="systemAdminPanel" runat="server" UpdateMode="Conditional"><ContentTemplate>
 
-    <div class="container-xxl flex-grow-1 container-p-y">
-        <div class="card mb-4" style="min-height: -webkit-fill-available;">
+    <div class="container-xxl flex-grow-1 container-p-y organization-editor">
+        <div class="card mb-3">
             <h5 class="card-header">إضافة أدوات / عناصر لمحطة تعريفية</h5>
 
             <div class="card-body">
@@ -78,15 +62,15 @@
 <asp:UpdatePanel ID="upOrg" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="true">
     <ContentTemplate>
 
-        <h6 class="fw-normal">1. الهيكل التنظيمي (إجباري)</h6>
+        <h6 class="mb-3">الهيكل التنظيمي (إجباري)</h6>
 
         <div class="row g-3 mb-2">
             <!-- Brand -->
-            <div class="col-md-3">
+            <div class="col-12 col-sm-6">
                 <label class="form-label">العلامة التجارية</label>
                 <asp:DropDownList ID="ddlBrand" runat="server" data-tool-brand="true" CssClass="form-select"
                     AutoPostBack="true" OnSelectedIndexChanged="ddlBrand_SelectedIndexChanged"></asp:DropDownList>
-                <div class="form-text">
+                <div class="form-text m-0">
                     <asp:RequiredFieldValidator ID="rfvBrand" runat="server"
                         ControlToValidate="ddlBrand" InitialValue=""
                         ErrorMessage="حقل اجباري" ValidationGroup="Org"
@@ -95,11 +79,11 @@
             </div>
 
             <!-- Branch -->
-            <div class="col-md-3">
+            <div class="col-12 col-sm-6">
                 <label class="form-label">الفرع</label>
                 <asp:DropDownList ID="ddlBranch" runat="server" CssClass="form-select"
                     AutoPostBack="true" OnSelectedIndexChanged="ddlBranch_SelectedIndexChanged"></asp:DropDownList>
-                <div class="form-text">
+                <div class="form-text m-0">
                     <asp:RequiredFieldValidator ID="rfvBranch" runat="server"
                         ControlToValidate="ddlBranch" InitialValue=""
                         ErrorMessage="حقل اجباري" ValidationGroup="Org"
@@ -108,11 +92,11 @@
             </div>
 
             <!-- Department -->
-            <div class="col-md-3">
+            <div class="col-12 col-sm-6">
                 <label class="form-label">القسم</label>
                 <asp:DropDownList ID="ddlDepartment" runat="server" CssClass="form-select"
                     AutoPostBack="true" OnSelectedIndexChanged="ddlDepartment_SelectedIndexChanged"></asp:DropDownList>
-                <div class="form-text">
+                <div class="form-text m-0">
                     <asp:RequiredFieldValidator ID="rfvDepartment" runat="server"
                         ControlToValidate="ddlDepartment" InitialValue=""
                         ErrorMessage="حقل اجباري" ValidationGroup="Org"
@@ -121,10 +105,10 @@
             </div>
 
             <!-- JobTitle -->
-            <div class="col-md-3">
+            <div class="col-12 col-sm-6">
                 <label class="form-label">المحطة التعريفية</label>
                 <asp:DropDownList ID="ddlJobTitle" runat="server" CssClass="form-select"></asp:DropDownList>
-                <div class="form-text">
+                <div class="form-text m-0">
                     <asp:RequiredFieldValidator ID="rfvJobTitle" runat="server"
                         ControlToValidate="ddlJobTitle" InitialValue=""
                         ErrorMessage="حقل اجباري" ValidationGroup="Org"
@@ -135,7 +119,7 @@
 
     </ContentTemplate>
 
-   <%--نخلي تغييرات الدروب داون تعمل Async PostBack--%> 
+   <%--نخلي تغييرات الدروب داون تعمل Async PostBack--%>
     <Triggers>
         <asp:AsyncPostBackTrigger ControlID="ddlBrand" EventName="SelectedIndexChanged" />
         <asp:AsyncPostBackTrigger ControlID="ddlBranch" EventName="SelectedIndexChanged" />
@@ -170,55 +154,55 @@
 
                         <div class="row g-3 mt-1">
 
-                            <div class="col-md-4">
+                            <div class="col-12 col-md-6">
                                 <label class="form-label">نوع الأداة</label>
                                 <asp:DropDownList ID="ddlItemType" runat="server" CssClass="form-select"></asp:DropDownList>
-                                <div class="form-text">
+                                <div class="form-text m-0">
                                     <asp:RequiredFieldValidator ID="rfvItemType" runat="server" ControlToValidate="ddlItemType"
                                         InitialValue="" ErrorMessage="حقل اجباري" ValidationGroup="AddItem" ForeColor="Red" Display="Dynamic" />
                                 </div>
                             </div>
 
-                            <div class="col-md-4">
+                            <div class="col-12 col-md-6">
                                 <label class="form-label">رقم الأداة</label>
                                 <asp:TextBox ID="txtToolNumber" runat="server" CssClass="form-control" MaxLength="100" placeholder="رقم الأداة"></asp:TextBox>
-                                <div class="form-text">
+                                <div class="form-text m-0">
                                     <asp:RequiredFieldValidator ID="rfvToolNumber" runat="server" ControlToValidate="txtToolNumber"
                                         ErrorMessage="حقل اجباري" ValidationGroup="AddItem" ForeColor="Red" Display="Dynamic" />
                                 </div>
                             </div>
 
-                            <div class="col-md-4">
+                            <div class="col-12 col-md-6">
                                 <label class="form-label">الشركة الموردة</label>
                                 <asp:DropDownList ID="ddlSupplier" runat="server" data-tool-suppliers="true" CssClass="form-select"></asp:DropDownList>
-                                <div class="form-text">
+                                <div class="form-text m-0">
                                     <asp:RequiredFieldValidator ID="rfvSupplier" runat="server" ControlToValidate="ddlSupplier"
                                         InitialValue="" ErrorMessage="حقل اجباري" ValidationGroup="AddItem" ForeColor="Red" Display="Dynamic" />
                                 </div>
                             </div>
 
-                            <div class="col-md-4">
-                                <label class="form-label">شركة الصيانة</label>
-                                <asp:DropDownList ID="ddlMaintenanceCompany" runat="server" CssClass="form-select"></asp:DropDownList>
-                                <div class="form-text">
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">عميل الصيانة</label>
+                                <asp:DropDownList ID="ddlMaintenanceCompany" runat="server" data-tool-maintenance="true" CssClass="form-select"></asp:DropDownList>
+                                <div class="form-text m-0">
                                     <asp:RequiredFieldValidator ID="rfvMaintenance" runat="server" ControlToValidate="ddlMaintenanceCompany"
                                         InitialValue="" ErrorMessage="حقل اجباري" ValidationGroup="AddItem" ForeColor="Red" Display="Dynamic" />
                                 </div>
                             </div>
 
-                            <div class="col-md-4">
+                            <div class="col-12 col-md-6">
                                 <label class="form-label">العنوان بالعربية</label>
                                 <asp:TextBox ID="txtTitleAr" runat="server" CssClass="form-control" MaxLength="200" placeholder="العنوان بالعربية"></asp:TextBox>
-                                <div class="form-text">
+                                <div class="form-text m-0">
                                     <asp:RequiredFieldValidator ID="rfvTitleAr" runat="server" ControlToValidate="txtTitleAr"
                                         ErrorMessage="حقل اجباري" ValidationGroup="AddItem" ForeColor="Red" Display="Dynamic" />
                                 </div>
                             </div>
 
-                            <div class="col-md-4">
+                            <div class="col-12 col-md-6">
                                 <label class="form-label">العنوان بالإنجليزية</label>
                                 <asp:TextBox ID="txtTitleEn" runat="server" CssClass="form-control" MaxLength="200" placeholder="العنوان بالإنجليزية"></asp:TextBox>
-                                <div class="form-text">
+                                <div class="form-text m-0">
                                     <asp:RequiredFieldValidator ID="rfvTitleEn" runat="server" ControlToValidate="txtTitleEn"
                                         ErrorMessage="حقل اجباري" ValidationGroup="AddItem" ForeColor="Red" Display="Dynamic" />
                                 </div>
@@ -227,40 +211,7 @@
                             <!-- Toggle optional -->
                             <div class="col-12">
                                 <div class="mt-2 mb-1">
-                                    <a href="javascript:void(0)" class="fw-bold text-primary" onclick="togglePoliciesSection()">
-                                        السياسات وطريقة العمل (اختياري)
-                                    </a>
-                                    <small class="text-muted d-block">اضغط لعرض/إخفاء السياسات وفيديوهات طريقة العمل والتقييم.</small>
-                                </div>
-                            </div>
 
-                            <div id="policiesSection" style="display:none;">
-                                <div class="col-md-12 mt-3">
-                                    <label class="form-label">سياسات العمل بالعربية</label>
-                                    <CKEditor:CKEditorControl ID="txtPolicies_Ar" runat="server" Width="100%" Height="200px" ContentsLangDirection="Rtl"></CKEditor:CKEditorControl>
-                                </div>
-
-                                <div class="col-md-12 mt-3">
-                                    <label class="form-label">سياسات العمل بالإنجليزية</label>
-                                    <CKEditor:CKEditorControl ID="txtPolicies_En" runat="server" Width="100%" Height="200px" ContentsLangDirection="Ltr"></CKEditor:CKEditorControl>
-                                </div>
-
-                                <div class="col-12 mt-3">
-                                    <label class="form-label">طريقة تنفيذ المهام (فيديو) بالعربية (اختياري)</label>
-                                    <ajaxToolkit:AjaxFileUpload AutoStartUpload="true" ID="WorkingMethodVideo" AllowedFileTypes="mp4,avi,mov,wmv,jpeg,png,jpg"
-                                        MaximumNumberOfFiles="1" MaxFileSize="102400" runat="server"
-                                        OnUploadComplete="WorkingMethodVideo_UploadComplete"
-                                        OnUploadStart="WorkingMethodVideo_UploadStart" />
-                                    <span class="text-danger" style="font-size:12px;">اختياري</span>
-                                </div>
-
-                                <div class="col-12 mt-3">
-                                    <label class="form-label">طريقة تقييم المهام (فيديو) بالعربية (اختياري)</label>
-                                    <ajaxToolkit:AjaxFileUpload AutoStartUpload="true" ID="EvaluationMethodVideo" AllowedFileTypes="mp4,avi,mov,wmv,jpeg,png,jpg"
-                                        MaximumNumberOfFiles="1" MaxFileSize="102400" runat="server"
-                                        OnUploadComplete="EvaluationMethodVideo_UploadComplete"
-                                        OnUploadStart="EvaluationMethodVideo_UploadStart" />
-                                    <span class="text-danger" style="font-size:12px;">اختياري</span>
                                 </div>
                             </div>
 
@@ -303,8 +254,7 @@
                                         <div class="draft-grid">
                                             <div class="kv"><b>المورد</b><span><%# Eval("SupplierText") %></span></div>
                                             <div class="kv"><b>الصيانة</b><span><%# Eval("MaintenanceText") %></span></div>
-                                            <div class="kv"><b>فيديو طريقة العمل</b><span><%# Eval("WorkingVideoLabel") %></span></div>
-                                            <div class="kv"><b>فيديو التقييم</b><span><%# Eval("EvalVideoLabel") %></span></div>
+
                                         </div>
 
                                         <div class="draft-actions">
@@ -320,8 +270,7 @@
                             </asp:ListView>
                         </div>
 
-                        <!-- Sticky save bar -->
-                        <div class="sticky-save">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 border-top mt-3 pt-3">
                             <div class="text-muted" style="font-size:13px;">
                                 سيتم حفظ جميع الأدوات المضافة أعلاه على المحطة التعريفية المحدد.
                             </div>
@@ -331,10 +280,7 @@
                                     CssClass="btn btn-primary"
                                     ValidationGroup="Org"
                                     OnClick="btnSaveAll_Click" />
-                                  <asp:Button ID="btnSaveAllForAllJobTitle" runat="server" Text="حفظ لكل المحطات التعريفية"
-                                    CssClass="btn btn-primary"
-                                    ValidationGroup="Org"
-                                    OnClick="btnSaveAllForAllJobTitle_Click" />
+                                  
 
                                 <asp:Button ID="btnCancel" runat="server" Text="إغلاق"
                                     CssClass="btn btn-label-secondary"
@@ -370,7 +316,7 @@
                     </ContentTemplate>
 
                     <Triggers>
-                     <%--مهم: زر الإضافة يكون Async--%> 
+                     <%--مهم: زر الإضافة يكون Async--%>
                         <asp:AsyncPostBackTrigger ControlID="btnAddToSession" EventName="Click" />
                         <asp:AsyncPostBackTrigger ControlID="btnClearDraft" EventName="Click" />
                         <asp:AsyncPostBackTrigger ControlID="lvDraftItems" EventName="ItemCommand" />
@@ -384,11 +330,7 @@
     </div>
 
     <script type="text/javascript">
-        function togglePoliciesSection() {
-            var sec = document.getElementById('policiesSection');
-            if (!sec) return;
-            sec.style.display = (sec.style.display === 'none' || sec.style.display === '') ? 'block' : 'none';
-        }
+
     </script>
 
 </ContentTemplate></asp:UpdatePanel></asp:Content>

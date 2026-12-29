@@ -20,10 +20,10 @@ Public Class Manage_HR_Vacations_Types
         If ddlStatus.SelectedValue = "0" Then active = False
         Try
             Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext()
-                Dim rows = db.Select_HR_Vacations_Types_Filter(If(String.IsNullOrWhiteSpace(txtKeyword.Text), Nothing, txtKeyword.Text.Trim()), active).ToList()
+                Dim rows = HRRequestData.Catalog("vacation", txtKeyword.Text, active)
                 lstData.DataSource = rows
                 lstData.DataBind()
-                lblEmpty.Visible = rows.Count = 0
+                lblEmpty.Visible = rows.Rows.Count = 0
             End Using
         Catch ex As SqlException
             ShowDatabaseError(litMessage, ex)
@@ -51,20 +51,29 @@ Public Class Manage_HR_Vacations_Types
         End If
         Try
             Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext()
-                Dim affected As Integer = 0
-                Dim userID = SessionManager.GetInstance.Users.UserID
-                If e.CommandName = "DeleteItem" Then
-                    Dim result = db.Update_HR_Vacations_Types_IsDeleted_ByID(id, userID).FirstOrDefault()
-                    If result IsNot Nothing Then affected = result.AffectedRows
-                Else
-                    Dim result = db.Update_HR_Vacations_Types_IsActive_ByID(id, e.CommandName = "Activate", userID).FirstOrDefault()
-                    If result IsNot Nothing Then affected = result.AffectedRows
-                End If
-                If affected = 1 Then
-                    ShowMessage(litMessage, If(e.CommandName = "DeleteItem", "تم حذف العنصر.", If(e.CommandName = "Activate", "تم تفعيل العنصر.", "تم إيقاف العنصر.")), True)
-                Else
-                    ShowMessage(litMessage, "العنصر غير موجود أو تم حذفه.")
-                End If
+                db.Connection.Open()
+                Using tx = DirectCast(db.Connection, SqlConnection).BeginTransaction()
+                    db.Transaction = tx
+                    If e.CommandName <> "Activate" AndAlso Not HRRequestData.CanChangeType(DirectCast(db.Connection, SqlConnection), tx, "vacation", id, e.CommandName = "DeleteItem") Then
+                        ShowMessage(litMessage, If(e.CommandName = "DeleteItem", "لا يمكن حذف النوع لارتباطه بسير عمل أو طلب سابق.", "أوقف مسارات العمل الفعّالة المرتبطة بالنوع قبل إيقافه."))
+                        Return
+                    End If
+                    Dim affected As Integer = 0
+                    Dim userID = SessionManager.GetInstance.Users.UserID
+                    If e.CommandName = "DeleteItem" Then
+                        Dim result = db.Update_HR_Vacations_Types_IsDeleted_ByID(id, userID).FirstOrDefault()
+                        If result IsNot Nothing Then affected = result.AffectedRows
+                    Else
+                        Dim result = db.Update_HR_Vacations_Types_IsActive_ByID(id, e.CommandName = "Activate", userID).FirstOrDefault()
+                        If result IsNot Nothing Then affected = result.AffectedRows
+                    End If
+                    If affected = 1 Then
+                        ShowMessage(litMessage, If(e.CommandName = "DeleteItem", "تم حذف العنصر.", If(e.CommandName = "Activate", "تم تفعيل العنصر.", "تم إيقاف العنصر.")), True)
+                    Else
+                        ShowMessage(litMessage, "العنصر غير موجود أو تم حذفه.")
+                    End If
+                    tx.Commit()
+                End Using
             End Using
         Catch ex As SqlException
             ShowDatabaseError(litMessage, ex)

@@ -16,7 +16,7 @@ IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID('dbo.Circulars
 GO
 -- Expand only the audience enum; no existing row is assigned a guessed brand or translation.
 IF EXISTS(SELECT 1 FROM sys.check_constraints WHERE name='CK_Circular_Audience') ALTER TABLE dbo.Circulars DROP CONSTRAINT CK_Circular_Audience;
-ALTER TABLE dbo.Circulars ADD CONSTRAINT CK_Circular_Audience CHECK(Audience IN('all','roles','organization','customers','customerTypes'));
+ALTER TABLE dbo.Circulars ADD CONSTRAINT CK_Circular_Audience CHECK(Audience IN('all','roles','organization','customers','customerTypes','employees','allCustomers'));
 GO
 CREATE OR ALTER FUNCTION dbo.Circular_Visible(@Actor int,@Now datetime2(0))
 RETURNS TABLE AS RETURN(

@@ -35,7 +35,7 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 	
 	Public Sub New()
 		MyBase.New(System.Configuration.ConfigurationManager.ConnectionStrings("Prosto_ERP_ConnectionConnection").ConnectionString, mappingSource)
-		OnCreated()
+		OnCreated
 	End Sub
 	
 	Public Sub New(ByVal connection As String)
@@ -58,209 +58,24 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 		OnCreated
 	End Sub
 	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Brand_Evaluation_Checklist_ByCategory")>  _
-	Public Function Brand_Evaluation_Checklist_ByCategory() As ISingleResult(Of Brand_Evaluation_Checklist_ByCategoryResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Brand_Evaluation_Checklist_ByCategoryResult))
-	End Function
-	
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Brand_Evaluation_Checklist_Count")>  _
-	Public Function Brand_Evaluation_Checklist_Count() As ISingleResult(Of Brand_Evaluation_Checklist_CountResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Brand_Evaluation_Checklist_CountResult))
-	End Function
-	
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Checklist_Categories_Delete")>  _
-	Public Function Checklist_Categories_Delete(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Checklist_Categories_Insert")>  _
-	Public Function Checklist_Categories_Insert(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As ISingleResult(Of Checklist_Categories_InsertResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), title_Ar, title_En, item_Order, addedUser, isActive)
-		Return CType(result.ReturnValue,ISingleResult(Of Checklist_Categories_InsertResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Checklist_Categories_SelectAll")>  _
-	Public Function Checklist_Categories_SelectAll() As ISingleResult(Of Checklist_Categories_SelectAllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Checklist_Categories_SelectAllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Checklist_Categories_SelectByID")>  _
-	Public Function Checklist_Categories_SelectByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Checklist_Categories_SelectByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
-		Return CType(result.ReturnValue,ISingleResult(Of Checklist_Categories_SelectByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Checklist_Categories_Update")>  _
-	Public Function Checklist_Categories_Update(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, title_Ar, title_En, item_Order, isActive, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Checklist_Employee_Categories_Delete")>  _
-	Public Function Checklist_Employee_Categories_Delete(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Checklist_Employee_Categories_Insert")>  _
-	Public Function Checklist_Employee_Categories_Insert(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As ISingleResult(Of Checklist_Employee_Categories_InsertResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), title_Ar, title_En, item_Order, addedUser, isActive)
-		Return CType(result.ReturnValue,ISingleResult(Of Checklist_Employee_Categories_InsertResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Checklist_Employee_Categories_SelectAll")>  _
-	Public Function Checklist_Employee_Categories_SelectAll() As ISingleResult(Of Checklist_Employee_Categories_SelectAllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Checklist_Employee_Categories_SelectAllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Checklist_Employee_Categories_SelectByID")>  _
-	Public Function Checklist_Employee_Categories_SelectByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Checklist_Employee_Categories_SelectByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
-		Return CType(result.ReturnValue,ISingleResult(Of Checklist_Employee_Categories_SelectByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Checklist_Employee_Categories_Update")>  _
-	Public Function Checklist_Employee_Categories_Update(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, title_Ar, title_En, item_Order, isActive, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Delete_Checklist_ByID")>  _
-	Public Function Delete_Checklist_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Delete_Checklist_Employee_ByID")>  _
-	Public Function Delete_Checklist_Employee_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Delete_TR_User_Level_Progress_ByID")>  _
-	Public Function Delete_TR_User_Level_Progress_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As ISingleResult(Of Delete_TR_User_Level_Progress_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, modifyUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Delete_TR_User_Level_Progress_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Delete_TR_User_Level_Progress_ByUserID_And_LevelID")>  _
-	Public Function Delete_TR_User_Level_Progress_ByUserID_And_LevelID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As ISingleResult(Of Delete_TR_User_Level_Progress_ByUserID_And_LevelIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, levelID, modifyUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Delete_TR_User_Level_Progress_ByUserID_And_LevelIDResult))
-	End Function
-	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Branches")>  _
-	Public Function Insert_Branches( _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BrandID", DbType:="Int")> ByVal brandID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedDate", DbType:="DateTime")> ByVal addedDate As System.Nullable(Of Date),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyDate", DbType:="DateTime")> ByVal modifyDate As System.Nullable(Of Date),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByRef iD As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_Ar", DbType:="NVarChar(MAX)")> ByVal policies_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_En", DbType:="NVarChar(MAX)")> ByVal policies_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_En As String) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), brandID, title_Ar, title_En, addedUser, addedDate, modifyUser, modifyDate, isDeleted, isActive, iD, policies_Ar, policies_En, working_Method_Video_Ar, working_Method_Video_En, evaluation_Method_Video_Ar, evaluation_Method_Video_En)
+	Public Function Insert_Branches(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BrandID", DbType:="Int")> ByVal brandID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedDate", DbType:="DateTime")> ByVal addedDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyDate", DbType:="DateTime")> ByVal modifyDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByRef iD As System.Nullable(Of Integer)) As Integer
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), brandID, title_Ar, title_En, addedUser, addedDate, modifyUser, modifyDate, isDeleted, isActive, iD)
 		iD = CType(result.GetParameterValue(9),System.Nullable(Of Integer))
 		Return CType(result.ReturnValue,Integer)
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Brands")>  _
-	Public Function Insert_Brands(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Logo", DbType:="NVarChar(MAX)")> ByVal logo As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_Ar", DbType:="NVarChar(MAX)")> ByVal policies_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_En", DbType:="NVarChar(MAX)")> ByVal policies_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_En As String) As ISingleResult(Of Insert_BrandsResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), logo, title_Ar, title_En, addedUser, policies_Ar, policies_En, working_Method_Video_Ar, working_Method_Video_En, evaluation_Method_Video_Ar, evaluation_Method_Video_En)
+	Public Function Insert_Brands(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Logo", DbType:="NVarChar(MAX)")> ByVal logo As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_BrandsResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), logo, title_Ar, title_En, addedUser)
 		Return CType(result.ReturnValue,ISingleResult(Of Insert_BrandsResult))
 	End Function
 	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Checklist")>  _
-	Public Function Insert_Checklist(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Type", DbType:="Int")> ByVal type As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brief_Ar", DbType:="NVarChar(MAX)")> ByVal brief_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brief_En", DbType:="NVarChar(MAX)")> ByVal brief_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brand_ID", DbType:="Int")> ByVal brand_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Branch_ID", DbType:="Int")> ByVal branch_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Department_ID", DbType:="Int")> ByVal department_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_ID", DbType:="Int")> ByVal jobTitle_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_Items_ID", DbType:="Int")> ByVal jobTitle_Items_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Shift_ID", DbType:="Int")> ByVal shift_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="CheckList_CategoryID", DbType:="Int")> ByVal checkList_CategoryID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Weight", DbType:="Float")> ByVal weight As System.Nullable(Of Double), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_ChecklistResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), type, title_Ar, title_En, brief_Ar, brief_En, brand_ID, branch_ID, department_ID, jobTitle_ID, jobTitle_Items_ID, shift_ID, checkList_CategoryID, weight, addedUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Insert_ChecklistResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Checklist_Employee")>  _
-	Public Function Insert_Checklist_Employee(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Users_TypesID", DbType:="Int")> ByVal users_TypesID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brief_Ar", DbType:="NVarChar(MAX)")> ByVal brief_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brief_En", DbType:="NVarChar(MAX)")> ByVal brief_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brand_ID", DbType:="Int")> ByVal brand_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Branch_ID", DbType:="Int")> ByVal branch_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Department_ID", DbType:="Int")> ByVal department_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_ID", DbType:="Int")> ByVal jobTitle_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_Items_ID", DbType:="Int")> ByVal jobTitle_Items_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Shift_ID", DbType:="Int")> ByVal shift_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="CheckList_CategoryID", DbType:="Int")> ByVal checkList_CategoryID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Weight", DbType:="Float")> ByVal weight As System.Nullable(Of Double), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_Checklist_EmployeeResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), users_TypesID, title_Ar, title_En, brief_Ar, brief_En, brand_ID, branch_ID, department_ID, jobTitle_ID, jobTitle_Items_ID, shift_ID, checkList_CategoryID, weight, addedUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Insert_Checklist_EmployeeResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Checklist_Types")>  _
-	Public Function Insert_Checklist_Types(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_Checklist_TypesResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), title_Ar, title_En, item_Order, addedUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Insert_Checklist_TypesResult))
-	End Function
-	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Departments")>  _
-	Public Function Insert_Departments( _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BranchID", DbType:="Int")> ByVal branchID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedDate", DbType:="DateTime")> ByVal addedDate As System.Nullable(Of Date),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyDate", DbType:="DateTime")> ByVal modifyDate As System.Nullable(Of Date),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByRef iD As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_Ar", DbType:="NVarChar(MAX)")> ByVal policies_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_En", DbType:="NVarChar(MAX)")> ByVal policies_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_En As String) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), branchID, title_Ar, title_En, addedUser, addedDate, modifyUser, modifyDate, isDeleted, isActive, iD, policies_Ar, policies_En, working_Method_Video_Ar, working_Method_Video_En, evaluation_Method_Video_Ar, evaluation_Method_Video_En)
+	Public Function Insert_Departments(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BranchID", DbType:="Int")> ByVal branchID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedDate", DbType:="DateTime")> ByVal addedDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyDate", DbType:="DateTime")> ByVal modifyDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByRef iD As System.Nullable(Of Integer)) As Integer
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), branchID, title_Ar, title_En, addedUser, addedDate, modifyUser, modifyDate, isDeleted, isActive, iD)
 		iD = CType(result.GetParameterValue(9),System.Nullable(Of Integer))
 		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Evaluation_Employee")>  _
-	Public Function Insert_Evaluation_Employee(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="EmployeeID", DbType:="Int")> ByVal employeeID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Checklist_IDs", DbType:="NVarChar(MAX)")> ByVal checklist_IDs As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Notes", DbType:="NVarChar(MAX)")> ByVal notes As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="NewEvaluationID", DbType:="Int")> ByRef newEvaluationID As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), employeeID, checklist_IDs, notes, addedUser, newEvaluationID)
-		newEvaluationID = CType(result.GetParameterValue(4),System.Nullable(Of Integer))
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Evaluation_Employee_Attachment")>  _
-	Public Function Insert_Evaluation_Employee_Attachment(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_ID", DbType:="Int")> ByVal evaluation_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title", DbType:="NVarChar(250)")> ByVal title As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="File_Path", DbType:="NVarChar(500)")> ByVal file_Path As String) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), evaluation_ID, title, file_Path)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Evaluations")>  _
-	Public Function Insert_Evaluations(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Type", DbType:="Int")> ByVal evaluation_Type As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brand_ID", DbType:="Int")> ByVal brand_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Branch_ID", DbType:="Int")> ByVal branch_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Department_ID", DbType:="Int")> ByVal department_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_ID", DbType:="Int")> ByVal jobTitle_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_Items_ID", DbType:="Int")> ByVal jobTitle_Items_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Shift_ID", DbType:="Int")> ByVal shift_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Employee_is_known", DbType:="Bit")> ByVal employee_is_known As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Employee_ID", DbType:="NVarChar(MAX)")> ByVal employee_ID As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Checklist_IDs", DbType:="NVarChar(MAX)")> ByVal checklist_IDs As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Weight", DbType:="Float")> ByVal weight As System.Nullable(Of Double), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Notes", DbType:="NVarChar(MAX)")> ByVal notes As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_EvaluationsResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), evaluation_Type, brand_ID, branch_ID, department_ID, jobTitle_ID, jobTitle_Items_ID, shift_ID, employee_is_known, employee_ID, checklist_IDs, weight, notes, addedUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Insert_EvaluationsResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Evaluations_Attachments")>  _
-	Public Function Insert_Evaluations_Attachments(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_ID", DbType:="Int")> ByVal evaluation_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title", DbType:="NVarChar(MAX)")> ByVal title As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="File_Path", DbType:="NVarChar(MAX)")> ByVal file_Path As String) As ISingleResult(Of Insert_Evaluations_AttachmentsResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), evaluation_ID, title, file_Path)
-		Return CType(result.ReturnValue,ISingleResult(Of Insert_Evaluations_AttachmentsResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Evaluations_Employees_Types")>  _
-	Public Function Insert_Evaluations_Employees_Types(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_Evaluations_Employees_TypesResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), title_Ar, title_En, item_Order, addedUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Insert_Evaluations_Employees_TypesResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Evaluations_Types")>  _
-	Public Function Insert_Evaluations_Types(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_Evaluations_TypesResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), title_Ar, title_En, item_Order, addedUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Insert_Evaluations_TypesResult))
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Genders")>  _
@@ -270,20 +85,20 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_HR_Leaves_Types")>  _
-	Public Function Insert_HR_Leaves_Types(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Core_ID", DbType:="Int")> ByVal core_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_AR", DbType:="NVarChar(200)")> ByVal name_AR As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_En", DbType:="NVarChar(200)")> ByVal name_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Max_Value", DbType:="Decimal(9,2)")> ByVal max_Value As System.Nullable(Of Decimal), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Is_Active", DbType:="Bit")> ByVal is_Active As System.Nullable(Of Boolean)) As ISingleResult(Of Insert_HR_Leaves_TypesResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), core_ID, name_AR, name_En, max_Value, addedUser, is_Active)
+	Public Function Insert_HR_Leaves_Types(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Core_ID", DbType:="Int")> ByVal core_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_AR", DbType:="NVarChar(200)")> ByVal name_AR As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_En", DbType:="NVarChar(200)")> ByVal name_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Max_Value", DbType:="Decimal(9,2)")> ByVal max_Value As System.Nullable(Of Decimal), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Is_Active", DbType:="Bit")> ByVal is_Active As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Sort_Order", DbType:="Int")> ByVal sort_Order As System.Nullable(Of Integer)) As ISingleResult(Of Insert_HR_Leaves_TypesResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), core_ID, name_AR, name_En, max_Value, addedUser, is_Active, sort_Order)
 		Return CType(result.ReturnValue,ISingleResult(Of Insert_HR_Leaves_TypesResult))
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_HR_Vacations_Types")>  _
-	Public Function Insert_HR_Vacations_Types(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Core_ID", DbType:="Int")> ByVal core_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_AR", DbType:="NVarChar(200)")> ByVal name_AR As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_En", DbType:="NVarChar(200)")> ByVal name_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Max_Value", DbType:="Int")> ByVal max_Value As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Is_Active", DbType:="Bit")> ByVal is_Active As System.Nullable(Of Boolean)) As ISingleResult(Of Insert_HR_Vacations_TypesResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), core_ID, name_AR, name_En, max_Value, addedUser, is_Active)
+	Public Function Insert_HR_Vacations_Types(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Core_ID", DbType:="Int")> ByVal core_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_AR", DbType:="NVarChar(200)")> ByVal name_AR As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_En", DbType:="NVarChar(200)")> ByVal name_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Max_Value", DbType:="Int")> ByVal max_Value As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Is_Active", DbType:="Bit")> ByVal is_Active As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Sort_Order", DbType:="Int")> ByVal sort_Order As System.Nullable(Of Integer)) As ISingleResult(Of Insert_HR_Vacations_TypesResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), core_ID, name_AR, name_En, max_Value, addedUser, is_Active, sort_Order)
 		Return CType(result.ReturnValue,ISingleResult(Of Insert_HR_Vacations_TypesResult))
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_JobTitle_Items")>  _
-	Public Function Insert_JobTitle_Items(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_ID", DbType:="Int")> ByVal jobTitle_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Tool_Number", DbType:="NVarChar(100)")> ByVal tool_Number As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Supplier_Account_ID", DbType:="Int")> ByVal supplier_Account_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="MaintenanceCompanyID", DbType:="Int")> ByVal maintenanceCompanyID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ItemTypeID", DbType:="Int")> ByVal itemTypeID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_Ar", DbType:="NVarChar(MAX)")> ByVal policies_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_En", DbType:="NVarChar(MAX)")> ByVal policies_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_JobTitle_ItemsResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), jobTitle_ID, title_Ar, title_En, tool_Number, supplier_Account_ID, maintenanceCompanyID, itemTypeID, policies_Ar, policies_En, working_Method_Video_Ar, working_Method_Video_En, evaluation_Method_Video_Ar, evaluation_Method_Video_En, addedUser)
+	Public Function Insert_JobTitle_Items(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_ID", DbType:="Int")> ByVal jobTitle_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Tool_Number", DbType:="NVarChar(100)")> ByVal tool_Number As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Supplier_Account_ID", DbType:="Int")> ByVal supplier_Account_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="MaintenanceCompanyID", DbType:="Int")> ByVal maintenanceCompanyID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ItemTypeID", DbType:="Int")> ByVal itemTypeID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_JobTitle_ItemsResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), jobTitle_ID, title_Ar, title_En, tool_Number, supplier_Account_ID, maintenanceCompanyID, itemTypeID, addedUser)
 		Return CType(result.ReturnValue,ISingleResult(Of Insert_JobTitle_ItemsResult))
 	End Function
 	
@@ -294,32 +109,10 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_JobTitles")>  _
-	Public Function Insert_JobTitles( _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="DepartmentID", DbType:="Int")> ByVal departmentID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedDate", DbType:="DateTime")> ByVal addedDate As System.Nullable(Of Date),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyDate", DbType:="DateTime")> ByVal modifyDate As System.Nullable(Of Date),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByRef iD As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_Ar", DbType:="NVarChar(MAX)")> ByVal policies_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_En", DbType:="NVarChar(MAX)")> ByVal policies_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_En As String) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), departmentID, title_Ar, title_En, addedUser, addedDate, modifyUser, modifyDate, isDeleted, isActive, iD, policies_Ar, policies_En, working_Method_Video_Ar, working_Method_Video_En, evaluation_Method_Video_Ar, evaluation_Method_Video_En)
+	Public Function Insert_JobTitles(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="DepartmentID", DbType:="Int")> ByVal departmentID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedDate", DbType:="DateTime")> ByVal addedDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyDate", DbType:="DateTime")> ByVal modifyDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByRef iD As System.Nullable(Of Integer)) As Integer
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), departmentID, title_Ar, title_En, addedUser, addedDate, modifyUser, modifyDate, isDeleted, isActive, iD)
 		iD = CType(result.GetParameterValue(9),System.Nullable(Of Integer))
 		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Maintenance_Companies")>  _
-	Public Function Insert_Maintenance_Companies(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_Maintenance_CompaniesResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), title_Ar, title_En, addedUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Insert_Maintenance_CompaniesResult))
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Nationalities")>  _
@@ -339,48 +132,6 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), title_Ar, title_En, start_Time, end_Time, start_Time_Ramadan, end_Time_Ramadan, addedUser, newID)
 		newID = CType(result.GetParameterValue(7),System.Nullable(Of Integer))
 		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_TR_Level_Types")>  _
-	Public Function Insert_TR_Level_Types(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Image", DbType:="NVarChar(MAX)")> ByVal image As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(200)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(200)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Notes_Ar", DbType:="NVarChar(MAX)")> ByVal notes_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Notes_En", DbType:="NVarChar(MAX)")> ByVal notes_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_TR_Level_TypesResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), image, title_Ar, title_En, notes_Ar, notes_En, item_Order, addedUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Insert_TR_Level_TypesResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_TR_Level_UserType")>  _
-	Public Function Insert_TR_Level_UserType(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserType", DbType:="Int")> ByVal userType As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_TR_Level_UserTypeResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), levelID, userType, addedUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Insert_TR_Level_UserTypeResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_TR_Level_UserTypes_Bulk")>  _
-	Public Function Insert_TR_Level_UserTypes_Bulk(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserTypesCSV", DbType:="NVarChar(MAX)")> ByVal userTypesCSV As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), levelID, userTypesCSV, addedUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_TR_Training_Levels")>  _
-	Public Function Insert_TR_Training_Levels(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BrandID", DbType:="Int")> ByVal brandID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelTypeID", DbType:="Int")> ByVal levelTypeID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Level_Image", DbType:="NVarChar(MAX)")> ByVal level_Image As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(200)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(200)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Summary_Ar", DbType:="NVarChar(1000)")> ByVal summary_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Summary_En", DbType:="NVarChar(1000)")> ByVal summary_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Notes_Ar", DbType:="NVarChar(MAX)")> ByVal notes_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Notes_En", DbType:="NVarChar(MAX)")> ByVal notes_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_TR_Training_LevelsResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), brandID, levelTypeID, level_Image, title_Ar, title_En, summary_Ar, summary_En, notes_Ar, notes_En, item_Order, addedUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Insert_TR_Training_LevelsResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_TR_Training_Videos")>  _
-	Public Function Insert_TR_Training_Videos(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Video_Image", DbType:="NVarChar(MAX)")> ByVal video_Image As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(500)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(500)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Summary_Ar", DbType:="NVarChar(MAX)")> ByVal summary_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Summary_En", DbType:="NVarChar(MAX)")> ByVal summary_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="VideoUrl_Ar", DbType:="NVarChar(MAX)")> ByVal videoUrl_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="VideoUrl_En", DbType:="NVarChar(MAX)")> ByVal videoUrl_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="DurationSeconds", DbType:="Int")> ByVal durationSeconds As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_TR_Training_VideosResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), levelID, video_Image, title_Ar, title_En, summary_Ar, summary_En, videoUrl_Ar, videoUrl_En, item_Order, durationSeconds, addedUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Insert_TR_Training_VideosResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_TR_User_Level_Progress")>  _
-	Public Function Insert_TR_User_Level_Progress(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="StartDate", DbType:="DateTime")> ByVal startDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="EndDate", DbType:="DateTime")> ByVal endDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Status", DbType:="Int")> ByVal status As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="CompletionPercent", DbType:="Int")> ByVal completionPercent As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_TR_User_Level_ProgressResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, levelID, startDate, endDate, status, completionPercent, addedUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Insert_TR_User_Level_ProgressResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_TR_User_Video_Progress")>  _
-	Public Function Insert_TR_User_Video_Progress(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="VideoID", DbType:="Int")> ByVal videoID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="StartDate", DbType:="DateTime")> ByVal startDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="EndDate", DbType:="DateTime")> ByVal endDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LastPositionSeconds", DbType:="Int")> ByVal lastPositionSeconds As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="CompletionPercent", DbType:="Int")> ByVal completionPercent As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Status", DbType:="Int")> ByVal status As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsCompleted", DbType:="Bit")> ByVal isCompleted As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="AddedUser", DbType:="Int")> ByVal addedUser As System.Nullable(Of Integer)) As ISingleResult(Of Insert_TR_User_Video_ProgressResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, videoID, startDate, endDate, lastPositionSeconds, completionPercent, status, isCompleted, addedUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Insert_TR_User_Video_ProgressResult))
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Users_Status")>  _
@@ -421,12 +172,6 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 		Return CType(result.ReturnValue,ISingleResult(Of Insert_UsersMembersResult))
 	End Function
 	
-	
-	
-	
-	
-	
-	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.QR_GetByToken")>  _
 	Public Function QR_GetByToken(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Token", DbType:="UniqueIdentifier")> ByVal token As System.Nullable(Of System.Guid)) As ISingleResult(Of QR_GetByTokenResult)
 		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), token)
@@ -438,8 +183,6 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), entityType, entityID)
 		Return CType(result.ReturnValue,ISingleResult(Of QR_GetOrCreateResult))
 	End Function
-	
-	
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Branches_All")>  _
 	Public Function Select_Branches_All() As ISingleResult(Of Select_Branches_AllResult)
@@ -475,138 +218,6 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 	Public Function Select_Brands_ForDDL() As ISingleResult(Of Select_Brands_ForDDLResult)
 		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
 		Return CType(result.ReturnValue,ISingleResult(Of Select_Brands_ForDDLResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_All")>  _
-	Public Function Select_Checklist_All() As ISingleResult(Of Select_Checklist_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_ByBranchID")>  _
-	Public Function Select_Checklist_ByBranchID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Branch_ID", DbType:="Int")> ByVal branch_ID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_ByBranchIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), branch_ID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_ByBranchIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_ByBrandID")>  _
-	Public Function Select_Checklist_ByBrandID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brand_ID", DbType:="Int")> ByVal brand_ID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_ByBrandIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), brand_ID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_ByBrandIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_ByDepartmentID")>  _
-	Public Function Select_Checklist_ByDepartmentID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Department_ID", DbType:="Int")> ByVal department_ID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_ByDepartmentIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), department_ID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_ByDepartmentIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_ByID")>  _
-	Public Function Select_Checklist_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_ByJobTitleID")>  _
-	Public Function Select_Checklist_ByJobTitleID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_ID", DbType:="Int")> ByVal jobTitle_ID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_ByJobTitleIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), jobTitle_ID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_ByJobTitleIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_ByJobTitleItemID")>  _
-	Public Function Select_Checklist_ByJobTitleItemID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_Items_ID", DbType:="Int")> ByVal jobTitle_Items_ID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_ByJobTitleItemIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), jobTitle_Items_ID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_ByJobTitleItemIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_Employee_All")>  _
-	Public Function Select_Checklist_Employee_All() As ISingleResult(Of Select_Checklist_Employee_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_Employee_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_Employee_ByBranchID")>  _
-	Public Function Select_Checklist_Employee_ByBranchID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Branch_ID", DbType:="Int")> ByVal branch_ID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_Employee_ByBranchIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), branch_ID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_Employee_ByBranchIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_Employee_ByBrandID")>  _
-	Public Function Select_Checklist_Employee_ByBrandID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brand_ID", DbType:="Int")> ByVal brand_ID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_Employee_ByBrandIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), brand_ID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_Employee_ByBrandIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_Employee_ByDepartmentID")>  _
-	Public Function Select_Checklist_Employee_ByDepartmentID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Department_ID", DbType:="Int")> ByVal department_ID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_Employee_ByDepartmentIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), department_ID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_Employee_ByDepartmentIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_Employee_ByID")>  _
-	Public Function Select_Checklist_Employee_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_Employee_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_Employee_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_Employee_ByJobTitleID")>  _
-	Public Function Select_Checklist_Employee_ByJobTitleID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_ID", DbType:="Int")> ByVal jobTitle_ID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_Employee_ByJobTitleIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), jobTitle_ID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_Employee_ByJobTitleIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_Employee_ByJobTitleItemID")>  _
-	Public Function Select_Checklist_Employee_ByJobTitleItemID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_Items_ID", DbType:="Int")> ByVal jobTitle_Items_ID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_Employee_ByJobTitleItemIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), jobTitle_Items_ID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_Employee_ByJobTitleItemIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_Employee_ByUsersTypesID")>  _
-	Public Function Select_Checklist_Employee_ByUsersTypesID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Users_TypesID", DbType:="Int")> ByVal users_TypesID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_Employee_ByUsersTypesIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), users_TypesID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_Employee_ByUsersTypesIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_Employees_ForManage")>  _
-	Public Function Select_Checklist_Employees_ForManage(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Users_TypesID", DbType:="Int")> ByVal users_TypesID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BrandID", DbType:="Int")> ByVal brandID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BranchID", DbType:="Int")> ByVal branchID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="DepartmentID", DbType:="Int")> ByVal departmentID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitleID", DbType:="Int")> ByVal jobTitleID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ShiftID", DbType:="Int")> ByVal shiftID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Search", DbType:="NVarChar(200)")> ByVal search As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitleItemID", DbType:="Int")> ByVal jobTitleItemID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_Employees_ForManageResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), users_TypesID, brandID, branchID, departmentID, jobTitleID, shiftID, search, jobTitleItemID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_Employees_ForManageResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_Filtered")>  _
-	Public Function Select_Checklist_Filtered(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BrandID", DbType:="Int")> ByVal brandID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BranchID", DbType:="Int")> ByVal branchID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="DepartmentID", DbType:="Int")> ByVal departmentID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitleID", DbType:="Int")> ByVal jobTitleID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ShiftID", DbType:="Int")> ByVal shiftID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Search", DbType:="NVarChar(200)")> ByVal search As String) As ISingleResult(Of Select_Checklist_FilteredResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), brandID, branchID, departmentID, jobTitleID, shiftID, search)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_FilteredResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_ForEvaluation")>  _
-	Public Function Select_Checklist_ForEvaluation(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BrandID", DbType:="Int")> ByVal brandID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BranchID", DbType:="Int")> ByVal branchID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="DepartmentID", DbType:="Int")> ByVal departmentID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitleID", DbType:="Int")> ByVal jobTitleID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ShiftID", DbType:="Int")> ByVal shiftID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_ForEvaluationResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), brandID, branchID, departmentID, jobTitleID, shiftID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_ForEvaluationResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_ForManage")>  _
-	Public Function Select_Checklist_ForManage(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BranchID", DbType:="Int")> ByVal branchID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="DepartmentID", DbType:="Int")> ByVal departmentID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitleID", DbType:="Int")> ByVal jobTitleID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ShiftID", DbType:="Int")> ByVal shiftID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Search", DbType:="NVarChar(200)")> ByVal search As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitleItemID", DbType:="Int")> ByVal jobTitleItemID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_ForManageResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), branchID, departmentID, jobTitleID, shiftID, search, jobTitleItemID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_ForManageResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_Types_All")>  _
-	Public Function Select_Checklist_Types_All() As ISingleResult(Of Select_Checklist_Types_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_Types_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Checklist_Types_ByID")>  _
-	Public Function Select_Checklist_Types_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_Checklist_Types_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Checklist_Types_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_ChecklistEmployee_ForEmployee")>  _
-	Public Function Select_ChecklistEmployee_ForEmployee(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="EmployeeID", DbType:="Int")> ByVal employeeID As System.Nullable(Of Integer)) As ISingleResult(Of Select_ChecklistEmployee_ForEmployeeResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), employeeID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_ChecklistEmployee_ForEmployeeResult))
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Complaints_All")>  _
@@ -649,138 +260,6 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 	Public Function Select_Departments_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_Departments_ByIDResult)
 		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
 		Return CType(result.ReturnValue,ISingleResult(Of Select_Departments_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_All")>  _
-	Public Function Select_Evaluations_All() As ISingleResult(Of Select_Evaluations_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_Attachments_All")>  _
-	Public Function Select_Evaluations_Attachments_All() As ISingleResult(Of Select_Evaluations_Attachments_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_Attachments_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_Attachments_ByEvaluation_ID")>  _
-	Public Function Select_Evaluations_Attachments_ByEvaluation_ID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_ID", DbType:="Int")> ByVal evaluation_ID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Evaluations_Attachments_ByEvaluation_IDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), evaluation_ID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_Attachments_ByEvaluation_IDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_Attachments_ByID")>  _
-	Public Function Select_Evaluations_Attachments_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_Evaluations_Attachments_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_Attachments_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_ByBranchID")>  _
-	Public Function Select_Evaluations_ByBranchID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BranchID", DbType:="Int")> ByVal branchID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ShiftID", DbType:="Int")> ByVal shiftID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Evaluations_ByBranchIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), branchID, shiftID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_ByBranchIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_ByBrandID")>  _
-	Public Function Select_Evaluations_ByBrandID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BrandID", DbType:="Int")> ByVal brandID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ShiftID", DbType:="Int")> ByVal shiftID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Evaluations_ByBrandIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), brandID, shiftID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_ByBrandIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_ByDepartmentID")>  _
-	Public Function Select_Evaluations_ByDepartmentID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="DepartmentID", DbType:="Int")> ByVal departmentID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ShiftID", DbType:="Int")> ByVal shiftID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Evaluations_ByDepartmentIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), departmentID, shiftID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_ByDepartmentIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_ByEmployeeID")>  _
-	Public Function Select_Evaluations_ByEmployeeID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="EmployeeID", DbType:="Int")> ByVal employeeID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Evaluations_ByEmployeeIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), employeeID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_ByEmployeeIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_ByID")>  _
-	Public Function Select_Evaluations_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_Evaluations_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_Employees_All")>  _
-	Public Function Select_Evaluations_Employees_All() As ISingleResult(Of Select_Evaluations_Employees_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_Employees_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_Employees_Attachments_All")>  _
-	Public Function Select_Evaluations_Employees_Attachments_All() As ISingleResult(Of Select_Evaluations_Employees_Attachments_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_Employees_Attachments_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_Employees_Attachments_ByEvaluation_ID")>  _
-	Public Function Select_Evaluations_Employees_Attachments_ByEvaluation_ID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_ID", DbType:="Int")> ByVal evaluation_ID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Evaluations_Employees_Attachments_ByEvaluation_IDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), evaluation_ID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_Employees_Attachments_ByEvaluation_IDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_Employees_Attachments_ByID")>  _
-	Public Function Select_Evaluations_Employees_Attachments_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_Evaluations_Employees_Attachments_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_Employees_Attachments_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_Employees_ByBranchID")>  _
-	Public Function Select_Evaluations_Employees_ByBranchID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BranchID", DbType:="Int")> ByVal branchID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ShiftID", DbType:="Int")> ByVal shiftID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Evaluations_Employees_ByBranchIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), branchID, shiftID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_Employees_ByBranchIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_Employees_ByBrandID")>  _
-	Public Function Select_Evaluations_Employees_ByBrandID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BrandID", DbType:="Int")> ByVal brandID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ShiftID", DbType:="Int")> ByVal shiftID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Evaluations_Employees_ByBrandIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), brandID, shiftID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_Employees_ByBrandIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_Employees_ByDepartmentID")>  _
-	Public Function Select_Evaluations_Employees_ByDepartmentID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="DepartmentID", DbType:="Int")> ByVal departmentID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ShiftID", DbType:="Int")> ByVal shiftID As System.Nullable(Of Integer)) As ISingleResult(Of Select_Evaluations_Employees_ByDepartmentIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), departmentID, shiftID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_Employees_ByDepartmentIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_Employees_Types_All")>  _
-	Public Function Select_Evaluations_Employees_Types_All() As ISingleResult(Of Select_Evaluations_Employees_Types_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_Employees_Types_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_Employees_Types_ByID")>  _
-	Public Function Select_Evaluations_Employees_Types_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_Evaluations_Employees_Types_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_Employees_Types_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_Types_All")>  _
-	Public Function Select_Evaluations_Types_All() As ISingleResult(Of Select_Evaluations_Types_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_Types_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Evaluations_Types_ByID")>  _
-	Public Function Select_Evaluations_Types_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_Evaluations_Types_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Evaluations_Types_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_EvaluationsEmployees_Attachments_ByEvaluation_ID")>  _
-	Public Function Select_EvaluationsEmployees_Attachments_ByEvaluation_ID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="EvaluationID", DbType:="Int")> ByVal evaluationID As System.Nullable(Of Integer)) As ISingleResult(Of Select_EvaluationsEmployees_Attachments_ByEvaluation_IDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), evaluationID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_EvaluationsEmployees_Attachments_ByEvaluation_IDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_EvaluationsEmployees_ByEmployeeID")>  _
-	Public Function Select_EvaluationsEmployees_ByEmployeeID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="EmployeeID", DbType:="Int")> ByVal employeeID As System.Nullable(Of Integer)) As ISingleResult(Of Select_EvaluationsEmployees_ByEmployeeIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), employeeID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_EvaluationsEmployees_ByEmployeeIDResult))
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Genders_All")>  _
@@ -915,12 +394,6 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 		Return CType(result.ReturnValue,ISingleResult(Of Select_JobTitles_ByIDResult))
 	End Function
 	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Maintenance_Companies_All")>  _
-	Public Function Select_Maintenance_Companies_All() As ISingleResult(Of Select_Maintenance_Companies_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_Maintenance_Companies_AllResult))
-	End Function
-	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Maintenance_Companies_ByID")>  _
 	Public Function Select_Maintenance_Companies_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_Maintenance_Companies_ByIDResult)
 		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
@@ -961,168 +434,6 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 	Public Function Select_Shift_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_Shift_ByIDResult)
 		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
 		Return CType(result.ReturnValue,ISingleResult(Of Select_Shift_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Level_Types_All")>  _
-	Public Function Select_TR_Level_Types_All() As ISingleResult(Of Select_TR_Level_Types_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Level_Types_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Level_Types_ByID")>  _
-	Public Function Select_TR_Level_Types_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_Level_Types_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Level_Types_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Level_Types_Filter")>  _
-	Public Function Select_TR_Level_Types_Filter(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Keyword", DbType:="NVarChar(200)")> ByVal keyword As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As ISingleResult(Of Select_TR_Level_Types_FilterResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), keyword, isActive)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Level_Types_FilterResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Level_Types_ForDDL")>  _
-	Public Function Select_TR_Level_Types_ForDDL() As ISingleResult(Of Select_TR_Level_Types_ForDDLResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Level_Types_ForDDLResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Level_UserTypes_ByLevelID")>  _
-	Public Function Select_TR_Level_UserTypes_ByLevelID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_Level_UserTypes_ByLevelIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), levelID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Level_UserTypes_ByLevelIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Training_Levels_All")>  _
-	Public Function Select_TR_Training_Levels_All() As ISingleResult(Of Select_TR_Training_Levels_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Training_Levels_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Training_Levels_ByID")>  _
-	Public Function Select_TR_Training_Levels_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_Training_Levels_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Training_Levels_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Training_Levels_Filter")>  _
-	Public Function Select_TR_Training_Levels_Filter(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BrandID", DbType:="Int")> ByVal brandID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelTypeID", DbType:="Int")> ByVal levelTypeID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Keyword", DbType:="NVarChar(200)")> ByVal keyword As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As ISingleResult(Of Select_TR_Training_Levels_FilterResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), brandID, levelTypeID, keyword, isActive)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Training_Levels_FilterResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Training_Levels_ForDDL_ByBrandID")>  _
-	Public Function Select_TR_Training_Levels_ForDDL_ByBrandID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BrandID", DbType:="Int")> ByVal brandID As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_Training_Levels_ForDDL_ByBrandIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), brandID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Training_Levels_ForDDL_ByBrandIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Training_Levels_Status_All")>  _
-	Public Function Select_TR_Training_Levels_Status_All() As ISingleResult(Of Select_TR_Training_Levels_Status_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Training_Levels_Status_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Training_Levels_WithStats_ByUserType_And_LevelType")>  _
-	Public Function Select_TR_Training_Levels_WithStats_ByUserType_And_LevelType(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserType", DbType:="Int")> ByVal userType As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelTypeID", DbType:="Int")> ByVal levelTypeID As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_Training_Levels_WithStats_ByUserType_And_LevelTypeResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, userType, levelTypeID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Training_Levels_WithStats_ByUserType_And_LevelTypeResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Training_Videos_All")>  _
-	Public Function Select_TR_Training_Videos_All() As ISingleResult(Of Select_TR_Training_Videos_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Training_Videos_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Training_Videos_ByID")>  _
-	Public Function Select_TR_Training_Videos_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_Training_Videos_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Training_Videos_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Training_Videos_ByLevelID")>  _
-	Public Function Select_TR_Training_Videos_ByLevelID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_Training_Videos_ByLevelIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), levelID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Training_Videos_ByLevelIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Training_Videos_ByLevelID_AndUserID")>  _
-	Public Function Select_TR_Training_Videos_ByLevelID_AndUserID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_Training_Videos_ByLevelID_AndUserIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), levelID, userID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Training_Videos_ByLevelID_AndUserIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Training_Videos_ByLevelID_UserID_AndVideoID")>  _
-	Public Function Select_TR_Training_Videos_ByLevelID_UserID_AndVideoID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="VideoID", DbType:="Int")> ByVal videoID As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_Training_Videos_ByLevelID_UserID_AndVideoIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), levelID, userID, videoID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Training_Videos_ByLevelID_UserID_AndVideoIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Training_Videos_Filter")>  _
-	Public Function Select_TR_Training_Videos_Filter(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BrandID", DbType:="Int")> ByVal brandID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Keyword", DbType:="NVarChar(200)")> ByVal keyword As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As ISingleResult(Of Select_TR_Training_Videos_FilterResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), brandID, levelID, keyword, isActive)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Training_Videos_FilterResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Training_Videos_NextVideoID_ByLevelID_And_CurrentVideoID")>  _
-	Public Function Select_TR_Training_Videos_NextVideoID_ByLevelID_And_CurrentVideoID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="CurrentVideoID", DbType:="Int")> ByVal currentVideoID As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_Training_Videos_NextVideoID_ByLevelID_And_CurrentVideoIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), levelID, currentVideoID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Training_Videos_NextVideoID_ByLevelID_And_CurrentVideoIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_Training_Videos_Status_All")>  _
-	Public Function Select_TR_Training_Videos_Status_All() As ISingleResult(Of Select_TR_Training_Videos_Status_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_Training_Videos_Status_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_User_Level_Progress_All")>  _
-	Public Function Select_TR_User_Level_Progress_All() As ISingleResult(Of Select_TR_User_Level_Progress_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_User_Level_Progress_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_User_Level_Progress_ByID")>  _
-	Public Function Select_TR_User_Level_Progress_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_User_Level_Progress_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_User_Level_Progress_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_User_Level_Progress_ByLevelID")>  _
-	Public Function Select_TR_User_Level_Progress_ByLevelID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_User_Level_Progress_ByLevelIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), levelID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_User_Level_Progress_ByLevelIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_User_Level_Progress_ByUserID")>  _
-	Public Function Select_TR_User_Level_Progress_ByUserID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_User_Level_Progress_ByUserIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_User_Level_Progress_ByUserIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_User_Level_Progress_ByUserID_And_LevelID")>  _
-	Public Function Select_TR_User_Level_Progress_ByUserID_And_LevelID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_User_Level_Progress_ByUserID_And_LevelIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, levelID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_User_Level_Progress_ByUserID_And_LevelIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_User_Video_Progress_All")>  _
-	Public Function Select_TR_User_Video_Progress_All() As ISingleResult(Of Select_TR_User_Video_Progress_AllResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo))
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_User_Video_Progress_AllResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_User_Video_Progress_ByID")>  _
-	Public Function Select_TR_User_Video_Progress_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_User_Video_Progress_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_User_Video_Progress_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_TR_User_Video_Progress_ByUserID_And_VideoID")>  _
-	Public Function Select_TR_User_Video_Progress_ByUserID_And_VideoID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="VideoID", DbType:="Int")> ByVal videoID As System.Nullable(Of Integer)) As ISingleResult(Of Select_TR_User_Video_Progress_ByUserID_And_VideoIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, videoID)
-		Return CType(result.ReturnValue,ISingleResult(Of Select_TR_User_Video_Progress_ByUserID_And_VideoIDResult))
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_User_Types_ForDDL")>  _
@@ -1203,35 +514,9 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 		Return CType(result.ReturnValue,ISingleResult(Of Select_UsersMembers_FilterResult))
 	End Function
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Sync_TR_Level_UserTypes")>  _
-	Public Function Sync_TR_Level_UserTypes(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserTypesCSV", DbType:="NVarChar(MAX)")> ByVal userTypesCSV As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), levelID, userTypesCSV, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Branches_ByID")>  _
-	Public Function Update_Branches_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BrandID", DbType:="Int")> ByVal brandID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyDate", DbType:="DateTime")> ByVal modifyDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_Ar", DbType:="NVarChar(MAX)")> ByVal policies_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_En", DbType:="NVarChar(MAX)")> ByVal policies_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_En As String) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, brandID, title_Ar, title_En, modifyUser, modifyDate, isActive, policies_Ar, policies_En, working_Method_Video_Ar, working_Method_Video_En, evaluation_Method_Video_Ar, evaluation_Method_Video_En)
+	Public Function Update_Branches_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BrandID", DbType:="Int")> ByVal brandID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyDate", DbType:="DateTime")> ByVal modifyDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As Integer
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, brandID, title_Ar, title_En, modifyUser, modifyDate, isActive)
 		Return CType(result.ReturnValue,Integer)
 	End Function
 	
@@ -1248,8 +533,8 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Brands_ByID")>  _
-	Public Function Update_Brands_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Logo", DbType:="NVarChar(MAX)")> ByVal logo As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_Ar", DbType:="NVarChar(MAX)")> ByVal policies_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_En", DbType:="NVarChar(MAX)")> ByVal policies_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_En As String) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, logo, title_Ar, title_En, modifyUser, isActive, policies_Ar, policies_En, working_Method_Video_Ar, working_Method_Video_En, evaluation_Method_Video_Ar, evaluation_Method_Video_En)
+	Public Function Update_Brands_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Logo", DbType:="NVarChar(MAX)")> ByVal logo As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As Integer
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, logo, title_Ar, title_En, modifyUser, isActive)
 		Return CType(result.ReturnValue,Integer)
 	End Function
 	
@@ -1265,71 +550,9 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 		Return CType(result.ReturnValue,Integer)
 	End Function
 	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Checklist_ByID")>  _
-	Public Function Update_Checklist_ByID( _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(DbType:="Int")> ByVal type As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brief_Ar", DbType:="NVarChar(MAX)")> ByVal brief_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brief_En", DbType:="NVarChar(MAX)")> ByVal brief_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brand_ID", DbType:="Int")> ByVal brand_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Branch_ID", DbType:="Int")> ByVal branch_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Department_ID", DbType:="Int")> ByVal department_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_ID", DbType:="Int")> ByVal jobTitle_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_Items_ID", DbType:="Int")> ByVal jobTitle_Items_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Shift_ID", DbType:="Int")> ByVal shift_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="CheckList_CategoryID", DbType:="Int")> ByVal checkList_CategoryID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Weight", DbType:="Float")> ByVal weight As System.Nullable(Of Double),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, type, title_Ar, title_En, brief_Ar, brief_En, brand_ID, branch_ID, department_ID, jobTitle_ID, jobTitle_Items_ID, shift_ID, checkList_CategoryID, weight, isActive, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Checklist_Employee_ByID")>  _
-	Public Function Update_Checklist_Employee_ByID( _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Users_TypesID", DbType:="Int")> ByVal users_TypesID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brief_Ar", DbType:="NVarChar(MAX)")> ByVal brief_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brief_En", DbType:="NVarChar(MAX)")> ByVal brief_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brand_ID", DbType:="Int")> ByVal brand_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Branch_ID", DbType:="Int")> ByVal branch_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Department_ID", DbType:="Int")> ByVal department_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_ID", DbType:="Int")> ByVal jobTitle_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_Items_ID", DbType:="Int")> ByVal jobTitle_Items_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Shift_ID", DbType:="Int")> ByVal shift_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="CheckList_CategoryID", DbType:="Int")> ByVal checkList_CategoryID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Weight", DbType:="Float")> ByVal weight As System.Nullable(Of Double),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, users_TypesID, title_Ar, title_En, brief_Ar, brief_En, brand_ID, branch_ID, department_ID, jobTitle_ID, jobTitle_Items_ID, shift_ID, checkList_CategoryID, weight, isActive, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Checklist_Types_ByID")>  _
-	Public Function Update_Checklist_Types_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, title_Ar, title_En, item_Order, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Checklist_Types_IsActive_ByID")>  _
-	Public Function Update_Checklist_Types_IsActive_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isActive, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Checklist_Types_IsDeleted_ByID")>  _
-	Public Function Update_Checklist_Types_IsDeleted_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isDeleted, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Departments_ByID")>  _
-	Public Function Update_Departments_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BranchID", DbType:="Int")> ByVal branchID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyDate", DbType:="DateTime")> ByVal modifyDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_Ar", DbType:="NVarChar(MAX)")> ByVal policies_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_En", DbType:="NVarChar(MAX)")> ByVal policies_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_En As String) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, branchID, title_Ar, title_En, modifyUser, modifyDate, isActive, policies_Ar, policies_En, working_Method_Video_Ar, working_Method_Video_En, evaluation_Method_Video_Ar, evaluation_Method_Video_En)
+	Public Function Update_Departments_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BranchID", DbType:="Int")> ByVal branchID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyDate", DbType:="DateTime")> ByVal modifyDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As Integer
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, branchID, title_Ar, title_En, modifyUser, modifyDate, isActive)
 		Return CType(result.ReturnValue,Integer)
 	End Function
 	
@@ -1342,154 +565,6 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Departments_IsDelete_ByID")>  _
 	Public Function Update_Departments_IsDelete_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean)) As Integer
 		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isDeleted)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_Attachments_ByID")>  _
-	Public Function Update_Evaluations_Attachments_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title", DbType:="NVarChar(MAX)")> ByVal title As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="File_Path", DbType:="NVarChar(MAX)")> ByVal file_Path As String) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, title, file_Path)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_ByID")>  _
-	Public Function Update_Evaluations_ByID( _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Type", DbType:="Int")> ByVal evaluation_Type As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brand_ID", DbType:="Int")> ByVal brand_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Branch_ID", DbType:="Int")> ByVal branch_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Department_ID", DbType:="Int")> ByVal department_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_ID", DbType:="Int")> ByVal jobTitle_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_Items_ID", DbType:="Int")> ByVal jobTitle_Items_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Shift_ID", DbType:="Int")> ByVal shift_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Employee_is_known", DbType:="Bit")> ByVal employee_is_known As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Employee_ID", DbType:="NVarChar(MAX)")> ByVal employee_ID As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Checklist_IDs", DbType:="NVarChar(MAX)")> ByVal checklist_IDs As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Weight", DbType:="Float")> ByVal weight As System.Nullable(Of Double),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Notes", DbType:="NVarChar(MAX)")> ByVal notes As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsSolved", DbType:="Bit")> ByVal isSolved As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="SolvedDate", DbType:="DateTime")> ByVal solvedDate As System.Nullable(Of Date)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, evaluation_Type, brand_ID, branch_ID, department_ID, jobTitle_ID, jobTitle_Items_ID, shift_ID, employee_is_known, employee_ID, checklist_IDs, weight, notes, isActive, isDeleted, isSolved, solvedDate)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_Employees_Attachments_ByID")>  _
-	Public Function Update_Evaluations_Employees_Attachments_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title", DbType:="NVarChar(MAX)")> ByVal title As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="File_Path", DbType:="NVarChar(MAX)")> ByVal file_Path As String) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, title, file_Path)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_Employees_ByID")>  _
-	Public Function Update_Evaluations_Employees_ByID( _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Type", DbType:="Int")> ByVal evaluation_Type As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brand_ID", DbType:="Int")> ByVal brand_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Branch_ID", DbType:="Int")> ByVal branch_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Department_ID", DbType:="Int")> ByVal department_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_ID", DbType:="Int")> ByVal jobTitle_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_Items_ID", DbType:="Int")> ByVal jobTitle_Items_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Shift_ID", DbType:="Int")> ByVal shift_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Employee_is_known", DbType:="Bit")> ByVal employee_is_known As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Employee_ID", DbType:="NVarChar(MAX)")> ByVal employee_ID As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Checklist_IDs", DbType:="NVarChar(MAX)")> ByVal checklist_IDs As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Weight", DbType:="Float")> ByVal weight As System.Nullable(Of Double),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Notes", DbType:="NVarChar(MAX)")> ByVal notes As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsSolved", DbType:="Bit")> ByVal isSolved As System.Nullable(Of Boolean),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="SolvedDate", DbType:="DateTime")> ByVal solvedDate As System.Nullable(Of Date)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, evaluation_Type, brand_ID, branch_ID, department_ID, jobTitle_ID, jobTitle_Items_ID, shift_ID, employee_is_known, employee_ID, checklist_IDs, weight, notes, isActive, isDeleted, isSolved, solvedDate)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_Employees_IsActive_ByID")>  _
-	Public Function Update_Evaluations_Employees_IsActive_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isActive)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_Employees_IsDeleted_ByID")>  _
-	Public Function Update_Evaluations_Employees_IsDeleted_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isDeleted)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_Employees_IsSolved_ByDepartment")>  _
-	Public Function Update_Evaluations_Employees_IsSolved_ByDepartment(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="DepartmentID", DbType:="Int")> ByVal departmentID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ShiftID", DbType:="Int")> ByVal shiftID As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), departmentID, shiftID)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_Employees_IsSolved_ByID")>  _
-	Public Function Update_Evaluations_Employees_IsSolved_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsSolved", DbType:="Bit")> ByVal isSolved As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="SolvedDate", DbType:="DateTime")> ByVal solvedDate As System.Nullable(Of Date)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isSolved, solvedDate)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_Employees_Types_ByID")>  _
-	Public Function Update_Evaluations_Employees_Types_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, title_Ar, title_En, item_Order, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_Employees_Types_IsActive_ByID")>  _
-	Public Function Update_Evaluations_Employees_Types_IsActive_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isActive, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_Employees_Types_IsDeleted_ByID")>  _
-	Public Function Update_Evaluations_Employees_Types_IsDeleted_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isDeleted, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_IsActive_ByID")>  _
-	Public Function Update_Evaluations_IsActive_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isActive)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_IsDeleted_ByID")>  _
-	Public Function Update_Evaluations_IsDeleted_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isDeleted)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_IsSolved_ByDepartment")>  _
-	Public Function Update_Evaluations_IsSolved_ByDepartment(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="DepartmentID", DbType:="Int")> ByVal departmentID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ShiftID", DbType:="Int")> ByVal shiftID As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), departmentID, shiftID)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_IsSolved_ByID")>  _
-	Public Function Update_Evaluations_IsSolved_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsSolved", DbType:="Bit")> ByVal isSolved As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="SolvedDate", DbType:="DateTime")> ByVal solvedDate As System.Nullable(Of Date)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isSolved, solvedDate)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_Types_ByID")>  _
-	Public Function Update_Evaluations_Types_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, title_Ar, title_En, item_Order, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_Types_IsActive_ByID")>  _
-	Public Function Update_Evaluations_Types_IsActive_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isActive, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Evaluations_Types_IsDeleted_ByID")>  _
-	Public Function Update_Evaluations_Types_IsDeleted_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isDeleted, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_EvaluationsEmployees_IsSolved_ByEmployeeIDs")>  _
-	Public Function Update_EvaluationsEmployees_IsSolved_ByEmployeeIDs(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="EmployeeIDs", DbType:="NVarChar(MAX)")> ByVal employeeIDs As String) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), employeeIDs)
 		Return CType(result.ReturnValue,Integer)
 	End Function
 	
@@ -1512,8 +587,8 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_HR_Leaves_Types_ByID")>  _
-	Public Function Update_HR_Leaves_Types_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Core_ID", DbType:="Int")> ByVal core_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_AR", DbType:="NVarChar(200)")> ByVal name_AR As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_En", DbType:="NVarChar(200)")> ByVal name_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Max_Value", DbType:="Decimal(9,2)")> ByVal max_Value As System.Nullable(Of Decimal), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Is_Active", DbType:="Bit")> ByVal is_Active As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Modified_User", DbType:="Int")> ByVal modified_User As System.Nullable(Of Integer)) As ISingleResult(Of Update_HR_Leaves_Types_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, core_ID, name_AR, name_En, max_Value, is_Active, modified_User)
+	Public Function Update_HR_Leaves_Types_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Core_ID", DbType:="Int")> ByVal core_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_AR", DbType:="NVarChar(200)")> ByVal name_AR As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_En", DbType:="NVarChar(200)")> ByVal name_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Max_Value", DbType:="Decimal(9,2)")> ByVal max_Value As System.Nullable(Of Decimal), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Is_Active", DbType:="Bit")> ByVal is_Active As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Modified_User", DbType:="Int")> ByVal modified_User As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Sort_Order", DbType:="Int")> ByVal sort_Order As System.Nullable(Of Integer)) As ISingleResult(Of Update_HR_Leaves_Types_ByIDResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, core_ID, name_AR, name_En, max_Value, is_Active, modified_User, sort_Order)
 		Return CType(result.ReturnValue,ISingleResult(Of Update_HR_Leaves_Types_ByIDResult))
 	End Function
 	
@@ -1530,8 +605,8 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_HR_Vacations_Types_ByID")>  _
-	Public Function Update_HR_Vacations_Types_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Core_ID", DbType:="Int")> ByVal core_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_AR", DbType:="NVarChar(200)")> ByVal name_AR As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_En", DbType:="NVarChar(200)")> ByVal name_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Max_Value", DbType:="Int")> ByVal max_Value As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Is_Active", DbType:="Bit")> ByVal is_Active As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Modified_User", DbType:="Int")> ByVal modified_User As System.Nullable(Of Integer)) As ISingleResult(Of Update_HR_Vacations_Types_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, core_ID, name_AR, name_En, max_Value, is_Active, modified_User)
+	Public Function Update_HR_Vacations_Types_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Core_ID", DbType:="Int")> ByVal core_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_AR", DbType:="NVarChar(200)")> ByVal name_AR As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Name_En", DbType:="NVarChar(200)")> ByVal name_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Max_Value", DbType:="Int")> ByVal max_Value As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Is_Active", DbType:="Bit")> ByVal is_Active As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Modified_User", DbType:="Int")> ByVal modified_User As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Sort_Order", DbType:="Int")> ByVal sort_Order As System.Nullable(Of Integer)) As ISingleResult(Of Update_HR_Vacations_Types_ByIDResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, core_ID, name_AR, name_En, max_Value, is_Active, modified_User, sort_Order)
 		Return CType(result.ReturnValue,ISingleResult(Of Update_HR_Vacations_Types_ByIDResult))
 	End Function
 	
@@ -1548,24 +623,8 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_JobTitle_Items_ByID")>  _
-	Public Function Update_JobTitle_Items_ByID( _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_ID", DbType:="Int")> ByVal jobTitle_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Tool_Number", DbType:="NVarChar(100)")> ByVal tool_Number As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Supplier_Account_ID", DbType:="Int")> ByVal supplier_Account_ID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="MaintenanceCompanyID", DbType:="Int")> ByVal maintenanceCompanyID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ItemTypeID", DbType:="Int")> ByVal itemTypeID As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_Ar", DbType:="NVarChar(MAX)")> ByVal policies_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_En", DbType:="NVarChar(MAX)")> ByVal policies_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_Ar As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_En As String,  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer),  _
-				<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, jobTitle_ID, title_Ar, title_En, tool_Number, supplier_Account_ID, maintenanceCompanyID, itemTypeID, policies_Ar, policies_En, working_Method_Video_Ar, working_Method_Video_En, evaluation_Method_Video_Ar, evaluation_Method_Video_En, modifyUser, isActive)
+	Public Function Update_JobTitle_Items_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="JobTitle_ID", DbType:="Int")> ByVal jobTitle_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Tool_Number", DbType:="NVarChar(100)")> ByVal tool_Number As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Supplier_Account_ID", DbType:="Int")> ByVal supplier_Account_ID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="MaintenanceCompanyID", DbType:="Int")> ByVal maintenanceCompanyID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ItemTypeID", DbType:="Int")> ByVal itemTypeID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As Integer
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, jobTitle_ID, title_Ar, title_En, tool_Number, supplier_Account_ID, maintenanceCompanyID, itemTypeID, modifyUser, isActive)
 		Return CType(result.ReturnValue,Integer)
 	End Function
 	
@@ -1600,8 +659,8 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_JobTitles_ByID")>  _
-	Public Function Update_JobTitles_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="DepartmentID", DbType:="Int")> ByVal departmentID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyDate", DbType:="DateTime")> ByVal modifyDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_Ar", DbType:="NVarChar(MAX)")> ByVal policies_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Policies_En", DbType:="NVarChar(MAX)")> ByVal policies_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Working_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal working_Method_Video_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")> ByVal evaluation_Method_Video_En As String) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, departmentID, title_Ar, title_En, modifyUser, modifyDate, isActive, policies_Ar, policies_En, working_Method_Video_Ar, working_Method_Video_En, evaluation_Method_Video_Ar, evaluation_Method_Video_En)
+	Public Function Update_JobTitles_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="DepartmentID", DbType:="Int")> ByVal departmentID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyDate", DbType:="DateTime")> ByVal modifyDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As Integer
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, departmentID, title_Ar, title_En, modifyUser, modifyDate, isActive)
 		Return CType(result.ReturnValue,Integer)
 	End Function
 	
@@ -1617,21 +676,9 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 		Return CType(result.ReturnValue,Integer)
 	End Function
 	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Maintenance_Companies_ByID")>  _
-	Public Function Update_Maintenance_Companies_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(MAX)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(MAX)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, title_Ar, title_En, modifyUser, isActive)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Maintenance_Companies_IsActive_ByID")>  _
 	Public Function Update_Maintenance_Companies_IsActive_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
 		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isActive, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Maintenance_Companies_IsDeleted_ByID")>  _
-	Public Function Update_Maintenance_Companies_IsDeleted_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isDeleted, modifyUser)
 		Return CType(result.ReturnValue,Integer)
 	End Function
 	
@@ -1687,132 +734,6 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 	Public Function Update_Shift_IsDeleted_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean)) As Integer
 		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isDeleted)
 		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_Level_Types_ByID")>  _
-	Public Function Update_TR_Level_Types_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Image", DbType:="NVarChar(MAX)")> ByVal image As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(200)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(200)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Notes_Ar", DbType:="NVarChar(MAX)")> ByVal notes_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Notes_En", DbType:="NVarChar(MAX)")> ByVal notes_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As ISingleResult(Of Update_TR_Level_Types_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, image, title_Ar, title_En, notes_Ar, notes_En, item_Order, isActive, modifyUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_Level_Types_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_Level_Types_IsActive_ByID")>  _
-	Public Function Update_TR_Level_Types_IsActive_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As ISingleResult(Of Update_TR_Level_Types_IsActive_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isActive, modifyUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_Level_Types_IsActive_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_Level_Types_IsDeleted_ByID")>  _
-	Public Function Update_TR_Level_Types_IsDeleted_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As ISingleResult(Of Update_TR_Level_Types_IsDeleted_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, modifyUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_Level_Types_IsDeleted_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_Level_UserTypes_IsDeleted_ByID")>  _
-	Public Function Update_TR_Level_UserTypes_IsDeleted_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isDeleted, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_Training_Levels_ByID")>  _
-	Public Function Update_TR_Training_Levels_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="BrandID", DbType:="Int")> ByVal brandID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelTypeID", DbType:="Int")> ByVal levelTypeID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Level_Image", DbType:="NVarChar(MAX)")> ByVal level_Image As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(200)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(200)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Summary_Ar", DbType:="NVarChar(1000)")> ByVal summary_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Summary_En", DbType:="NVarChar(1000)")> ByVal summary_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Notes_Ar", DbType:="NVarChar(MAX)")> ByVal notes_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Notes_En", DbType:="NVarChar(MAX)")> ByVal notes_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, brandID, levelTypeID, level_Image, title_Ar, title_En, summary_Ar, summary_En, notes_Ar, notes_En, item_Order, isActive, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_Training_Levels_IsDeleted_ByID")>  _
-	Public Function Update_TR_Training_Levels_IsDeleted_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isDeleted, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_Training_Videos_ByID")>  _
-	Public Function Update_TR_Training_Videos_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Video_Image", DbType:="NVarChar(MAX)")> ByVal video_Image As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_Ar", DbType:="NVarChar(500)")> ByVal title_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title_En", DbType:="NVarChar(500)")> ByVal title_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Summary_Ar", DbType:="NVarChar(MAX)")> ByVal summary_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Summary_En", DbType:="NVarChar(MAX)")> ByVal summary_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="VideoUrl_Ar", DbType:="NVarChar(MAX)")> ByVal videoUrl_Ar As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="VideoUrl_En", DbType:="NVarChar(MAX)")> ByVal videoUrl_En As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Item_Order", DbType:="Int")> ByVal item_Order As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="DurationSeconds", DbType:="Int")> ByVal durationSeconds As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, levelID, video_Image, title_Ar, title_En, summary_Ar, summary_En, videoUrl_Ar, videoUrl_En, item_Order, durationSeconds, isActive, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_Training_Videos_IsDeleted_ByID")>  _
-	Public Function Update_TR_Training_Videos_IsDeleted_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsDeleted", DbType:="Bit")> ByVal isDeleted As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As Integer
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, isDeleted, modifyUser)
-		Return CType(result.ReturnValue,Integer)
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_User_Level_Progress_ByID")>  _
-	Public Function Update_TR_User_Level_Progress_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="StartDate", DbType:="DateTime")> ByVal startDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="EndDate", DbType:="DateTime")> ByVal endDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Status", DbType:="Int")> ByVal status As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="CompletionPercent", DbType:="Int")> ByVal completionPercent As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As ISingleResult(Of Update_TR_User_Level_Progress_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, userID, levelID, startDate, endDate, status, completionPercent, modifyUser, isActive)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_User_Level_Progress_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_User_Level_Progress_ByUserID_And_LevelID")>  _
-	Public Function Update_TR_User_Level_Progress_ByUserID_And_LevelID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="StartDate", DbType:="DateTime")> ByVal startDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="EndDate", DbType:="DateTime")> ByVal endDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Status", DbType:="Int")> ByVal status As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="CompletionPercent", DbType:="Int")> ByVal completionPercent As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsActive", DbType:="Bit")> ByVal isActive As System.Nullable(Of Boolean)) As ISingleResult(Of Update_TR_User_Level_Progress_ByUserID_And_LevelIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, levelID, startDate, endDate, status, completionPercent, modifyUser, isActive)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_User_Level_Progress_ByUserID_And_LevelIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_User_Level_Progress_CompletionPercent_ByUserID_And_LevelID")>  _
-	Public Function Update_TR_User_Level_Progress_CompletionPercent_ByUserID_And_LevelID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="CompletionPercent", DbType:="Int")> ByVal completionPercent As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As ISingleResult(Of Update_TR_User_Level_Progress_CompletionPercent_ByUserID_And_LevelIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, levelID, completionPercent, modifyUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_User_Level_Progress_CompletionPercent_ByUserID_And_LevelIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_User_Level_Progress_EndDate_ByUserID_And_LevelID")>  _
-	Public Function Update_TR_User_Level_Progress_EndDate_ByUserID_And_LevelID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="EndDate", DbType:="DateTime")> ByVal endDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As ISingleResult(Of Update_TR_User_Level_Progress_EndDate_ByUserID_And_LevelIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, levelID, endDate, modifyUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_User_Level_Progress_EndDate_ByUserID_And_LevelIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_User_Level_Progress_IsComplet_ByUserID_And_LevelID")>  _
-	Public Function Update_TR_User_Level_Progress_IsComplet_ByUserID_And_LevelID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="EndDate", DbType:="DateTime")> ByVal endDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Status", DbType:="Int")> ByVal status As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="CompletionPercent", DbType:="Int")> ByVal completionPercent As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As ISingleResult(Of Update_TR_User_Level_Progress_IsComplet_ByUserID_And_LevelIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, levelID, endDate, status, completionPercent, modifyUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_User_Level_Progress_IsComplet_ByUserID_And_LevelIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_User_Level_Progress_Status_ByID")>  _
-	Public Function Update_TR_User_Level_Progress_Status_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="Int")> ByVal iD As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Status", DbType:="Int")> ByVal status As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As ISingleResult(Of Update_TR_User_Level_Progress_Status_ByIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), iD, status, modifyUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_User_Level_Progress_Status_ByIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_User_Level_Progress_Status_ByUserID_And_LevelID")>  _
-	Public Function Update_TR_User_Level_Progress_Status_ByUserID_And_LevelID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LevelID", DbType:="Int")> ByVal levelID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Status", DbType:="Int")> ByVal status As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As ISingleResult(Of Update_TR_User_Level_Progress_Status_ByUserID_And_LevelIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, levelID, status, modifyUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_User_Level_Progress_Status_ByUserID_And_LevelIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_User_Video_Progress_ByUserID_And_VideoID")>  _
-	Public Function Update_TR_User_Video_Progress_ByUserID_And_VideoID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="VideoID", DbType:="Int")> ByVal videoID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="StartDate", DbType:="DateTime")> ByVal startDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="EndDate", DbType:="DateTime")> ByVal endDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LastPositionSeconds", DbType:="Int")> ByVal lastPositionSeconds As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="CompletionPercent", DbType:="Int")> ByVal completionPercent As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Status", DbType:="Int")> ByVal status As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsCompleted", DbType:="Bit")> ByVal isCompleted As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As ISingleResult(Of Update_TR_User_Video_Progress_ByUserID_And_VideoIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, videoID, startDate, endDate, lastPositionSeconds, completionPercent, status, isCompleted, modifyUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_User_Video_Progress_ByUserID_And_VideoIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_User_Video_Progress_CompletionPercent_ByUserID_And_VideoID")>  _
-	Public Function Update_TR_User_Video_Progress_CompletionPercent_ByUserID_And_VideoID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="VideoID", DbType:="Int")> ByVal videoID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="CompletionPercent", DbType:="Int")> ByVal completionPercent As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As ISingleResult(Of Update_TR_User_Video_Progress_CompletionPercent_ByUserID_And_VideoIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, videoID, completionPercent, modifyUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_User_Video_Progress_CompletionPercent_ByUserID_And_VideoIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_User_Video_Progress_IsCompleted_ByUserID_And_VideoID")>  _
-	Public Function Update_TR_User_Video_Progress_IsCompleted_ByUserID_And_VideoID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="VideoID", DbType:="Int")> ByVal videoID As System.Nullable(Of Integer)) As ISingleResult(Of Update_TR_User_Video_Progress_IsCompleted_ByUserID_And_VideoIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, videoID)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_User_Video_Progress_IsCompleted_ByUserID_And_VideoIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_User_Video_Progress_IsCompleted_EndDate_ByUserID_And_VideoID")>  _
-	Public Function Update_TR_User_Video_Progress_IsCompleted_EndDate_ByUserID_And_VideoID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="VideoID", DbType:="Int")> ByVal videoID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsCompleted", DbType:="Bit")> ByVal isCompleted As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="EndDate", DbType:="DateTime")> ByVal endDate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As ISingleResult(Of Update_TR_User_Video_Progress_IsCompleted_EndDate_ByUserID_And_VideoIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, videoID, isCompleted, endDate, modifyUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_User_Video_Progress_IsCompleted_EndDate_ByUserID_And_VideoIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_User_Video_Progress_LastPositionSeconds_ByUserID_And_VideoID")>  _
-	Public Function Update_TR_User_Video_Progress_LastPositionSeconds_ByUserID_And_VideoID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="VideoID", DbType:="Int")> ByVal videoID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="LastPositionSeconds", DbType:="Int")> ByVal lastPositionSeconds As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As ISingleResult(Of Update_TR_User_Video_Progress_LastPositionSeconds_ByUserID_And_VideoIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, videoID, lastPositionSeconds, modifyUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_User_Video_Progress_LastPositionSeconds_ByUserID_And_VideoIDResult))
-	End Function
-	
-	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_TR_User_Video_Progress_Status_ByUserID_And_VideoID")>  _
-	Public Function Update_TR_User_Video_Progress_Status_ByUserID_And_VideoID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="UserID", DbType:="Int")> ByVal userID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="VideoID", DbType:="Int")> ByVal videoID As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Status", DbType:="Int")> ByVal status As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ModifyUser", DbType:="Int")> ByVal modifyUser As System.Nullable(Of Integer)) As ISingleResult(Of Update_TR_User_Video_Progress_Status_ByUserID_And_VideoIDResult)
-		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), userID, videoID, status, modifyUser)
-		Return CType(result.ReturnValue,ISingleResult(Of Update_TR_User_Video_Progress_Status_ByUserID_And_VideoIDResult))
 	End Function
 	
 	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Users_Status_ByID")>  _
@@ -1896,955 +817,158 @@ Partial Public Class Prosto_ERP_DataClassesDataContext
 		Return CType(result.ReturnValue,Integer)
 	End Function
 	
-	
-	
-	
-	
-	
-	
-	
-	
-End Class
-
-Partial Public Class Brand_Evaluation_Checklist_ByCategoryResult
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Category_Title_Ar As String
-	
-	Private _Category_Title_En As String
-	
-	Private _Evaluation_Items_Count As System.Nullable(Of Integer)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Category_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Category_Title_Ar() As String
-		Get
-			Return Me._Category_Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Category_Title_Ar, value) = false) Then
-				Me._Category_Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Category_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Category_Title_En() As String
-		Get
-			Return Me._Category_Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Category_Title_En, value) = false) Then
-				Me._Category_Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Items_Count", DbType:="Int")>  _
-	Public Property Evaluation_Items_Count() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_Items_Count
-		End Get
-		Set
-			If (Me._Evaluation_Items_Count.Equals(value) = false) Then
-				Me._Evaluation_Items_Count = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Brand_Evaluation_Checklist_CountResult
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Total_Evaluation_Items_Count As System.Nullable(Of Integer)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Total_Evaluation_Items_Count", DbType:="Int")>  _
-	Public Property Total_Evaluation_Items_Count() As System.Nullable(Of Integer)
-		Get
-			Return Me._Total_Evaluation_Items_Count
-		End Get
-		Set
-			If (Me._Total_Evaluation_Items_Count.Equals(value) = false) Then
-				Me._Total_Evaluation_Items_Count = value
-			End If
-		End Set
-	End Property
-End Class
-
-
-Partial Public Class Checklist_Categories_InsertResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Checklist_Categories_SelectAllResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Checklist_Categories_SelectByIDResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Checklist_Employee_Categories_InsertResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Checklist_Employee_Categories_SelectAllResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Checklist_Employee_Categories_SelectByIDResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Delete_TR_User_Level_Progress_ByIDResult
-	
-	Private _AffectedRows As Integer
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
-		Get
-			Return Me._AffectedRows
-		End Get
-		Set
-			If ((Me._AffectedRows = value)  _
-						= false) Then
-				Me._AffectedRows = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Delete_TR_User_Level_Progress_ByUserID_And_LevelIDResult
-	
-	Private _AffectedRows As Integer
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
-		Get
-			Return Me._AffectedRows
-		End Get
-		Set
-			If ((Me._AffectedRows = value)  _
-						= false) Then
-				Me._AffectedRows = value
-			End If
-		End Set
-	End Property
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Correspondence_Threads_ByUserID")>  _
+	Public Function Select_Correspondence_Threads_ByUserID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="Int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Search", DbType:="NVarChar(200)")> ByVal search As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Filter", DbType:="VarChar(10)")> ByVal filter As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Page", DbType:="Int")> ByVal page As System.Nullable(Of Integer)) As ISingleResult(Of Select_Correspondence_Threads_ByUserIDResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, search, filter, page)
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Correspondence_Threads_ByUserIDResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Correspondence_Thread_ByID")>  _
+	Public Function Select_Correspondence_Thread_ByID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="Int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ThreadID", DbType:="Int")> ByVal threadid As System.Nullable(Of Integer)) As ISingleResult(Of Select_Correspondence_Thread_ByIDResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, threadid)
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Correspondence_Thread_ByIDResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Correspondence_Messages_ByThreadID")>  _
+	Public Function Select_Correspondence_Messages_ByThreadID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="Int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ThreadID", DbType:="Int")> ByVal threadid As System.Nullable(Of Integer)) As ISingleResult(Of Select_Correspondence_Messages_ByThreadIDResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, threadid)
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Correspondence_Messages_ByThreadIDResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Correspondence_Attachments_ByThreadID")>  _
+	Public Function Select_Correspondence_Attachments_ByThreadID(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="Int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ThreadID", DbType:="Int")> ByVal threadid As System.Nullable(Of Integer)) As ISingleResult(Of Select_Correspondence_Attachments_ByThreadIDResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, threadid)
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Correspondence_Attachments_ByThreadIDResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Correspondence_Recipients")>  _
+	Public Function Select_Correspondence_Recipients(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="Int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brand", DbType:="Int")> ByVal brand As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Branch", DbType:="Int")> ByVal branch As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Shift", DbType:="Int")> ByVal shift As System.Nullable(Of Integer)) As ISingleResult(Of Select_Correspondence_RecipientsResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, brand, branch, shift)
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Correspondence_RecipientsResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Correspondence_UnreadCount")>  _
+	Public Function Select_Correspondence_UnreadCount(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="Int")> ByVal actor As System.Nullable(Of Integer)) As ISingleResult(Of Select_Correspondence_UnreadCountResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor)
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Correspondence_UnreadCountResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Correspondence_Thread")>  _
+	Public Function Insert_Correspondence_Thread(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="Int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brand", DbType:="Int")> ByVal brand As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Recipients", DbType:="Xml")> ByVal recipients As System.Xml.Linq.XElement, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title", DbType:="NVarChar(200)")> ByVal title As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brief", DbType:="NVarChar(2000)")> ByVal brief As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Body", DbType:="NVarChar(4000)")> ByVal body As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="RequiresCompletion", DbType:="Bit")> ByVal requirescompletion As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="DueDate", DbType:="DateTime")> ByVal duedate As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Files", DbType:="Xml")> ByVal files As System.Xml.Linq.XElement) As ISingleResult(Of Insert_Correspondence_ThreadResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, brand, recipients, title, brief, body, requirescompletion, duedate, files)
+		Return CType(result.ReturnValue,ISingleResult(Of Insert_Correspondence_ThreadResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Correspondence_Thread_Message")>  _
+	Public Function Insert_Correspondence_Thread_Message(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="Int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ThreadID", DbType:="Int")> ByVal threadid As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Body", DbType:="NVarChar(4000)")> ByVal body As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Files", DbType:="Xml")> ByVal files As System.Xml.Linq.XElement) As ISingleResult(Of Insert_Correspondence_Thread_MessageResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, threadid, body, files)
+		Return CType(result.ReturnValue,ISingleResult(Of Insert_Correspondence_Thread_MessageResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Correspondence_Thread_Close")>  _
+	Public Function Update_Correspondence_Thread_Close(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="Int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ThreadID", DbType:="Int")> ByVal threadid As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="IsCompleted", DbType:="Bit")> ByVal iscompleted As System.Nullable(Of Boolean)) As Integer
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, threadid, iscompleted)
+		Return CType(result.ReturnValue,Integer)
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Correspondence_Messages_Read")>  _
+	Public Function Update_Correspondence_Messages_Read(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="Int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ThreadID", DbType:="Int")> ByVal threadid As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="MessageIDs", DbType:="Xml")> ByVal messageids As System.Xml.Linq.XElement) As Integer
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, threadid, messageids)
+		Return CType(result.ReturnValue,Integer)
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Correspondence_Threads_Search")>  _
+	Public Function Select_Correspondence_Threads_Search(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="Int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Person", DbType:="NVarChar(200)")> ByVal person As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title", DbType:="NVarChar(200)")> ByVal title As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Filter", DbType:="VarChar(10)")> ByVal filter As String) As ISingleResult(Of Select_Correspondence_Threads_SearchResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, person, title, filter)
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Correspondence_Threads_SearchResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Employee_Feedback_Topics")>  _
+	Public Function Select_Employee_Feedback_Topics(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="int")> ByVal id As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Type", DbType:="int")> ByVal type As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brand", DbType:="int")> ByVal brand As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Manage", DbType:="bit")> ByVal manage As System.Nullable(Of Boolean)) As ISingleResult(Of Select_Employee_Feedback_TopicsResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, id, type, brand, manage)
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Employee_Feedback_TopicsResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Save_Employee_Feedback_Topic")>  _
+	Public Function Save_Employee_Feedback_Topic(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="int")> ByVal id As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Type", DbType:="int")> ByVal type As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brand", DbType:="int")> ByVal brand As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="TitleAr", DbType:="nvarchar(200)")> ByVal titlear As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="TitleEn", DbType:="nvarchar(200)")> ByVal titleen As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Order", DbType:="int")> ByVal [order] As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Active", DbType:="bit")> ByVal active As System.Nullable(Of Boolean)) As ISingleResult(Of Save_Employee_Feedback_TopicResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, id, type, brand, titlear, titleen, [order], active)
+		Return CType(result.ReturnValue,ISingleResult(Of Save_Employee_Feedback_TopicResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Delete_Employee_Feedback_Topic")>  _
+	Public Function Delete_Employee_Feedback_Topic(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="int")> ByVal id As System.Nullable(Of Integer)) As Integer
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, id)
+		Return CType(result.ReturnValue,Integer)
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Employee_Feedback_Recipients")>  _
+	Public Function Select_Employee_Feedback_Recipients(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Target", DbType:="int")> ByVal target As System.Nullable(Of Integer)) As ISingleResult(Of Select_Employee_Feedback_RecipientsResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, target)
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Employee_Feedback_RecipientsResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Insert_Employee_Feedback_Request")>  _
+	Public Function Insert_Employee_Feedback_Request(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Type", DbType:="int")> ByVal type As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Topic", DbType:="int")> ByVal topic As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Title", DbType:="nvarchar(300)")> ByVal title As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Details", DbType:="nvarchar(max)")> ByVal details As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Disclose", DbType:="bit")> ByVal disclose As System.Nullable(Of Boolean), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Target", DbType:="int")> ByVal target As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Files", DbType:="xml")> ByVal files As System.Xml.Linq.XElement) As ISingleResult(Of Insert_Employee_Feedback_RequestResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, type, topic, title, details, disclose, target, files)
+		Return CType(result.ReturnValue,ISingleResult(Of Insert_Employee_Feedback_RequestResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Employee_Feedback_Requests")>  _
+	Public Function Select_Employee_Feedback_Requests(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Mode", DbType:="int")> ByVal mode As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Search", DbType:="nvarchar(300)")> ByVal search As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Type", DbType:="int")> ByVal type As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Status", DbType:="int")> ByVal status As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Brand", DbType:="int")> ByVal brand As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Branch", DbType:="int")> ByVal branch As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Shift", DbType:="int")> ByVal shift As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="From", DbType:="date")> ByVal [from] As System.Nullable(Of Date), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="To", DbType:="date")> ByVal [to] As System.Nullable(Of Date)) As ISingleResult(Of Select_Employee_Feedback_RequestsResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, mode, search, type, status, brand, branch, shift, [from], [to])
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Employee_Feedback_RequestsResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Employee_Feedback_Request")>  _
+	Public Function Select_Employee_Feedback_Request(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="int")> ByVal id As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Report", DbType:="bit")> ByVal report As System.Nullable(Of Boolean)) As ISingleResult(Of Select_Employee_Feedback_RequestResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, id, report)
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Employee_Feedback_RequestResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Employee_Feedback_Workflow")>  _
+	Public Function Select_Employee_Feedback_Workflow(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="int")> ByVal id As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Report", DbType:="bit")> ByVal report As System.Nullable(Of Boolean)) As ISingleResult(Of Select_Employee_Feedback_WorkflowResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, id, report)
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Employee_Feedback_WorkflowResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Employee_Feedback_Attachments")>  _
+	Public Function Select_Employee_Feedback_Attachments(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="int")> ByVal id As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Report", DbType:="bit")> ByVal report As System.Nullable(Of Boolean)) As ISingleResult(Of Select_Employee_Feedback_AttachmentsResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, id, report)
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Employee_Feedback_AttachmentsResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Employee_Feedback_Download")>  _
+	Public Function Select_Employee_Feedback_Download(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="File", DbType:="int")> ByVal file As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Report", DbType:="bit")> ByVal report As System.Nullable(Of Boolean)) As ISingleResult(Of Select_Employee_Feedback_DownloadResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, file, report)
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Employee_Feedback_DownloadResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Employee_Feedback_Read")>  _
+	Public Function Update_Employee_Feedback_Read(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="int")> ByVal id As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Report", DbType:="bit")> ByVal report As System.Nullable(Of Boolean)) As Integer
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, id, report)
+		Return CType(result.ReturnValue,Integer)
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Update_Employee_Feedback_Action")>  _
+	Public Function Update_Employee_Feedback_Action(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="int")> ByVal actor As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="ID", DbType:="int")> ByVal id As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Version", DbType:="binary(8)")> ByVal version As System.Data.Linq.Binary, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Action", DbType:="int")> ByVal action As System.Nullable(Of Integer), <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Comment", DbType:="nvarchar(max)")> ByVal comment As String, <Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Files", DbType:="xml")> ByVal files As System.Xml.Linq.XElement) As Integer
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor, id, version, action, comment, files)
+		Return CType(result.ReturnValue,Integer)
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Employee_Feedback_UnreadCount")>  _
+	Public Function Select_Employee_Feedback_UnreadCount(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="int")> ByVal actor As System.Nullable(Of Integer)) As ISingleResult(Of Select_Employee_Feedback_UnreadCountResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor)
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Employee_Feedback_UnreadCountResult))
+	End Function
+	
+	<Global.System.Data.Linq.Mapping.FunctionAttribute(Name:="dbo.Select_Employee_Feedback_Notifications")>  _
+	Public Function Select_Employee_Feedback_Notifications(<Global.System.Data.Linq.Mapping.ParameterAttribute(Name:="Actor", DbType:="int")> ByVal actor As System.Nullable(Of Integer)) As ISingleResult(Of Select_Employee_Feedback_NotificationsResult)
+		Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod,MethodInfo), actor)
+		Return CType(result.ReturnValue,ISingleResult(Of Select_Employee_Feedback_NotificationsResult))
+	End Function
 End Class
 
 Partial Public Class Insert_BrandsResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Insert_ChecklistResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Insert_Checklist_EmployeeResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Insert_Checklist_TypesResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Insert_EvaluationsResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Insert_Evaluations_AttachmentsResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Insert_Evaluations_Employees_TypesResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Insert_Evaluations_TypesResult
 	
 	Private _NewID As System.Nullable(Of Decimal)
 	
@@ -2970,27 +1094,6 @@ Partial Public Class Insert_JobTitle_Items_TypesResult
 	End Property
 End Class
 
-Partial Public Class Insert_Maintenance_CompaniesResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
-			End If
-		End Set
-	End Property
-End Class
-
 Partial Public Class Insert_NationalitiesResult
 	
 	Private _NewID As System.Nullable(Of Decimal)
@@ -3028,132 +1131,6 @@ Partial Public Class Insert_NewsResult
 		Set
 			If (Me._NewPID.Equals(value) = false) Then
 				Me._NewPID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Insert_TR_Level_TypesResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Insert_TR_Level_UserTypeResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Insert_TR_Training_LevelsResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Insert_TR_Training_VideosResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Insert_TR_User_Level_ProgressResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Insert_TR_User_Video_ProgressResult
-	
-	Private _NewID As System.Nullable(Of Decimal)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NewID", DbType:="Decimal(38,0)")>  _
-	Public Property NewID() As System.Nullable(Of Decimal)
-		Get
-			Return Me._NewID
-		End Get
-		Set
-			If (Me._NewID.Equals(value) = false) Then
-				Me._NewID = value
 			End If
 		End Set
 	End Property
@@ -3222,12 +1199,6 @@ Partial Public Class Insert_UsersMembersResult
 	End Property
 End Class
 
-
-
-
-
-
-
 Partial Public Class QR_GetByTokenResult
 	
 	Private _EntityType As String
@@ -3285,7 +1256,6 @@ Partial Public Class QR_GetOrCreateResult
 	End Property
 End Class
 
-
 Partial Public Class Select_Branches_AllResult
 	
 	Private _ID As Integer
@@ -3307,18 +1277,6 @@ Partial Public Class Select_Branches_AllResult
 	Private _IsDeleted As System.Nullable(Of Boolean)
 	
 	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
 	
 	Public Sub New()
 		MyBase.New
@@ -3441,78 +1399,6 @@ Partial Public Class Select_Branches_AllResult
 		Set
 			If (Me._IsActive.Equals(value) = false) Then
 				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
 			End If
 		End Set
 	End Property
@@ -3540,18 +1426,6 @@ Partial Public Class Select_Branches_ByBrandIDResult
 	
 	Private _IsActive As System.Nullable(Of Boolean)
 	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
-	
 	Public Sub New()
 		MyBase.New
 	End Sub
@@ -3673,78 +1547,6 @@ Partial Public Class Select_Branches_ByBrandIDResult
 		Set
 			If (Me._IsActive.Equals(value) = false) Then
 				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
 			End If
 		End Set
 	End Property
@@ -3772,18 +1574,6 @@ Partial Public Class Select_Branches_ByIDResult
 	
 	Private _IsActive As System.Nullable(Of Boolean)
 	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
-	
 	Public Sub New()
 		MyBase.New
 	End Sub
@@ -3908,78 +1698,6 @@ Partial Public Class Select_Branches_ByIDResult
 			End If
 		End Set
 	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
-			End If
-		End Set
-	End Property
 End Class
 
 Partial Public Class Select_Brands_AllResult
@@ -3991,18 +1709,6 @@ Partial Public Class Select_Brands_AllResult
 	Private _Title_Ar As String
 	
 	Private _Title_En As String
-	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
 	
 	Private _AddedUser As System.Nullable(Of Integer)
 	
@@ -4065,78 +1771,6 @@ Partial Public Class Select_Brands_AllResult
 		Set
 			If (String.Equals(Me._Title_En, value) = false) Then
 				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
 			End If
 		End Set
 	End Property
@@ -4224,18 +1858,6 @@ Partial Public Class Select_Brands_ByIDResult
 	
 	Private _Title_En As String
 	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
-	
 	Private _AddedUser As System.Nullable(Of Integer)
 	
 	Private _AddedDate As System.Nullable(Of Date)
@@ -4297,78 +1919,6 @@ Partial Public Class Select_Brands_ByIDResult
 		Set
 			If (String.Equals(Me._Title_En, value) = false) Then
 				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
 			End If
 		End Set
 	End Property
@@ -4491,5714 +2041,6 @@ Partial Public Class Select_Brands_ForDDLResult
 		Set
 			If (String.Equals(Me._Title_En, value) = false) Then
 				Me._Title_En = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_AllResult
-	
-	Private _ID As Integer
-	
-	Private _Type As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Type", DbType:="Int")>  _
-	Public Property Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Type
-		End Get
-		Set
-			If (Me._Type.Equals(value) = false) Then
-				Me._Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_ByBranchIDResult
-	
-	Private _ID As Integer
-	
-	Private _Type As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Type", DbType:="Int")>  _
-	Public Property Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Type
-		End Get
-		Set
-			If (Me._Type.Equals(value) = false) Then
-				Me._Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_ByBrandIDResult
-	
-	Private _ID As Integer
-	
-	Private _Type As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Type", DbType:="Int")>  _
-	Public Property Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Type
-		End Get
-		Set
-			If (Me._Type.Equals(value) = false) Then
-				Me._Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_ByDepartmentIDResult
-	
-	Private _ID As Integer
-	
-	Private _Type As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Type", DbType:="Int")>  _
-	Public Property Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Type
-		End Get
-		Set
-			If (Me._Type.Equals(value) = false) Then
-				Me._Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_ByIDResult
-	
-	Private _ID As Integer
-	
-	Private _Type As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Type", DbType:="Int")>  _
-	Public Property Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Type
-		End Get
-		Set
-			If (Me._Type.Equals(value) = false) Then
-				Me._Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_ByJobTitleIDResult
-	
-	Private _ID As Integer
-	
-	Private _Type As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Type", DbType:="Int")>  _
-	Public Property Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Type
-		End Get
-		Set
-			If (Me._Type.Equals(value) = false) Then
-				Me._Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_ByJobTitleItemIDResult
-	
-	Private _ID As Integer
-	
-	Private _Type As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Type", DbType:="Int")>  _
-	Public Property Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Type
-		End Get
-		Set
-			If (Me._Type.Equals(value) = false) Then
-				Me._Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_Employee_AllResult
-	
-	Private _ID As Integer
-	
-	Private _Users_TypesID As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Users_TypesID", DbType:="Int")>  _
-	Public Property Users_TypesID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Users_TypesID
-		End Get
-		Set
-			If (Me._Users_TypesID.Equals(value) = false) Then
-				Me._Users_TypesID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_Employee_ByBranchIDResult
-	
-	Private _ID As Integer
-	
-	Private _Users_TypesID As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Users_TypesID", DbType:="Int")>  _
-	Public Property Users_TypesID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Users_TypesID
-		End Get
-		Set
-			If (Me._Users_TypesID.Equals(value) = false) Then
-				Me._Users_TypesID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_Employee_ByBrandIDResult
-	
-	Private _ID As Integer
-	
-	Private _Users_TypesID As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Users_TypesID", DbType:="Int")>  _
-	Public Property Users_TypesID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Users_TypesID
-		End Get
-		Set
-			If (Me._Users_TypesID.Equals(value) = false) Then
-				Me._Users_TypesID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_Employee_ByDepartmentIDResult
-	
-	Private _ID As Integer
-	
-	Private _Users_TypesID As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Users_TypesID", DbType:="Int")>  _
-	Public Property Users_TypesID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Users_TypesID
-		End Get
-		Set
-			If (Me._Users_TypesID.Equals(value) = false) Then
-				Me._Users_TypesID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_Employee_ByIDResult
-	
-	Private _ID As Integer
-	
-	Private _Users_TypesID As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Users_TypesID", DbType:="Int")>  _
-	Public Property Users_TypesID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Users_TypesID
-		End Get
-		Set
-			If (Me._Users_TypesID.Equals(value) = false) Then
-				Me._Users_TypesID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_Employee_ByJobTitleIDResult
-	
-	Private _ID As Integer
-	
-	Private _Users_TypesID As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Users_TypesID", DbType:="Int")>  _
-	Public Property Users_TypesID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Users_TypesID
-		End Get
-		Set
-			If (Me._Users_TypesID.Equals(value) = false) Then
-				Me._Users_TypesID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_Employee_ByJobTitleItemIDResult
-	
-	Private _ID As Integer
-	
-	Private _Users_TypesID As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Users_TypesID", DbType:="Int")>  _
-	Public Property Users_TypesID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Users_TypesID
-		End Get
-		Set
-			If (Me._Users_TypesID.Equals(value) = false) Then
-				Me._Users_TypesID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_Employee_ByUsersTypesIDResult
-	
-	Private _ID As Integer
-	
-	Private _Users_TypesID As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Users_TypesID", DbType:="Int")>  _
-	Public Property Users_TypesID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Users_TypesID
-		End Get
-		Set
-			If (Me._Users_TypesID.Equals(value) = false) Then
-				Me._Users_TypesID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_Employees_ForManageResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Users_TypesID As System.Nullable(Of Integer)
-	
-	Private _UsersTypesTitle As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _BrandTitle As String
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _BranchTitle As String
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _DepartmentTitle As String
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitleTitle As String
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitleItemTitle As String
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _ShiftTitle As String
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Users_TypesID", DbType:="Int")>  _
-	Public Property Users_TypesID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Users_TypesID
-		End Get
-		Set
-			If (Me._Users_TypesID.Equals(value) = false) Then
-				Me._Users_TypesID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UsersTypesTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property UsersTypesTitle() As String
-		Get
-			Return Me._UsersTypesTitle
-		End Get
-		Set
-			If (String.Equals(Me._UsersTypesTitle, value) = false) Then
-				Me._UsersTypesTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property BrandTitle() As String
-		Get
-			Return Me._BrandTitle
-		End Get
-		Set
-			If (String.Equals(Me._BrandTitle, value) = false) Then
-				Me._BrandTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BranchTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property BranchTitle() As String
-		Get
-			Return Me._BranchTitle
-		End Get
-		Set
-			If (String.Equals(Me._BranchTitle, value) = false) Then
-				Me._BranchTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DepartmentTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property DepartmentTitle() As String
-		Get
-			Return Me._DepartmentTitle
-		End Get
-		Set
-			If (String.Equals(Me._DepartmentTitle, value) = false) Then
-				Me._DepartmentTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitleTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property JobTitleTitle() As String
-		Get
-			Return Me._JobTitleTitle
-		End Get
-		Set
-			If (String.Equals(Me._JobTitleTitle, value) = false) Then
-				Me._JobTitleTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitleItemTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property JobTitleItemTitle() As String
-		Get
-			Return Me._JobTitleItemTitle
-		End Get
-		Set
-			If (String.Equals(Me._JobTitleItemTitle, value) = false) Then
-				Me._JobTitleItemTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ShiftTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property ShiftTitle() As String
-		Get
-			Return Me._ShiftTitle
-		End Get
-		Set
-			If (String.Equals(Me._ShiftTitle, value) = false) Then
-				Me._ShiftTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_FilteredResult
-	
-	Private _ID As Integer
-	
-	Private _type As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _BranchTitle As String
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _DepartmentTitle As String
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitleTitle As String
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _ShiftTitle As String
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_type", DbType:="Int")>  _
-	Public Property type() As System.Nullable(Of Integer)
-		Get
-			Return Me._type
-		End Get
-		Set
-			If (Me._type.Equals(value) = false) Then
-				Me._type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BranchTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property BranchTitle() As String
-		Get
-			Return Me._BranchTitle
-		End Get
-		Set
-			If (String.Equals(Me._BranchTitle, value) = false) Then
-				Me._BranchTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DepartmentTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property DepartmentTitle() As String
-		Get
-			Return Me._DepartmentTitle
-		End Get
-		Set
-			If (String.Equals(Me._DepartmentTitle, value) = false) Then
-				Me._DepartmentTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitleTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property JobTitleTitle() As String
-		Get
-			Return Me._JobTitleTitle
-		End Get
-		Set
-			If (String.Equals(Me._JobTitleTitle, value) = false) Then
-				Me._JobTitleTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ShiftTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property ShiftTitle() As String
-		Get
-			Return Me._ShiftTitle
-		End Get
-		Set
-			If (String.Equals(Me._ShiftTitle, value) = false) Then
-				Me._ShiftTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_ForEvaluationResult
-	
-	Private _ID As Integer
-	
-	Private _type As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_type", DbType:="Int")>  _
-	Public Property type() As System.Nullable(Of Integer)
-		Get
-			Return Me._type
-		End Get
-		Set
-			If (Me._type.Equals(value) = false) Then
-				Me._type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_ForManageResult
-	
-	Private _ID As Integer
-	
-	Private _type As System.Nullable(Of Integer)
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _BranchTitle As String
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _DepartmentTitle As String
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitleTitle As String
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitleItemTitle As String
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _ShiftTitle As String
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_type", DbType:="Int")>  _
-	Public Property type() As System.Nullable(Of Integer)
-		Get
-			Return Me._type
-		End Get
-		Set
-			If (Me._type.Equals(value) = false) Then
-				Me._type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BranchTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property BranchTitle() As String
-		Get
-			Return Me._BranchTitle
-		End Get
-		Set
-			If (String.Equals(Me._BranchTitle, value) = false) Then
-				Me._BranchTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DepartmentTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property DepartmentTitle() As String
-		Get
-			Return Me._DepartmentTitle
-		End Get
-		Set
-			If (String.Equals(Me._DepartmentTitle, value) = false) Then
-				Me._DepartmentTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitleTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property JobTitleTitle() As String
-		Get
-			Return Me._JobTitleTitle
-		End Get
-		Set
-			If (String.Equals(Me._JobTitleTitle, value) = false) Then
-				Me._JobTitleTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitleItemTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property JobTitleItemTitle() As String
-		Get
-			Return Me._JobTitleItemTitle
-		End Get
-		Set
-			If (String.Equals(Me._JobTitleItemTitle, value) = false) Then
-				Me._JobTitleItemTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ShiftTitle", DbType:="NVarChar(MAX)")>  _
-	Public Property ShiftTitle() As String
-		Get
-			Return Me._ShiftTitle
-		End Get
-		Set
-			If (String.Equals(Me._ShiftTitle, value) = false) Then
-				Me._ShiftTitle = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_Types_AllResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Checklist_Types_ByIDResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_ChecklistEmployee_ForEmployeeResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Brief_Ar As String
-	
-	Private _Brief_En As String
-	
-	Private _CheckList_CategoryID As System.Nullable(Of Integer)
-	
-	Private _CategoryTitle_Ar As String
-	
-	Private _CategoryTitle_En As String
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _SpecificityScore As System.Nullable(Of Integer)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_Ar", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_Ar() As String
-		Get
-			Return Me._Brief_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Brief_Ar, value) = false) Then
-				Me._Brief_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief_En", DbType:="NText", UpdateCheck:=UpdateCheck.Never)>  _
-	Public Property Brief_En() As String
-		Get
-			Return Me._Brief_En
-		End Get
-		Set
-			If (String.Equals(Me._Brief_En, value) = false) Then
-				Me._Brief_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CheckList_CategoryID", DbType:="Int")>  _
-	Public Property CheckList_CategoryID() As System.Nullable(Of Integer)
-		Get
-			Return Me._CheckList_CategoryID
-		End Get
-		Set
-			If (Me._CheckList_CategoryID.Equals(value) = false) Then
-				Me._CheckList_CategoryID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CategoryTitle_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property CategoryTitle_Ar() As String
-		Get
-			Return Me._CategoryTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._CategoryTitle_Ar, value) = false) Then
-				Me._CategoryTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CategoryTitle_En", DbType:="NVarChar(MAX)")>  _
-	Public Property CategoryTitle_En() As String
-		Get
-			Return Me._CategoryTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._CategoryTitle_En, value) = false) Then
-				Me._CategoryTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SpecificityScore", DbType:="Int")>  _
-	Public Property SpecificityScore() As System.Nullable(Of Integer)
-		Get
-			Return Me._SpecificityScore
-		End Get
-		Set
-			If (Me._SpecificityScore.Equals(value) = false) Then
-				Me._SpecificityScore = value
 			End If
 		End Set
 	End Property
@@ -10930,18 +2772,6 @@ Partial Public Class Select_Departments_AllResult
 	
 	Private _IsActive As System.Nullable(Of Boolean)
 	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
-	
 	Private _BranchTitle_Ar As String
 	
 	Private _BranchTitle_En As String
@@ -11075,78 +2905,6 @@ Partial Public Class Select_Departments_AllResult
 		End Set
 	End Property
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
 	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BranchTitle_Ar", DbType:="NVarChar(MAX)")>  _
 	Public Property BranchTitle_Ar() As String
 		Get
@@ -11218,18 +2976,6 @@ Partial Public Class Select_Departments_ByBranchIDResult
 	
 	Private _IsActive As System.Nullable(Of Boolean)
 	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
-	
 	Public Sub New()
 		MyBase.New
 	End Sub
@@ -11351,78 +3097,6 @@ Partial Public Class Select_Departments_ByBranchIDResult
 		Set
 			If (Me._IsActive.Equals(value) = false) Then
 				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
 			End If
 		End Set
 	End Property
@@ -11450,18 +3124,6 @@ Partial Public Class Select_Departments_ByIDResult
 	
 	Private _IsActive As System.Nullable(Of Boolean)
 	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
-	
 	Public Sub New()
 		MyBase.New
 	End Sub
@@ -11583,4230 +3245,6 @@ Partial Public Class Select_Departments_ByIDResult
 		Set
 			If (Me._IsActive.Equals(value) = false) Then
 				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_AllResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_Type As System.Nullable(Of Integer)
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _Employee_is_known As System.Nullable(Of Boolean)
-	
-	Private _Employee_ID As String
-	
-	Private _Checklist_IDs As String
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _Notes As String
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Private _IsSolved As System.Nullable(Of Boolean)
-	
-	Private _SolvedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Type", DbType:="Int")>  _
-	Public Property Evaluation_Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_Type
-		End Get
-		Set
-			If (Me._Evaluation_Type.Equals(value) = false) Then
-				Me._Evaluation_Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_is_known", DbType:="Bit")>  _
-	Public Property Employee_is_known() As System.Nullable(Of Boolean)
-		Get
-			Return Me._Employee_is_known
-		End Get
-		Set
-			If (Me._Employee_is_known.Equals(value) = false) Then
-				Me._Employee_is_known = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_ID", DbType:="NVarChar(MAX)")>  _
-	Public Property Employee_ID() As String
-		Get
-			Return Me._Employee_ID
-		End Get
-		Set
-			If (String.Equals(Me._Employee_ID, value) = false) Then
-				Me._Employee_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Checklist_IDs", DbType:="NVarChar(MAX)")>  _
-	Public Property Checklist_IDs() As String
-		Get
-			Return Me._Checklist_IDs
-		End Get
-		Set
-			If (String.Equals(Me._Checklist_IDs, value) = false) Then
-				Me._Checklist_IDs = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes() As String
-		Get
-			Return Me._Notes
-		End Get
-		Set
-			If (String.Equals(Me._Notes, value) = false) Then
-				Me._Notes = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsSolved", DbType:="Bit")>  _
-	Public Property IsSolved() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsSolved
-		End Get
-		Set
-			If (Me._IsSolved.Equals(value) = false) Then
-				Me._IsSolved = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SolvedDate", DbType:="DateTime")>  _
-	Public Property SolvedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._SolvedDate
-		End Get
-		Set
-			If (Me._SolvedDate.Equals(value) = false) Then
-				Me._SolvedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_Attachments_AllResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_ID As System.Nullable(Of Integer)
-	
-	Private _Title As String
-	
-	Private _File_Path As String
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_ID", DbType:="Int")>  _
-	Public Property Evaluation_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_ID
-		End Get
-		Set
-			If (Me._Evaluation_ID.Equals(value) = false) Then
-				Me._Evaluation_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title", DbType:="NVarChar(MAX)")>  _
-	Public Property Title() As String
-		Get
-			Return Me._Title
-		End Get
-		Set
-			If (String.Equals(Me._Title, value) = false) Then
-				Me._Title = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_File_Path", DbType:="NVarChar(MAX)")>  _
-	Public Property File_Path() As String
-		Get
-			Return Me._File_Path
-		End Get
-		Set
-			If (String.Equals(Me._File_Path, value) = false) Then
-				Me._File_Path = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_Attachments_ByEvaluation_IDResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_ID As System.Nullable(Of Integer)
-	
-	Private _Title As String
-	
-	Private _File_Path As String
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_ID", DbType:="Int")>  _
-	Public Property Evaluation_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_ID
-		End Get
-		Set
-			If (Me._Evaluation_ID.Equals(value) = false) Then
-				Me._Evaluation_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title", DbType:="NVarChar(MAX)")>  _
-	Public Property Title() As String
-		Get
-			Return Me._Title
-		End Get
-		Set
-			If (String.Equals(Me._Title, value) = false) Then
-				Me._Title = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_File_Path", DbType:="NVarChar(MAX)")>  _
-	Public Property File_Path() As String
-		Get
-			Return Me._File_Path
-		End Get
-		Set
-			If (String.Equals(Me._File_Path, value) = false) Then
-				Me._File_Path = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_Attachments_ByIDResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_ID As System.Nullable(Of Integer)
-	
-	Private _Title As String
-	
-	Private _File_Path As String
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_ID", DbType:="Int")>  _
-	Public Property Evaluation_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_ID
-		End Get
-		Set
-			If (Me._Evaluation_ID.Equals(value) = false) Then
-				Me._Evaluation_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title", DbType:="NVarChar(MAX)")>  _
-	Public Property Title() As String
-		Get
-			Return Me._Title
-		End Get
-		Set
-			If (String.Equals(Me._Title, value) = false) Then
-				Me._Title = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_File_Path", DbType:="NVarChar(MAX)")>  _
-	Public Property File_Path() As String
-		Get
-			Return Me._File_Path
-		End Get
-		Set
-			If (String.Equals(Me._File_Path, value) = false) Then
-				Me._File_Path = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_ByBranchIDResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_Type As System.Nullable(Of Integer)
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _Employee_is_known As System.Nullable(Of Boolean)
-	
-	Private _Employee_ID As String
-	
-	Private _Checklist_IDs As String
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _Notes As String
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Private _IsSolved As System.Nullable(Of Boolean)
-	
-	Private _SolvedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Type", DbType:="Int")>  _
-	Public Property Evaluation_Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_Type
-		End Get
-		Set
-			If (Me._Evaluation_Type.Equals(value) = false) Then
-				Me._Evaluation_Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_is_known", DbType:="Bit")>  _
-	Public Property Employee_is_known() As System.Nullable(Of Boolean)
-		Get
-			Return Me._Employee_is_known
-		End Get
-		Set
-			If (Me._Employee_is_known.Equals(value) = false) Then
-				Me._Employee_is_known = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_ID", DbType:="NVarChar(MAX)")>  _
-	Public Property Employee_ID() As String
-		Get
-			Return Me._Employee_ID
-		End Get
-		Set
-			If (String.Equals(Me._Employee_ID, value) = false) Then
-				Me._Employee_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Checklist_IDs", DbType:="NVarChar(MAX)")>  _
-	Public Property Checklist_IDs() As String
-		Get
-			Return Me._Checklist_IDs
-		End Get
-		Set
-			If (String.Equals(Me._Checklist_IDs, value) = false) Then
-				Me._Checklist_IDs = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes() As String
-		Get
-			Return Me._Notes
-		End Get
-		Set
-			If (String.Equals(Me._Notes, value) = false) Then
-				Me._Notes = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsSolved", DbType:="Bit")>  _
-	Public Property IsSolved() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsSolved
-		End Get
-		Set
-			If (Me._IsSolved.Equals(value) = false) Then
-				Me._IsSolved = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SolvedDate", DbType:="DateTime")>  _
-	Public Property SolvedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._SolvedDate
-		End Get
-		Set
-			If (Me._SolvedDate.Equals(value) = false) Then
-				Me._SolvedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_ByBrandIDResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_Type As System.Nullable(Of Integer)
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _Employee_is_known As System.Nullable(Of Boolean)
-	
-	Private _Employee_ID As String
-	
-	Private _Checklist_IDs As String
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _Notes As String
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Private _IsSolved As System.Nullable(Of Boolean)
-	
-	Private _SolvedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Type", DbType:="Int")>  _
-	Public Property Evaluation_Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_Type
-		End Get
-		Set
-			If (Me._Evaluation_Type.Equals(value) = false) Then
-				Me._Evaluation_Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_is_known", DbType:="Bit")>  _
-	Public Property Employee_is_known() As System.Nullable(Of Boolean)
-		Get
-			Return Me._Employee_is_known
-		End Get
-		Set
-			If (Me._Employee_is_known.Equals(value) = false) Then
-				Me._Employee_is_known = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_ID", DbType:="NVarChar(MAX)")>  _
-	Public Property Employee_ID() As String
-		Get
-			Return Me._Employee_ID
-		End Get
-		Set
-			If (String.Equals(Me._Employee_ID, value) = false) Then
-				Me._Employee_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Checklist_IDs", DbType:="NVarChar(MAX)")>  _
-	Public Property Checklist_IDs() As String
-		Get
-			Return Me._Checklist_IDs
-		End Get
-		Set
-			If (String.Equals(Me._Checklist_IDs, value) = false) Then
-				Me._Checklist_IDs = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes() As String
-		Get
-			Return Me._Notes
-		End Get
-		Set
-			If (String.Equals(Me._Notes, value) = false) Then
-				Me._Notes = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsSolved", DbType:="Bit")>  _
-	Public Property IsSolved() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsSolved
-		End Get
-		Set
-			If (Me._IsSolved.Equals(value) = false) Then
-				Me._IsSolved = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SolvedDate", DbType:="DateTime")>  _
-	Public Property SolvedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._SolvedDate
-		End Get
-		Set
-			If (Me._SolvedDate.Equals(value) = false) Then
-				Me._SolvedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_ByDepartmentIDResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_Type As System.Nullable(Of Integer)
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _Employee_is_known As System.Nullable(Of Boolean)
-	
-	Private _Employee_ID As String
-	
-	Private _Checklist_IDs As String
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _Notes As String
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Private _IsSolved As System.Nullable(Of Boolean)
-	
-	Private _SolvedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Type", DbType:="Int")>  _
-	Public Property Evaluation_Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_Type
-		End Get
-		Set
-			If (Me._Evaluation_Type.Equals(value) = false) Then
-				Me._Evaluation_Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_is_known", DbType:="Bit")>  _
-	Public Property Employee_is_known() As System.Nullable(Of Boolean)
-		Get
-			Return Me._Employee_is_known
-		End Get
-		Set
-			If (Me._Employee_is_known.Equals(value) = false) Then
-				Me._Employee_is_known = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_ID", DbType:="NVarChar(MAX)")>  _
-	Public Property Employee_ID() As String
-		Get
-			Return Me._Employee_ID
-		End Get
-		Set
-			If (String.Equals(Me._Employee_ID, value) = false) Then
-				Me._Employee_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Checklist_IDs", DbType:="NVarChar(MAX)")>  _
-	Public Property Checklist_IDs() As String
-		Get
-			Return Me._Checklist_IDs
-		End Get
-		Set
-			If (String.Equals(Me._Checklist_IDs, value) = false) Then
-				Me._Checklist_IDs = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes() As String
-		Get
-			Return Me._Notes
-		End Get
-		Set
-			If (String.Equals(Me._Notes, value) = false) Then
-				Me._Notes = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsSolved", DbType:="Bit")>  _
-	Public Property IsSolved() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsSolved
-		End Get
-		Set
-			If (Me._IsSolved.Equals(value) = false) Then
-				Me._IsSolved = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SolvedDate", DbType:="DateTime")>  _
-	Public Property SolvedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._SolvedDate
-		End Get
-		Set
-			If (Me._SolvedDate.Equals(value) = false) Then
-				Me._SolvedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_ByEmployeeIDResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_Type As System.Nullable(Of Integer)
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _Employee_is_known As System.Nullable(Of Boolean)
-	
-	Private _Employee_ID As String
-	
-	Private _Checklist_IDs As String
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _Notes As String
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Private _IsSolved As System.Nullable(Of Boolean)
-	
-	Private _SolvedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Type", DbType:="Int")>  _
-	Public Property Evaluation_Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_Type
-		End Get
-		Set
-			If (Me._Evaluation_Type.Equals(value) = false) Then
-				Me._Evaluation_Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_is_known", DbType:="Bit")>  _
-	Public Property Employee_is_known() As System.Nullable(Of Boolean)
-		Get
-			Return Me._Employee_is_known
-		End Get
-		Set
-			If (Me._Employee_is_known.Equals(value) = false) Then
-				Me._Employee_is_known = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_ID", DbType:="NVarChar(MAX)")>  _
-	Public Property Employee_ID() As String
-		Get
-			Return Me._Employee_ID
-		End Get
-		Set
-			If (String.Equals(Me._Employee_ID, value) = false) Then
-				Me._Employee_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Checklist_IDs", DbType:="NVarChar(MAX)")>  _
-	Public Property Checklist_IDs() As String
-		Get
-			Return Me._Checklist_IDs
-		End Get
-		Set
-			If (String.Equals(Me._Checklist_IDs, value) = false) Then
-				Me._Checklist_IDs = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes() As String
-		Get
-			Return Me._Notes
-		End Get
-		Set
-			If (String.Equals(Me._Notes, value) = false) Then
-				Me._Notes = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsSolved", DbType:="Bit")>  _
-	Public Property IsSolved() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsSolved
-		End Get
-		Set
-			If (Me._IsSolved.Equals(value) = false) Then
-				Me._IsSolved = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SolvedDate", DbType:="DateTime")>  _
-	Public Property SolvedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._SolvedDate
-		End Get
-		Set
-			If (Me._SolvedDate.Equals(value) = false) Then
-				Me._SolvedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_ByIDResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_Type As System.Nullable(Of Integer)
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _Employee_is_known As System.Nullable(Of Boolean)
-	
-	Private _Employee_ID As String
-	
-	Private _Checklist_IDs As String
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _Notes As String
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Private _IsSolved As System.Nullable(Of Boolean)
-	
-	Private _SolvedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Type", DbType:="Int")>  _
-	Public Property Evaluation_Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_Type
-		End Get
-		Set
-			If (Me._Evaluation_Type.Equals(value) = false) Then
-				Me._Evaluation_Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_is_known", DbType:="Bit")>  _
-	Public Property Employee_is_known() As System.Nullable(Of Boolean)
-		Get
-			Return Me._Employee_is_known
-		End Get
-		Set
-			If (Me._Employee_is_known.Equals(value) = false) Then
-				Me._Employee_is_known = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_ID", DbType:="NVarChar(MAX)")>  _
-	Public Property Employee_ID() As String
-		Get
-			Return Me._Employee_ID
-		End Get
-		Set
-			If (String.Equals(Me._Employee_ID, value) = false) Then
-				Me._Employee_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Checklist_IDs", DbType:="NVarChar(MAX)")>  _
-	Public Property Checklist_IDs() As String
-		Get
-			Return Me._Checklist_IDs
-		End Get
-		Set
-			If (String.Equals(Me._Checklist_IDs, value) = false) Then
-				Me._Checklist_IDs = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes() As String
-		Get
-			Return Me._Notes
-		End Get
-		Set
-			If (String.Equals(Me._Notes, value) = false) Then
-				Me._Notes = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsSolved", DbType:="Bit")>  _
-	Public Property IsSolved() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsSolved
-		End Get
-		Set
-			If (Me._IsSolved.Equals(value) = false) Then
-				Me._IsSolved = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SolvedDate", DbType:="DateTime")>  _
-	Public Property SolvedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._SolvedDate
-		End Get
-		Set
-			If (Me._SolvedDate.Equals(value) = false) Then
-				Me._SolvedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_Employees_AllResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_Type As System.Nullable(Of Integer)
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _Employee_is_known As System.Nullable(Of Boolean)
-	
-	Private _Employee_ID As String
-	
-	Private _Checklist_IDs As String
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _Notes As String
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Private _IsSolved As System.Nullable(Of Boolean)
-	
-	Private _SolvedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Type", DbType:="Int")>  _
-	Public Property Evaluation_Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_Type
-		End Get
-		Set
-			If (Me._Evaluation_Type.Equals(value) = false) Then
-				Me._Evaluation_Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_is_known", DbType:="Bit")>  _
-	Public Property Employee_is_known() As System.Nullable(Of Boolean)
-		Get
-			Return Me._Employee_is_known
-		End Get
-		Set
-			If (Me._Employee_is_known.Equals(value) = false) Then
-				Me._Employee_is_known = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_ID", DbType:="NVarChar(MAX)")>  _
-	Public Property Employee_ID() As String
-		Get
-			Return Me._Employee_ID
-		End Get
-		Set
-			If (String.Equals(Me._Employee_ID, value) = false) Then
-				Me._Employee_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Checklist_IDs", DbType:="NVarChar(MAX)")>  _
-	Public Property Checklist_IDs() As String
-		Get
-			Return Me._Checklist_IDs
-		End Get
-		Set
-			If (String.Equals(Me._Checklist_IDs, value) = false) Then
-				Me._Checklist_IDs = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes() As String
-		Get
-			Return Me._Notes
-		End Get
-		Set
-			If (String.Equals(Me._Notes, value) = false) Then
-				Me._Notes = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsSolved", DbType:="Bit")>  _
-	Public Property IsSolved() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsSolved
-		End Get
-		Set
-			If (Me._IsSolved.Equals(value) = false) Then
-				Me._IsSolved = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SolvedDate", DbType:="DateTime")>  _
-	Public Property SolvedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._SolvedDate
-		End Get
-		Set
-			If (Me._SolvedDate.Equals(value) = false) Then
-				Me._SolvedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_Employees_Attachments_AllResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_ID As System.Nullable(Of Integer)
-	
-	Private _Title As String
-	
-	Private _File_Path As String
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_ID", DbType:="Int")>  _
-	Public Property Evaluation_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_ID
-		End Get
-		Set
-			If (Me._Evaluation_ID.Equals(value) = false) Then
-				Me._Evaluation_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title", DbType:="NVarChar(MAX)")>  _
-	Public Property Title() As String
-		Get
-			Return Me._Title
-		End Get
-		Set
-			If (String.Equals(Me._Title, value) = false) Then
-				Me._Title = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_File_Path", DbType:="NVarChar(MAX)")>  _
-	Public Property File_Path() As String
-		Get
-			Return Me._File_Path
-		End Get
-		Set
-			If (String.Equals(Me._File_Path, value) = false) Then
-				Me._File_Path = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_Employees_Attachments_ByEvaluation_IDResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_ID As System.Nullable(Of Integer)
-	
-	Private _Title As String
-	
-	Private _File_Path As String
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_ID", DbType:="Int")>  _
-	Public Property Evaluation_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_ID
-		End Get
-		Set
-			If (Me._Evaluation_ID.Equals(value) = false) Then
-				Me._Evaluation_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title", DbType:="NVarChar(MAX)")>  _
-	Public Property Title() As String
-		Get
-			Return Me._Title
-		End Get
-		Set
-			If (String.Equals(Me._Title, value) = false) Then
-				Me._Title = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_File_Path", DbType:="NVarChar(MAX)")>  _
-	Public Property File_Path() As String
-		Get
-			Return Me._File_Path
-		End Get
-		Set
-			If (String.Equals(Me._File_Path, value) = false) Then
-				Me._File_Path = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_Employees_Attachments_ByIDResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_ID As System.Nullable(Of Integer)
-	
-	Private _Title As String
-	
-	Private _File_Path As String
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_ID", DbType:="Int")>  _
-	Public Property Evaluation_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_ID
-		End Get
-		Set
-			If (Me._Evaluation_ID.Equals(value) = false) Then
-				Me._Evaluation_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title", DbType:="NVarChar(MAX)")>  _
-	Public Property Title() As String
-		Get
-			Return Me._Title
-		End Get
-		Set
-			If (String.Equals(Me._Title, value) = false) Then
-				Me._Title = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_File_Path", DbType:="NVarChar(MAX)")>  _
-	Public Property File_Path() As String
-		Get
-			Return Me._File_Path
-		End Get
-		Set
-			If (String.Equals(Me._File_Path, value) = false) Then
-				Me._File_Path = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_Employees_ByBranchIDResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_Type As System.Nullable(Of Integer)
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _Employee_is_known As System.Nullable(Of Boolean)
-	
-	Private _Employee_ID As String
-	
-	Private _Checklist_IDs As String
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _Notes As String
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Private _IsSolved As System.Nullable(Of Boolean)
-	
-	Private _SolvedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Type", DbType:="Int")>  _
-	Public Property Evaluation_Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_Type
-		End Get
-		Set
-			If (Me._Evaluation_Type.Equals(value) = false) Then
-				Me._Evaluation_Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_is_known", DbType:="Bit")>  _
-	Public Property Employee_is_known() As System.Nullable(Of Boolean)
-		Get
-			Return Me._Employee_is_known
-		End Get
-		Set
-			If (Me._Employee_is_known.Equals(value) = false) Then
-				Me._Employee_is_known = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_ID", DbType:="NVarChar(MAX)")>  _
-	Public Property Employee_ID() As String
-		Get
-			Return Me._Employee_ID
-		End Get
-		Set
-			If (String.Equals(Me._Employee_ID, value) = false) Then
-				Me._Employee_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Checklist_IDs", DbType:="NVarChar(MAX)")>  _
-	Public Property Checklist_IDs() As String
-		Get
-			Return Me._Checklist_IDs
-		End Get
-		Set
-			If (String.Equals(Me._Checklist_IDs, value) = false) Then
-				Me._Checklist_IDs = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes() As String
-		Get
-			Return Me._Notes
-		End Get
-		Set
-			If (String.Equals(Me._Notes, value) = false) Then
-				Me._Notes = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsSolved", DbType:="Bit")>  _
-	Public Property IsSolved() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsSolved
-		End Get
-		Set
-			If (Me._IsSolved.Equals(value) = false) Then
-				Me._IsSolved = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SolvedDate", DbType:="DateTime")>  _
-	Public Property SolvedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._SolvedDate
-		End Get
-		Set
-			If (Me._SolvedDate.Equals(value) = false) Then
-				Me._SolvedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_Employees_ByBrandIDResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_Type As System.Nullable(Of Integer)
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _Employee_is_known As System.Nullable(Of Boolean)
-	
-	Private _Employee_ID As String
-	
-	Private _Checklist_IDs As String
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _Notes As String
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Private _IsSolved As System.Nullable(Of Boolean)
-	
-	Private _SolvedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Type", DbType:="Int")>  _
-	Public Property Evaluation_Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_Type
-		End Get
-		Set
-			If (Me._Evaluation_Type.Equals(value) = false) Then
-				Me._Evaluation_Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_is_known", DbType:="Bit")>  _
-	Public Property Employee_is_known() As System.Nullable(Of Boolean)
-		Get
-			Return Me._Employee_is_known
-		End Get
-		Set
-			If (Me._Employee_is_known.Equals(value) = false) Then
-				Me._Employee_is_known = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_ID", DbType:="NVarChar(MAX)")>  _
-	Public Property Employee_ID() As String
-		Get
-			Return Me._Employee_ID
-		End Get
-		Set
-			If (String.Equals(Me._Employee_ID, value) = false) Then
-				Me._Employee_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Checklist_IDs", DbType:="NVarChar(MAX)")>  _
-	Public Property Checklist_IDs() As String
-		Get
-			Return Me._Checklist_IDs
-		End Get
-		Set
-			If (String.Equals(Me._Checklist_IDs, value) = false) Then
-				Me._Checklist_IDs = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes() As String
-		Get
-			Return Me._Notes
-		End Get
-		Set
-			If (String.Equals(Me._Notes, value) = false) Then
-				Me._Notes = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsSolved", DbType:="Bit")>  _
-	Public Property IsSolved() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsSolved
-		End Get
-		Set
-			If (Me._IsSolved.Equals(value) = false) Then
-				Me._IsSolved = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SolvedDate", DbType:="DateTime")>  _
-	Public Property SolvedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._SolvedDate
-		End Get
-		Set
-			If (Me._SolvedDate.Equals(value) = false) Then
-				Me._SolvedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_Employees_ByDepartmentIDResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_Type As System.Nullable(Of Integer)
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _Employee_is_known As System.Nullable(Of Boolean)
-	
-	Private _Employee_ID As String
-	
-	Private _Checklist_IDs As String
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _Notes As String
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Private _IsSolved As System.Nullable(Of Boolean)
-	
-	Private _SolvedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Type", DbType:="Int")>  _
-	Public Property Evaluation_Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_Type
-		End Get
-		Set
-			If (Me._Evaluation_Type.Equals(value) = false) Then
-				Me._Evaluation_Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_is_known", DbType:="Bit")>  _
-	Public Property Employee_is_known() As System.Nullable(Of Boolean)
-		Get
-			Return Me._Employee_is_known
-		End Get
-		Set
-			If (Me._Employee_is_known.Equals(value) = false) Then
-				Me._Employee_is_known = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_ID", DbType:="NVarChar(MAX)")>  _
-	Public Property Employee_ID() As String
-		Get
-			Return Me._Employee_ID
-		End Get
-		Set
-			If (String.Equals(Me._Employee_ID, value) = false) Then
-				Me._Employee_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Checklist_IDs", DbType:="NVarChar(MAX)")>  _
-	Public Property Checklist_IDs() As String
-		Get
-			Return Me._Checklist_IDs
-		End Get
-		Set
-			If (String.Equals(Me._Checklist_IDs, value) = false) Then
-				Me._Checklist_IDs = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes() As String
-		Get
-			Return Me._Notes
-		End Get
-		Set
-			If (String.Equals(Me._Notes, value) = false) Then
-				Me._Notes = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsSolved", DbType:="Bit")>  _
-	Public Property IsSolved() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsSolved
-		End Get
-		Set
-			If (Me._IsSolved.Equals(value) = false) Then
-				Me._IsSolved = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SolvedDate", DbType:="DateTime")>  _
-	Public Property SolvedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._SolvedDate
-		End Get
-		Set
-			If (Me._SolvedDate.Equals(value) = false) Then
-				Me._SolvedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_Employees_Types_AllResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_Employees_Types_ByIDResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_Types_AllResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Evaluations_Types_ByIDResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_EvaluationsEmployees_Attachments_ByEvaluation_IDResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_ID As System.Nullable(Of Integer)
-	
-	Private _Title As String
-	
-	Private _File_Path As String
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_ID", DbType:="Int")>  _
-	Public Property Evaluation_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_ID
-		End Get
-		Set
-			If (Me._Evaluation_ID.Equals(value) = false) Then
-				Me._Evaluation_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title", DbType:="NVarChar(MAX)")>  _
-	Public Property Title() As String
-		Get
-			Return Me._Title
-		End Get
-		Set
-			If (String.Equals(Me._Title, value) = false) Then
-				Me._Title = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_File_Path", DbType:="NVarChar(MAX)")>  _
-	Public Property File_Path() As String
-		Get
-			Return Me._File_Path
-		End Get
-		Set
-			If (String.Equals(Me._File_Path, value) = false) Then
-				Me._File_Path = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_EvaluationsEmployees_ByEmployeeIDResult
-	
-	Private _ID As Integer
-	
-	Private _Evaluation_Type As System.Nullable(Of Integer)
-	
-	Private _Brand_ID As System.Nullable(Of Integer)
-	
-	Private _Branch_ID As System.Nullable(Of Integer)
-	
-	Private _Department_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_ID As System.Nullable(Of Integer)
-	
-	Private _JobTitle_Items_ID As System.Nullable(Of Integer)
-	
-	Private _Shift_ID As System.Nullable(Of Integer)
-	
-	Private _Employee_is_known As System.Nullable(Of Boolean)
-	
-	Private _Employee_ID As String
-	
-	Private _Checklist_IDs As String
-	
-	Private _Weight As System.Nullable(Of Double)
-	
-	Private _Notes As String
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Private _IsSolved As System.Nullable(Of Boolean)
-	
-	Private _SolvedDate As System.Nullable(Of Date)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Type", DbType:="Int")>  _
-	Public Property Evaluation_Type() As System.Nullable(Of Integer)
-		Get
-			Return Me._Evaluation_Type
-		End Get
-		Set
-			If (Me._Evaluation_Type.Equals(value) = false) Then
-				Me._Evaluation_Type = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
-	Public Property Brand_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Brand_ID
-		End Get
-		Set
-			If (Me._Brand_ID.Equals(value) = false) Then
-				Me._Brand_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Branch_ID", DbType:="Int")>  _
-	Public Property Branch_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Branch_ID
-		End Get
-		Set
-			If (Me._Branch_ID.Equals(value) = false) Then
-				Me._Branch_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Department_ID", DbType:="Int")>  _
-	Public Property Department_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Department_ID
-		End Get
-		Set
-			If (Me._Department_ID.Equals(value) = false) Then
-				Me._Department_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_ID", DbType:="Int")>  _
-	Public Property JobTitle_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_ID
-		End Get
-		Set
-			If (Me._JobTitle_ID.Equals(value) = false) Then
-				Me._JobTitle_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitle_Items_ID", DbType:="Int")>  _
-	Public Property JobTitle_Items_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._JobTitle_Items_ID
-		End Get
-		Set
-			If (Me._JobTitle_Items_ID.Equals(value) = false) Then
-				Me._JobTitle_Items_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Shift_ID", DbType:="Int")>  _
-	Public Property Shift_ID() As System.Nullable(Of Integer)
-		Get
-			Return Me._Shift_ID
-		End Get
-		Set
-			If (Me._Shift_ID.Equals(value) = false) Then
-				Me._Shift_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_is_known", DbType:="Bit")>  _
-	Public Property Employee_is_known() As System.Nullable(Of Boolean)
-		Get
-			Return Me._Employee_is_known
-		End Get
-		Set
-			If (Me._Employee_is_known.Equals(value) = false) Then
-				Me._Employee_is_known = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Employee_ID", DbType:="NVarChar(MAX)")>  _
-	Public Property Employee_ID() As String
-		Get
-			Return Me._Employee_ID
-		End Get
-		Set
-			If (String.Equals(Me._Employee_ID, value) = false) Then
-				Me._Employee_ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Checklist_IDs", DbType:="NVarChar(MAX)")>  _
-	Public Property Checklist_IDs() As String
-		Get
-			Return Me._Checklist_IDs
-		End Get
-		Set
-			If (String.Equals(Me._Checklist_IDs, value) = false) Then
-				Me._Checklist_IDs = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Weight", DbType:="Float")>  _
-	Public Property Weight() As System.Nullable(Of Double)
-		Get
-			Return Me._Weight
-		End Get
-		Set
-			If (Me._Weight.Equals(value) = false) Then
-				Me._Weight = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes() As String
-		Get
-			Return Me._Notes
-		End Get
-		Set
-			If (String.Equals(Me._Notes, value) = false) Then
-				Me._Notes = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsSolved", DbType:="Bit")>  _
-	Public Property IsSolved() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsSolved
-		End Get
-		Set
-			If (Me._IsSolved.Equals(value) = false) Then
-				Me._IsSolved = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SolvedDate", DbType:="DateTime")>  _
-	Public Property SolvedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._SolvedDate
-		End Get
-		Set
-			If (Me._SolvedDate.Equals(value) = false) Then
-				Me._SolvedDate = value
 			End If
 		End Set
 	End Property
@@ -16118,7 +3556,7 @@ Partial Public Class Select_HR_Leaves_Types_AllResult
 	
 	Private _Name_En As String
 	
-	Private _Max_Value As Decimal
+	Private _Max_Value As System.Nullable(Of Decimal)
 	
 	Private _Is_Active As Boolean
 	
@@ -16131,6 +3569,8 @@ Partial Public Class Select_HR_Leaves_Types_AllResult
 	Private _Modified_User As System.Nullable(Of Integer)
 	
 	Private _Modified_Date As System.Nullable(Of Date)
+	
+	Private _Sort_Order As Integer
 	
 	Public Sub New()
 		MyBase.New
@@ -16186,14 +3626,13 @@ Partial Public Class Select_HR_Leaves_Types_AllResult
 		End Set
 	End Property
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Decimal(9,2) NOT NULL")>  _
-	Public Property Max_Value() As Decimal
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Decimal(9,2)")>  _
+	Public Property Max_Value() As System.Nullable(Of Decimal)
 		Get
 			Return Me._Max_Value
 		End Get
 		Set
-			If ((Me._Max_Value = value)  _
-						= false) Then
+			If (Me._Max_Value.Equals(value) = false) Then
 				Me._Max_Value = value
 			End If
 		End Set
@@ -16271,6 +3710,19 @@ Partial Public Class Select_HR_Leaves_Types_AllResult
 		Set
 			If (Me._Modified_Date.Equals(value) = false) Then
 				Me._Modified_Date = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Sort_Order", DbType:="Int NOT NULL")>  _
+	Public Property Sort_Order() As Integer
+		Get
+			Return Me._Sort_Order
+		End Get
+		Set
+			If ((Me._Sort_Order = value)  _
+						= false) Then
+				Me._Sort_Order = value
 			End If
 		End Set
 	End Property
@@ -16286,7 +3738,7 @@ Partial Public Class Select_HR_Leaves_Types_ByIDResult
 	
 	Private _Name_En As String
 	
-	Private _Max_Value As Decimal
+	Private _Max_Value As System.Nullable(Of Decimal)
 	
 	Private _Is_Active As Boolean
 	
@@ -16299,6 +3751,8 @@ Partial Public Class Select_HR_Leaves_Types_ByIDResult
 	Private _Modified_User As System.Nullable(Of Integer)
 	
 	Private _Modified_Date As System.Nullable(Of Date)
+	
+	Private _Sort_Order As Integer
 	
 	Public Sub New()
 		MyBase.New
@@ -16354,14 +3808,13 @@ Partial Public Class Select_HR_Leaves_Types_ByIDResult
 		End Set
 	End Property
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Decimal(9,2) NOT NULL")>  _
-	Public Property Max_Value() As Decimal
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Decimal(9,2)")>  _
+	Public Property Max_Value() As System.Nullable(Of Decimal)
 		Get
 			Return Me._Max_Value
 		End Get
 		Set
-			If ((Me._Max_Value = value)  _
-						= false) Then
+			If (Me._Max_Value.Equals(value) = false) Then
 				Me._Max_Value = value
 			End If
 		End Set
@@ -16439,6 +3892,19 @@ Partial Public Class Select_HR_Leaves_Types_ByIDResult
 		Set
 			If (Me._Modified_Date.Equals(value) = false) Then
 				Me._Modified_Date = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Sort_Order", DbType:="Int NOT NULL")>  _
+	Public Property Sort_Order() As Integer
+		Get
+			Return Me._Sort_Order
+		End Get
+		Set
+			If ((Me._Sort_Order = value)  _
+						= false) Then
+				Me._Sort_Order = value
 			End If
 		End Set
 	End Property
@@ -16454,7 +3920,7 @@ Partial Public Class Select_HR_Leaves_Types_FilterResult
 	
 	Private _Name_En As String
 	
-	Private _Max_Value As Decimal
+	Private _Max_Value As System.Nullable(Of Decimal)
 	
 	Private _Is_Active As Boolean
 	
@@ -16467,6 +3933,8 @@ Partial Public Class Select_HR_Leaves_Types_FilterResult
 	Private _Modified_User As System.Nullable(Of Integer)
 	
 	Private _Modified_Date As System.Nullable(Of Date)
+	
+	Private _Sort_Order As Integer
 	
 	Public Sub New()
 		MyBase.New
@@ -16522,14 +3990,13 @@ Partial Public Class Select_HR_Leaves_Types_FilterResult
 		End Set
 	End Property
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Decimal(9,2) NOT NULL")>  _
-	Public Property Max_Value() As Decimal
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Decimal(9,2)")>  _
+	Public Property Max_Value() As System.Nullable(Of Decimal)
 		Get
 			Return Me._Max_Value
 		End Get
 		Set
-			If ((Me._Max_Value = value)  _
-						= false) Then
+			If (Me._Max_Value.Equals(value) = false) Then
 				Me._Max_Value = value
 			End If
 		End Set
@@ -16607,6 +4074,19 @@ Partial Public Class Select_HR_Leaves_Types_FilterResult
 		Set
 			If (Me._Modified_Date.Equals(value) = false) Then
 				Me._Modified_Date = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Sort_Order", DbType:="Int NOT NULL")>  _
+	Public Property Sort_Order() As Integer
+		Get
+			Return Me._Sort_Order
+		End Get
+		Set
+			If ((Me._Sort_Order = value)  _
+						= false) Then
+				Me._Sort_Order = value
 			End If
 		End Set
 	End Property
@@ -16622,7 +4102,7 @@ Partial Public Class Select_HR_Leaves_Types_ForDDLResult
 	
 	Private _Name_En As String
 	
-	Private _Max_Value As Decimal
+	Private _Max_Value As System.Nullable(Of Decimal)
 	
 	Private _Is_Active As Boolean
 	
@@ -16635,6 +4115,8 @@ Partial Public Class Select_HR_Leaves_Types_ForDDLResult
 	Private _Modified_User As System.Nullable(Of Integer)
 	
 	Private _Modified_Date As System.Nullable(Of Date)
+	
+	Private _Sort_Order As Integer
 	
 	Public Sub New()
 		MyBase.New
@@ -16690,14 +4172,13 @@ Partial Public Class Select_HR_Leaves_Types_ForDDLResult
 		End Set
 	End Property
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Decimal(9,2) NOT NULL")>  _
-	Public Property Max_Value() As Decimal
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Decimal(9,2)")>  _
+	Public Property Max_Value() As System.Nullable(Of Decimal)
 		Get
 			Return Me._Max_Value
 		End Get
 		Set
-			If ((Me._Max_Value = value)  _
-						= false) Then
+			If (Me._Max_Value.Equals(value) = false) Then
 				Me._Max_Value = value
 			End If
 		End Set
@@ -16775,6 +4256,19 @@ Partial Public Class Select_HR_Leaves_Types_ForDDLResult
 		Set
 			If (Me._Modified_Date.Equals(value) = false) Then
 				Me._Modified_Date = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Sort_Order", DbType:="Int NOT NULL")>  _
+	Public Property Sort_Order() As Integer
+		Get
+			Return Me._Sort_Order
+		End Get
+		Set
+			If ((Me._Sort_Order = value)  _
+						= false) Then
+				Me._Sort_Order = value
 			End If
 		End Set
 	End Property
@@ -16790,7 +4284,7 @@ Partial Public Class Select_HR_Vacations_Types_AllResult
 	
 	Private _Name_En As String
 	
-	Private _Max_Value As Integer
+	Private _Max_Value As System.Nullable(Of Integer)
 	
 	Private _Is_Active As Boolean
 	
@@ -16803,6 +4297,8 @@ Partial Public Class Select_HR_Vacations_Types_AllResult
 	Private _Modified_User As System.Nullable(Of Integer)
 	
 	Private _Modified_Date As System.Nullable(Of Date)
+	
+	Private _Sort_Order As Integer
 	
 	Public Sub New()
 		MyBase.New
@@ -16858,14 +4354,13 @@ Partial Public Class Select_HR_Vacations_Types_AllResult
 		End Set
 	End Property
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Int NOT NULL")>  _
-	Public Property Max_Value() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Int")>  _
+	Public Property Max_Value() As System.Nullable(Of Integer)
 		Get
 			Return Me._Max_Value
 		End Get
 		Set
-			If ((Me._Max_Value = value)  _
-						= false) Then
+			If (Me._Max_Value.Equals(value) = false) Then
 				Me._Max_Value = value
 			End If
 		End Set
@@ -16943,6 +4438,19 @@ Partial Public Class Select_HR_Vacations_Types_AllResult
 		Set
 			If (Me._Modified_Date.Equals(value) = false) Then
 				Me._Modified_Date = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Sort_Order", DbType:="Int NOT NULL")>  _
+	Public Property Sort_Order() As Integer
+		Get
+			Return Me._Sort_Order
+		End Get
+		Set
+			If ((Me._Sort_Order = value)  _
+						= false) Then
+				Me._Sort_Order = value
 			End If
 		End Set
 	End Property
@@ -16958,7 +4466,7 @@ Partial Public Class Select_HR_Vacations_Types_ByIDResult
 	
 	Private _Name_En As String
 	
-	Private _Max_Value As Integer
+	Private _Max_Value As System.Nullable(Of Integer)
 	
 	Private _Is_Active As Boolean
 	
@@ -16971,6 +4479,8 @@ Partial Public Class Select_HR_Vacations_Types_ByIDResult
 	Private _Modified_User As System.Nullable(Of Integer)
 	
 	Private _Modified_Date As System.Nullable(Of Date)
+	
+	Private _Sort_Order As Integer
 	
 	Public Sub New()
 		MyBase.New
@@ -17026,14 +4536,13 @@ Partial Public Class Select_HR_Vacations_Types_ByIDResult
 		End Set
 	End Property
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Int NOT NULL")>  _
-	Public Property Max_Value() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Int")>  _
+	Public Property Max_Value() As System.Nullable(Of Integer)
 		Get
 			Return Me._Max_Value
 		End Get
 		Set
-			If ((Me._Max_Value = value)  _
-						= false) Then
+			If (Me._Max_Value.Equals(value) = false) Then
 				Me._Max_Value = value
 			End If
 		End Set
@@ -17111,6 +4620,19 @@ Partial Public Class Select_HR_Vacations_Types_ByIDResult
 		Set
 			If (Me._Modified_Date.Equals(value) = false) Then
 				Me._Modified_Date = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Sort_Order", DbType:="Int NOT NULL")>  _
+	Public Property Sort_Order() As Integer
+		Get
+			Return Me._Sort_Order
+		End Get
+		Set
+			If ((Me._Sort_Order = value)  _
+						= false) Then
+				Me._Sort_Order = value
 			End If
 		End Set
 	End Property
@@ -17126,7 +4648,7 @@ Partial Public Class Select_HR_Vacations_Types_FilterResult
 	
 	Private _Name_En As String
 	
-	Private _Max_Value As Integer
+	Private _Max_Value As System.Nullable(Of Integer)
 	
 	Private _Is_Active As Boolean
 	
@@ -17139,6 +4661,8 @@ Partial Public Class Select_HR_Vacations_Types_FilterResult
 	Private _Modified_User As System.Nullable(Of Integer)
 	
 	Private _Modified_Date As System.Nullable(Of Date)
+	
+	Private _Sort_Order As Integer
 	
 	Public Sub New()
 		MyBase.New
@@ -17194,14 +4718,13 @@ Partial Public Class Select_HR_Vacations_Types_FilterResult
 		End Set
 	End Property
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Int NOT NULL")>  _
-	Public Property Max_Value() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Int")>  _
+	Public Property Max_Value() As System.Nullable(Of Integer)
 		Get
 			Return Me._Max_Value
 		End Get
 		Set
-			If ((Me._Max_Value = value)  _
-						= false) Then
+			If (Me._Max_Value.Equals(value) = false) Then
 				Me._Max_Value = value
 			End If
 		End Set
@@ -17279,6 +4802,19 @@ Partial Public Class Select_HR_Vacations_Types_FilterResult
 		Set
 			If (Me._Modified_Date.Equals(value) = false) Then
 				Me._Modified_Date = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Sort_Order", DbType:="Int NOT NULL")>  _
+	Public Property Sort_Order() As Integer
+		Get
+			Return Me._Sort_Order
+		End Get
+		Set
+			If ((Me._Sort_Order = value)  _
+						= false) Then
+				Me._Sort_Order = value
 			End If
 		End Set
 	End Property
@@ -17294,7 +4830,7 @@ Partial Public Class Select_HR_Vacations_Types_ForDDLResult
 	
 	Private _Name_En As String
 	
-	Private _Max_Value As Integer
+	Private _Max_Value As System.Nullable(Of Integer)
 	
 	Private _Is_Active As Boolean
 	
@@ -17307,6 +4843,8 @@ Partial Public Class Select_HR_Vacations_Types_ForDDLResult
 	Private _Modified_User As System.Nullable(Of Integer)
 	
 	Private _Modified_Date As System.Nullable(Of Date)
+	
+	Private _Sort_Order As Integer
 	
 	Public Sub New()
 		MyBase.New
@@ -17362,14 +4900,13 @@ Partial Public Class Select_HR_Vacations_Types_ForDDLResult
 		End Set
 	End Property
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Int NOT NULL")>  _
-	Public Property Max_Value() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Max_Value", DbType:="Int")>  _
+	Public Property Max_Value() As System.Nullable(Of Integer)
 		Get
 			Return Me._Max_Value
 		End Get
 		Set
-			If ((Me._Max_Value = value)  _
-						= false) Then
+			If (Me._Max_Value.Equals(value) = false) Then
 				Me._Max_Value = value
 			End If
 		End Set
@@ -17447,6 +4984,19 @@ Partial Public Class Select_HR_Vacations_Types_ForDDLResult
 		Set
 			If (Me._Modified_Date.Equals(value) = false) Then
 				Me._Modified_Date = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Sort_Order", DbType:="Int NOT NULL")>  _
+	Public Property Sort_Order() As Integer
+		Get
+			Return Me._Sort_Order
+		End Get
+		Set
+			If ((Me._Sort_Order = value)  _
+						= false) Then
+				Me._Sort_Order = value
 			End If
 		End Set
 	End Property
@@ -17469,18 +5019,6 @@ Partial Public Class Select_JobTitle_Items_AllResult
 	Private _MaintenanceCompanyID As System.Nullable(Of Integer)
 	
 	Private _ItemTypeID As System.Nullable(Of Integer)
-	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
 	
 	Private _AddedUser As System.Nullable(Of Integer)
 	
@@ -17627,78 +5165,6 @@ Partial Public Class Select_JobTitle_Items_AllResult
 		Set
 			If (Me._ItemTypeID.Equals(value) = false) Then
 				Me._ItemTypeID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
 			End If
 		End Set
 	End Property
@@ -18002,18 +5468,6 @@ Partial Public Class Select_JobTitle_Items_ByIDResult
 	
 	Private _Title_En As String
 	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
-	
 	Private _AddedUser As System.Nullable(Of Integer)
 	
 	Private _AddedDate As System.Nullable(Of Date)
@@ -18099,78 +5553,6 @@ Partial Public Class Select_JobTitle_Items_ByIDResult
 		Set
 			If (String.Equals(Me._Title_En, value) = false) Then
 				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
 			End If
 		End Set
 	End Property
@@ -18402,18 +5784,6 @@ Partial Public Class Select_JobTitle_Items_ByJobTitle_IDResult
 	
 	Private _Title_En As String
 	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
-	
 	Private _AddedUser As System.Nullable(Of Integer)
 	
 	Private _AddedDate As System.Nullable(Of Date)
@@ -18499,78 +5869,6 @@ Partial Public Class Select_JobTitle_Items_ByJobTitle_IDResult
 		Set
 			If (String.Equals(Me._Title_En, value) = false) Then
 				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
 			End If
 		End Set
 	End Property
@@ -18810,18 +6108,6 @@ Partial Public Class Select_JobTitle_Items_FilterResult
 	
 	Private _ItemTypeID As System.Nullable(Of Integer)
 	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
-	
 	Private _AddedUser As System.Nullable(Of Integer)
 	
 	Private _AddedDate As System.Nullable(Of Date)
@@ -18947,78 +6233,6 @@ Partial Public Class Select_JobTitle_Items_FilterResult
 		Set
 			If (Me._ItemTypeID.Equals(value) = false) Then
 				Me._ItemTypeID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
 			End If
 		End Set
 	End Property
@@ -19210,18 +6424,6 @@ Partial Public Class Select_JobTitle_Items_Filter_V2Result
 	
 	Private _MaintenanceCompanyID As System.Nullable(Of Integer)
 	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
-	
 	Private _AddedUser As System.Nullable(Of Integer)
 	
 	Private _AddedDate As System.Nullable(Of Date)
@@ -19365,78 +6567,6 @@ Partial Public Class Select_JobTitle_Items_Filter_V2Result
 		Set
 			If (Me._MaintenanceCompanyID.Equals(value) = false) Then
 				Me._MaintenanceCompanyID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
 			End If
 		End Set
 	End Property
@@ -20716,18 +7846,6 @@ Partial Public Class Select_JobTitles_AllResult
 	
 	Private _IsActive As System.Nullable(Of Boolean)
 	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
-	
 	Private _DepartmentID1 As Integer
 	
 	Private _DepartmentTitle_Ar As String
@@ -20871,78 +7989,6 @@ Partial Public Class Select_JobTitles_AllResult
 		End Set
 	End Property
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
 	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DepartmentID1", DbType:="Int NOT NULL")>  _
 	Public Property DepartmentID1() As Integer
 		Get
@@ -21077,18 +8123,6 @@ Partial Public Class Select_JobTitles_ByDepartmentIDResult
 	
 	Private _IsActive As System.Nullable(Of Boolean)
 	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
-	
 	Public Sub New()
 		MyBase.New
 	End Sub
@@ -21210,78 +8244,6 @@ Partial Public Class Select_JobTitles_ByDepartmentIDResult
 		Set
 			If (Me._IsActive.Equals(value) = false) Then
 				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
 			End If
 		End Set
 	End Property
@@ -21309,18 +8271,6 @@ Partial Public Class Select_JobTitles_ByIDResult
 	
 	Private _IsActive As System.Nullable(Of Boolean)
 	
-	Private _Policies_Ar As String
-	
-	Private _Policies_En As String
-	
-	Private _Working_Method_Video_Ar As String
-	
-	Private _Working_Method_Video_En As String
-	
-	Private _Evaluation_Method_Video_Ar As String
-	
-	Private _Evaluation_Method_Video_En As String
-	
 	Public Sub New()
 		MyBase.New
 	End Sub
@@ -21370,226 +8320,6 @@ Partial Public Class Select_JobTitles_ByIDResult
 		Set
 			If (String.Equals(Me._Title_En, value) = false) Then
 				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_Ar() As String
-		Get
-			Return Me._Policies_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Policies_Ar, value) = false) Then
-				Me._Policies_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Policies_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Policies_En() As String
-		Get
-			Return Me._Policies_En
-		End Get
-		Set
-			If (String.Equals(Me._Policies_En, value) = false) Then
-				Me._Policies_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_Ar() As String
-		Get
-			Return Me._Working_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_Ar, value) = false) Then
-				Me._Working_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Working_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Working_Method_Video_En() As String
-		Get
-			Return Me._Working_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Working_Method_Video_En, value) = false) Then
-				Me._Working_Method_Video_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_Ar() As String
-		Get
-			Return Me._Evaluation_Method_Video_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_Ar, value) = false) Then
-				Me._Evaluation_Method_Video_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Evaluation_Method_Video_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Evaluation_Method_Video_En() As String
-		Get
-			Return Me._Evaluation_Method_Video_En
-		End Get
-		Set
-			If (String.Equals(Me._Evaluation_Method_Video_En, value) = false) Then
-				Me._Evaluation_Method_Video_En = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_Maintenance_Companies_AllResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
 			End If
 		End Set
 	End Property
@@ -22927,5459 +9657,6 @@ Partial Public Class Select_Shift_ByIDResult
 		End Get
 		Set
 			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Level_Types_AllResult
-	
-	Private _ID As Integer
-	
-	Private _Image As String
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Notes_Ar As String
-	
-	Private _Notes_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsActive As Boolean
-	
-	Private _IsDeleted As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Image", DbType:="NVarChar(MAX)")>  _
-	Public Property Image() As String
-		Get
-			Return Me._Image
-		End Get
-		Set
-			If (String.Equals(Me._Image, value) = false) Then
-				Me._Image = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(200)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(200)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes_Ar() As String
-		Get
-			Return Me._Notes_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Notes_Ar, value) = false) Then
-				Me._Notes_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes_En() As String
-		Get
-			Return Me._Notes_En
-		End Get
-		Set
-			If (String.Equals(Me._Notes_En, value) = false) Then
-				Me._Notes_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit NOT NULL")>  _
-	Public Property IsDeleted() As Boolean
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If ((Me._IsDeleted = value)  _
-						= false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Level_Types_ByIDResult
-	
-	Private _ID As Integer
-	
-	Private _Image As String
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Notes_Ar As String
-	
-	Private _Notes_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsActive As Boolean
-	
-	Private _IsDeleted As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Image", DbType:="NVarChar(MAX)")>  _
-	Public Property Image() As String
-		Get
-			Return Me._Image
-		End Get
-		Set
-			If (String.Equals(Me._Image, value) = false) Then
-				Me._Image = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(200)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(200)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes_Ar() As String
-		Get
-			Return Me._Notes_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Notes_Ar, value) = false) Then
-				Me._Notes_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes_En() As String
-		Get
-			Return Me._Notes_En
-		End Get
-		Set
-			If (String.Equals(Me._Notes_En, value) = false) Then
-				Me._Notes_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit NOT NULL")>  _
-	Public Property IsDeleted() As Boolean
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If ((Me._IsDeleted = value)  _
-						= false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Level_Types_FilterResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Notes_Ar As String
-	
-	Private _Notes_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsActive As Boolean
-	
-	Private _IsDeleted As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(200)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(200)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes_Ar() As String
-		Get
-			Return Me._Notes_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Notes_Ar, value) = false) Then
-				Me._Notes_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes_En() As String
-		Get
-			Return Me._Notes_En
-		End Get
-		Set
-			If (String.Equals(Me._Notes_En, value) = false) Then
-				Me._Notes_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit NOT NULL")>  _
-	Public Property IsDeleted() As Boolean
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If ((Me._IsDeleted = value)  _
-						= false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Level_Types_ForDDLResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(200)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(200)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Level_UserTypes_ByLevelIDResult
-	
-	Private _ID As Integer
-	
-	Private _LevelID As Integer
-	
-	Private _UserType As Integer
-	
-	Private _UserTypeTitle_Ar As String
-	
-	Private _UserTypeTitle_En As String
-	
-	Private _AddedDate As Date
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelID", DbType:="Int NOT NULL")>  _
-	Public Property LevelID() As Integer
-		Get
-			Return Me._LevelID
-		End Get
-		Set
-			If ((Me._LevelID = value)  _
-						= false) Then
-				Me._LevelID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserType", DbType:="Int NOT NULL")>  _
-	Public Property UserType() As Integer
-		Get
-			Return Me._UserType
-		End Get
-		Set
-			If ((Me._UserType = value)  _
-						= false) Then
-				Me._UserType = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserTypeTitle_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property UserTypeTitle_Ar() As String
-		Get
-			Return Me._UserTypeTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._UserTypeTitle_Ar, value) = false) Then
-				Me._UserTypeTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserTypeTitle_En", DbType:="NVarChar(MAX)")>  _
-	Public Property UserTypeTitle_En() As String
-		Get
-			Return Me._UserTypeTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._UserTypeTitle_En, value) = false) Then
-				Me._UserTypeTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Training_Levels_AllResult
-	
-	Private _ID As Integer
-	
-	Private _BrandID As System.Nullable(Of Integer)
-	
-	Private _BrandTitle_Ar As String
-	
-	Private _BrandTitle_En As String
-	
-	Private _LevelTypeID As System.Nullable(Of Integer)
-	
-	Private _LevelTypeTitle_Ar As String
-	
-	Private _LevelTypeTitle_En As String
-	
-	Private _Level_Image As String
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Summary_Ar As String
-	
-	Private _Summary_En As String
-	
-	Private _Notes_Ar As String
-	
-	Private _Notes_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandID", DbType:="Int")>  _
-	Public Property BrandID() As System.Nullable(Of Integer)
-		Get
-			Return Me._BrandID
-		End Get
-		Set
-			If (Me._BrandID.Equals(value) = false) Then
-				Me._BrandID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandTitle_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property BrandTitle_Ar() As String
-		Get
-			Return Me._BrandTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._BrandTitle_Ar, value) = false) Then
-				Me._BrandTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandTitle_En", DbType:="NVarChar(MAX)")>  _
-	Public Property BrandTitle_En() As String
-		Get
-			Return Me._BrandTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._BrandTitle_En, value) = false) Then
-				Me._BrandTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTypeID", DbType:="Int")>  _
-	Public Property LevelTypeID() As System.Nullable(Of Integer)
-		Get
-			Return Me._LevelTypeID
-		End Get
-		Set
-			If (Me._LevelTypeID.Equals(value) = false) Then
-				Me._LevelTypeID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTypeTitle_Ar", DbType:="NVarChar(200)")>  _
-	Public Property LevelTypeTitle_Ar() As String
-		Get
-			Return Me._LevelTypeTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._LevelTypeTitle_Ar, value) = false) Then
-				Me._LevelTypeTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTypeTitle_En", DbType:="NVarChar(200)")>  _
-	Public Property LevelTypeTitle_En() As String
-		Get
-			Return Me._LevelTypeTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._LevelTypeTitle_En, value) = false) Then
-				Me._LevelTypeTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Level_Image", DbType:="NVarChar(MAX)")>  _
-	Public Property Level_Image() As String
-		Get
-			Return Me._Level_Image
-		End Get
-		Set
-			If (String.Equals(Me._Level_Image, value) = false) Then
-				Me._Level_Image = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(200)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(200)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_Ar", DbType:="NVarChar(1000)")>  _
-	Public Property Summary_Ar() As String
-		Get
-			Return Me._Summary_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Summary_Ar, value) = false) Then
-				Me._Summary_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_En", DbType:="NVarChar(1000)")>  _
-	Public Property Summary_En() As String
-		Get
-			Return Me._Summary_En
-		End Get
-		Set
-			If (String.Equals(Me._Summary_En, value) = false) Then
-				Me._Summary_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes_Ar() As String
-		Get
-			Return Me._Notes_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Notes_Ar, value) = false) Then
-				Me._Notes_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes_En() As String
-		Get
-			Return Me._Notes_En
-		End Get
-		Set
-			If (String.Equals(Me._Notes_En, value) = false) Then
-				Me._Notes_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Training_Levels_ByIDResult
-	
-	Private _ID As Integer
-	
-	Private _BrandID As System.Nullable(Of Integer)
-	
-	Private _LevelTypeID As System.Nullable(Of Integer)
-	
-	Private _Level_Image As String
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Summary_Ar As String
-	
-	Private _Summary_En As String
-	
-	Private _Notes_Ar As String
-	
-	Private _Notes_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandID", DbType:="Int")>  _
-	Public Property BrandID() As System.Nullable(Of Integer)
-		Get
-			Return Me._BrandID
-		End Get
-		Set
-			If (Me._BrandID.Equals(value) = false) Then
-				Me._BrandID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTypeID", DbType:="Int")>  _
-	Public Property LevelTypeID() As System.Nullable(Of Integer)
-		Get
-			Return Me._LevelTypeID
-		End Get
-		Set
-			If (Me._LevelTypeID.Equals(value) = false) Then
-				Me._LevelTypeID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Level_Image", DbType:="NVarChar(MAX)")>  _
-	Public Property Level_Image() As String
-		Get
-			Return Me._Level_Image
-		End Get
-		Set
-			If (String.Equals(Me._Level_Image, value) = false) Then
-				Me._Level_Image = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(200)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(200)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_Ar", DbType:="NVarChar(1000)")>  _
-	Public Property Summary_Ar() As String
-		Get
-			Return Me._Summary_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Summary_Ar, value) = false) Then
-				Me._Summary_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_En", DbType:="NVarChar(1000)")>  _
-	Public Property Summary_En() As String
-		Get
-			Return Me._Summary_En
-		End Get
-		Set
-			If (String.Equals(Me._Summary_En, value) = false) Then
-				Me._Summary_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes_Ar() As String
-		Get
-			Return Me._Notes_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Notes_Ar, value) = false) Then
-				Me._Notes_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes_En() As String
-		Get
-			Return Me._Notes_En
-		End Get
-		Set
-			If (String.Equals(Me._Notes_En, value) = false) Then
-				Me._Notes_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Training_Levels_FilterResult
-	
-	Private _ID As Integer
-	
-	Private _BrandID As System.Nullable(Of Integer)
-	
-	Private _BrandTitle_Ar As String
-	
-	Private _BrandTitle_En As String
-	
-	Private _LevelTypeID As System.Nullable(Of Integer)
-	
-	Private _LevelTypeTitle_Ar As String
-	
-	Private _LevelTypeTitle_En As String
-	
-	Private _Level_Image As String
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Summary_Ar As String
-	
-	Private _Summary_En As String
-	
-	Private _Notes_Ar As String
-	
-	Private _Notes_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandID", DbType:="Int")>  _
-	Public Property BrandID() As System.Nullable(Of Integer)
-		Get
-			Return Me._BrandID
-		End Get
-		Set
-			If (Me._BrandID.Equals(value) = false) Then
-				Me._BrandID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandTitle_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property BrandTitle_Ar() As String
-		Get
-			Return Me._BrandTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._BrandTitle_Ar, value) = false) Then
-				Me._BrandTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandTitle_En", DbType:="NVarChar(MAX)")>  _
-	Public Property BrandTitle_En() As String
-		Get
-			Return Me._BrandTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._BrandTitle_En, value) = false) Then
-				Me._BrandTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTypeID", DbType:="Int")>  _
-	Public Property LevelTypeID() As System.Nullable(Of Integer)
-		Get
-			Return Me._LevelTypeID
-		End Get
-		Set
-			If (Me._LevelTypeID.Equals(value) = false) Then
-				Me._LevelTypeID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTypeTitle_Ar", DbType:="NVarChar(200)")>  _
-	Public Property LevelTypeTitle_Ar() As String
-		Get
-			Return Me._LevelTypeTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._LevelTypeTitle_Ar, value) = false) Then
-				Me._LevelTypeTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTypeTitle_En", DbType:="NVarChar(200)")>  _
-	Public Property LevelTypeTitle_En() As String
-		Get
-			Return Me._LevelTypeTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._LevelTypeTitle_En, value) = false) Then
-				Me._LevelTypeTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Level_Image", DbType:="NVarChar(MAX)")>  _
-	Public Property Level_Image() As String
-		Get
-			Return Me._Level_Image
-		End Get
-		Set
-			If (String.Equals(Me._Level_Image, value) = false) Then
-				Me._Level_Image = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(200)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(200)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_Ar", DbType:="NVarChar(1000)")>  _
-	Public Property Summary_Ar() As String
-		Get
-			Return Me._Summary_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Summary_Ar, value) = false) Then
-				Me._Summary_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_En", DbType:="NVarChar(1000)")>  _
-	Public Property Summary_En() As String
-		Get
-			Return Me._Summary_En
-		End Get
-		Set
-			If (String.Equals(Me._Summary_En, value) = false) Then
-				Me._Summary_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes_Ar() As String
-		Get
-			Return Me._Notes_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Notes_Ar, value) = false) Then
-				Me._Notes_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes_En() As String
-		Get
-			Return Me._Notes_En
-		End Get
-		Set
-			If (String.Equals(Me._Notes_En, value) = false) Then
-				Me._Notes_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Training_Levels_ForDDL_ByBrandIDResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(200)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(200)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Training_Levels_Status_AllResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Training_Levels_WithStats_ByUserType_And_LevelTypeResult
-	
-	Private _UserID As System.Nullable(Of Integer)
-	
-	Private _UserDisplayName As String
-	
-	Private _LevelTypeID As Integer
-	
-	Private _LevelTypeTitle_Ar As String
-	
-	Private _LevelTypeTitle_En As String
-	
-	Private _ID As Integer
-	
-	Private _Level_Image As String
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Summary_Ar As String
-	
-	Private _Summary_En As String
-	
-	Private _Notes_Ar As String
-	
-	Private _Notes_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As Boolean
-	
-	Private _IsActive As Boolean
-	
-	Private _BrandID As System.Nullable(Of Integer)
-	
-	Private _StartDate As System.Nullable(Of Date)
-	
-	Private _EndDate As System.Nullable(Of Date)
-	
-	Private _LevelStatusID As Integer
-	
-	Private _CompletionPercent As System.Nullable(Of Integer)
-	
-	Private _StatusID As Integer
-	
-	Private _StatusTitle_Ar As String
-	
-	Private _StatusTitle_En As String
-	
-	Private _VideosCount As Integer
-	
-	Private _TotalDurationSeconds As Integer
-	
-	Private _TotalDurationHours As System.Nullable(Of Decimal)
-	
-	Private _TotalDuration_HHMMSS As String
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserID", DbType:="Int")>  _
-	Public Property UserID() As System.Nullable(Of Integer)
-		Get
-			Return Me._UserID
-		End Get
-		Set
-			If (Me._UserID.Equals(value) = false) Then
-				Me._UserID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserDisplayName", DbType:="NVarChar(MAX)")>  _
-	Public Property UserDisplayName() As String
-		Get
-			Return Me._UserDisplayName
-		End Get
-		Set
-			If (String.Equals(Me._UserDisplayName, value) = false) Then
-				Me._UserDisplayName = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTypeID", DbType:="Int NOT NULL")>  _
-	Public Property LevelTypeID() As Integer
-		Get
-			Return Me._LevelTypeID
-		End Get
-		Set
-			If ((Me._LevelTypeID = value)  _
-						= false) Then
-				Me._LevelTypeID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTypeTitle_Ar", DbType:="NVarChar(200)")>  _
-	Public Property LevelTypeTitle_Ar() As String
-		Get
-			Return Me._LevelTypeTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._LevelTypeTitle_Ar, value) = false) Then
-				Me._LevelTypeTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTypeTitle_En", DbType:="NVarChar(200)")>  _
-	Public Property LevelTypeTitle_En() As String
-		Get
-			Return Me._LevelTypeTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._LevelTypeTitle_En, value) = false) Then
-				Me._LevelTypeTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Level_Image", DbType:="NVarChar(MAX)")>  _
-	Public Property Level_Image() As String
-		Get
-			Return Me._Level_Image
-		End Get
-		Set
-			If (String.Equals(Me._Level_Image, value) = false) Then
-				Me._Level_Image = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(200)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(200)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_Ar", DbType:="NVarChar(1000)")>  _
-	Public Property Summary_Ar() As String
-		Get
-			Return Me._Summary_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Summary_Ar, value) = false) Then
-				Me._Summary_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_En", DbType:="NVarChar(1000)")>  _
-	Public Property Summary_En() As String
-		Get
-			Return Me._Summary_En
-		End Get
-		Set
-			If (String.Equals(Me._Summary_En, value) = false) Then
-				Me._Summary_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes_Ar() As String
-		Get
-			Return Me._Notes_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Notes_Ar, value) = false) Then
-				Me._Notes_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Notes_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Notes_En() As String
-		Get
-			Return Me._Notes_En
-		End Get
-		Set
-			If (String.Equals(Me._Notes_En, value) = false) Then
-				Me._Notes_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit NOT NULL")>  _
-	Public Property IsDeleted() As Boolean
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If ((Me._IsDeleted = value)  _
-						= false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandID", DbType:="Int")>  _
-	Public Property BrandID() As System.Nullable(Of Integer)
-		Get
-			Return Me._BrandID
-		End Get
-		Set
-			If (Me._BrandID.Equals(value) = false) Then
-				Me._BrandID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_StartDate", DbType:="DateTime")>  _
-	Public Property StartDate() As System.Nullable(Of Date)
-		Get
-			Return Me._StartDate
-		End Get
-		Set
-			If (Me._StartDate.Equals(value) = false) Then
-				Me._StartDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_EndDate", DbType:="DateTime")>  _
-	Public Property EndDate() As System.Nullable(Of Date)
-		Get
-			Return Me._EndDate
-		End Get
-		Set
-			If (Me._EndDate.Equals(value) = false) Then
-				Me._EndDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelStatusID", DbType:="Int NOT NULL")>  _
-	Public Property LevelStatusID() As Integer
-		Get
-			Return Me._LevelStatusID
-		End Get
-		Set
-			If ((Me._LevelStatusID = value)  _
-						= false) Then
-				Me._LevelStatusID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CompletionPercent", DbType:="Int")>  _
-	Public Property CompletionPercent() As System.Nullable(Of Integer)
-		Get
-			Return Me._CompletionPercent
-		End Get
-		Set
-			If (Me._CompletionPercent.Equals(value) = false) Then
-				Me._CompletionPercent = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_StatusID", DbType:="Int NOT NULL")>  _
-	Public Property StatusID() As Integer
-		Get
-			Return Me._StatusID
-		End Get
-		Set
-			If ((Me._StatusID = value)  _
-						= false) Then
-				Me._StatusID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_StatusTitle_Ar", DbType:="NVarChar(MAX) NOT NULL", CanBeNull:=false)>  _
-	Public Property StatusTitle_Ar() As String
-		Get
-			Return Me._StatusTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._StatusTitle_Ar, value) = false) Then
-				Me._StatusTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_StatusTitle_En", DbType:="NVarChar(MAX) NOT NULL", CanBeNull:=false)>  _
-	Public Property StatusTitle_En() As String
-		Get
-			Return Me._StatusTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._StatusTitle_En, value) = false) Then
-				Me._StatusTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideosCount", DbType:="Int NOT NULL")>  _
-	Public Property VideosCount() As Integer
-		Get
-			Return Me._VideosCount
-		End Get
-		Set
-			If ((Me._VideosCount = value)  _
-						= false) Then
-				Me._VideosCount = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_TotalDurationSeconds", DbType:="Int NOT NULL")>  _
-	Public Property TotalDurationSeconds() As Integer
-		Get
-			Return Me._TotalDurationSeconds
-		End Get
-		Set
-			If ((Me._TotalDurationSeconds = value)  _
-						= false) Then
-				Me._TotalDurationSeconds = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_TotalDurationHours", DbType:="Decimal(10,2)")>  _
-	Public Property TotalDurationHours() As System.Nullable(Of Decimal)
-		Get
-			Return Me._TotalDurationHours
-		End Get
-		Set
-			If (Me._TotalDurationHours.Equals(value) = false) Then
-				Me._TotalDurationHours = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_TotalDuration_HHMMSS", DbType:="VarChar(8)")>  _
-	Public Property TotalDuration_HHMMSS() As String
-		Get
-			Return Me._TotalDuration_HHMMSS
-		End Get
-		Set
-			If (String.Equals(Me._TotalDuration_HHMMSS, value) = false) Then
-				Me._TotalDuration_HHMMSS = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Training_Videos_AllResult
-	
-	Private _ID As Integer
-	
-	Private _LevelID As Integer
-	
-	Private _LevelTitle_Ar As String
-	
-	Private _LevelTitle_En As String
-	
-	Private _BrandID As System.Nullable(Of Integer)
-	
-	Private _BrandTitle_Ar As String
-	
-	Private _BrandTitle_En As String
-	
-	Private _Video_Image As String
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Summary_Ar As String
-	
-	Private _Summary_En As String
-	
-	Private _VideoUrl_Ar As String
-	
-	Private _VideoUrl_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _DurationSeconds As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelID", DbType:="Int NOT NULL")>  _
-	Public Property LevelID() As Integer
-		Get
-			Return Me._LevelID
-		End Get
-		Set
-			If ((Me._LevelID = value)  _
-						= false) Then
-				Me._LevelID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTitle_Ar", DbType:="NVarChar(200)")>  _
-	Public Property LevelTitle_Ar() As String
-		Get
-			Return Me._LevelTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._LevelTitle_Ar, value) = false) Then
-				Me._LevelTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTitle_En", DbType:="NVarChar(200)")>  _
-	Public Property LevelTitle_En() As String
-		Get
-			Return Me._LevelTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._LevelTitle_En, value) = false) Then
-				Me._LevelTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandID", DbType:="Int")>  _
-	Public Property BrandID() As System.Nullable(Of Integer)
-		Get
-			Return Me._BrandID
-		End Get
-		Set
-			If (Me._BrandID.Equals(value) = false) Then
-				Me._BrandID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandTitle_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property BrandTitle_Ar() As String
-		Get
-			Return Me._BrandTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._BrandTitle_Ar, value) = false) Then
-				Me._BrandTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandTitle_En", DbType:="NVarChar(MAX)")>  _
-	Public Property BrandTitle_En() As String
-		Get
-			Return Me._BrandTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._BrandTitle_En, value) = false) Then
-				Me._BrandTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Video_Image", DbType:="NVarChar(MAX)")>  _
-	Public Property Video_Image() As String
-		Get
-			Return Me._Video_Image
-		End Get
-		Set
-			If (String.Equals(Me._Video_Image, value) = false) Then
-				Me._Video_Image = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(500)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(500)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Summary_Ar() As String
-		Get
-			Return Me._Summary_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Summary_Ar, value) = false) Then
-				Me._Summary_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Summary_En() As String
-		Get
-			Return Me._Summary_En
-		End Get
-		Set
-			If (String.Equals(Me._Summary_En, value) = false) Then
-				Me._Summary_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoUrl_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property VideoUrl_Ar() As String
-		Get
-			Return Me._VideoUrl_Ar
-		End Get
-		Set
-			If (String.Equals(Me._VideoUrl_Ar, value) = false) Then
-				Me._VideoUrl_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoUrl_En", DbType:="NVarChar(MAX)")>  _
-	Public Property VideoUrl_En() As String
-		Get
-			Return Me._VideoUrl_En
-		End Get
-		Set
-			If (String.Equals(Me._VideoUrl_En, value) = false) Then
-				Me._VideoUrl_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DurationSeconds", DbType:="Int")>  _
-	Public Property DurationSeconds() As System.Nullable(Of Integer)
-		Get
-			Return Me._DurationSeconds
-		End Get
-		Set
-			If (Me._DurationSeconds.Equals(value) = false) Then
-				Me._DurationSeconds = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Training_Videos_ByIDResult
-	
-	Private _ID As Integer
-	
-	Private _LevelID As Integer
-	
-	Private _Video_Image As String
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Summary_Ar As String
-	
-	Private _Summary_En As String
-	
-	Private _VideoUrl_Ar As String
-	
-	Private _VideoUrl_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _DurationSeconds As System.Nullable(Of Integer)
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelID", DbType:="Int NOT NULL")>  _
-	Public Property LevelID() As Integer
-		Get
-			Return Me._LevelID
-		End Get
-		Set
-			If ((Me._LevelID = value)  _
-						= false) Then
-				Me._LevelID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Video_Image", DbType:="NVarChar(MAX)")>  _
-	Public Property Video_Image() As String
-		Get
-			Return Me._Video_Image
-		End Get
-		Set
-			If (String.Equals(Me._Video_Image, value) = false) Then
-				Me._Video_Image = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(500)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(500)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Summary_Ar() As String
-		Get
-			Return Me._Summary_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Summary_Ar, value) = false) Then
-				Me._Summary_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Summary_En() As String
-		Get
-			Return Me._Summary_En
-		End Get
-		Set
-			If (String.Equals(Me._Summary_En, value) = false) Then
-				Me._Summary_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoUrl_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property VideoUrl_Ar() As String
-		Get
-			Return Me._VideoUrl_Ar
-		End Get
-		Set
-			If (String.Equals(Me._VideoUrl_Ar, value) = false) Then
-				Me._VideoUrl_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoUrl_En", DbType:="NVarChar(MAX)")>  _
-	Public Property VideoUrl_En() As String
-		Get
-			Return Me._VideoUrl_En
-		End Get
-		Set
-			If (String.Equals(Me._VideoUrl_En, value) = false) Then
-				Me._VideoUrl_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DurationSeconds", DbType:="Int")>  _
-	Public Property DurationSeconds() As System.Nullable(Of Integer)
-		Get
-			Return Me._DurationSeconds
-		End Get
-		Set
-			If (Me._DurationSeconds.Equals(value) = false) Then
-				Me._DurationSeconds = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Training_Videos_ByLevelIDResult
-	
-	Private _LevelID As Integer
-	
-	Private _LevelTitle_Ar As String
-	
-	Private _LevelTitle_En As String
-	
-	Private _VideoID As Integer
-	
-	Private _Video_Image As String
-	
-	Private _VideoTitle_Ar As String
-	
-	Private _VideoTitle_En As String
-	
-	Private _Summary_Ar As String
-	
-	Private _Summary_En As String
-	
-	Private _VideoUrl_Ar As String
-	
-	Private _VideoUrl_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _DurationSeconds As System.Nullable(Of Integer)
-	
-	Private _UserID As System.Nullable(Of Integer)
-	
-	Private _StartDate As System.Nullable(Of Date)
-	
-	Private _EndDate As System.Nullable(Of Date)
-	
-	Private _LastPositionSeconds As System.Nullable(Of Integer)
-	
-	Private _CompletionPercent As Integer
-	
-	Private _Status As Integer
-	
-	Private _IsCompleted As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelID", DbType:="Int NOT NULL")>  _
-	Public Property LevelID() As Integer
-		Get
-			Return Me._LevelID
-		End Get
-		Set
-			If ((Me._LevelID = value)  _
-						= false) Then
-				Me._LevelID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTitle_Ar", DbType:="NVarChar(200)")>  _
-	Public Property LevelTitle_Ar() As String
-		Get
-			Return Me._LevelTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._LevelTitle_Ar, value) = false) Then
-				Me._LevelTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTitle_En", DbType:="NVarChar(200)")>  _
-	Public Property LevelTitle_En() As String
-		Get
-			Return Me._LevelTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._LevelTitle_En, value) = false) Then
-				Me._LevelTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoID", DbType:="Int NOT NULL")>  _
-	Public Property VideoID() As Integer
-		Get
-			Return Me._VideoID
-		End Get
-		Set
-			If ((Me._VideoID = value)  _
-						= false) Then
-				Me._VideoID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Video_Image", DbType:="NVarChar(MAX)")>  _
-	Public Property Video_Image() As String
-		Get
-			Return Me._Video_Image
-		End Get
-		Set
-			If (String.Equals(Me._Video_Image, value) = false) Then
-				Me._Video_Image = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoTitle_Ar", DbType:="NVarChar(500)")>  _
-	Public Property VideoTitle_Ar() As String
-		Get
-			Return Me._VideoTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._VideoTitle_Ar, value) = false) Then
-				Me._VideoTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoTitle_En", DbType:="NVarChar(500)")>  _
-	Public Property VideoTitle_En() As String
-		Get
-			Return Me._VideoTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._VideoTitle_En, value) = false) Then
-				Me._VideoTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Summary_Ar() As String
-		Get
-			Return Me._Summary_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Summary_Ar, value) = false) Then
-				Me._Summary_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Summary_En() As String
-		Get
-			Return Me._Summary_En
-		End Get
-		Set
-			If (String.Equals(Me._Summary_En, value) = false) Then
-				Me._Summary_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoUrl_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property VideoUrl_Ar() As String
-		Get
-			Return Me._VideoUrl_Ar
-		End Get
-		Set
-			If (String.Equals(Me._VideoUrl_Ar, value) = false) Then
-				Me._VideoUrl_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoUrl_En", DbType:="NVarChar(MAX)")>  _
-	Public Property VideoUrl_En() As String
-		Get
-			Return Me._VideoUrl_En
-		End Get
-		Set
-			If (String.Equals(Me._VideoUrl_En, value) = false) Then
-				Me._VideoUrl_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DurationSeconds", DbType:="Int")>  _
-	Public Property DurationSeconds() As System.Nullable(Of Integer)
-		Get
-			Return Me._DurationSeconds
-		End Get
-		Set
-			If (Me._DurationSeconds.Equals(value) = false) Then
-				Me._DurationSeconds = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserID", DbType:="Int")>  _
-	Public Property UserID() As System.Nullable(Of Integer)
-		Get
-			Return Me._UserID
-		End Get
-		Set
-			If (Me._UserID.Equals(value) = false) Then
-				Me._UserID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_StartDate", DbType:="DateTime")>  _
-	Public Property StartDate() As System.Nullable(Of Date)
-		Get
-			Return Me._StartDate
-		End Get
-		Set
-			If (Me._StartDate.Equals(value) = false) Then
-				Me._StartDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_EndDate", DbType:="DateTime")>  _
-	Public Property EndDate() As System.Nullable(Of Date)
-		Get
-			Return Me._EndDate
-		End Get
-		Set
-			If (Me._EndDate.Equals(value) = false) Then
-				Me._EndDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LastPositionSeconds", DbType:="Int")>  _
-	Public Property LastPositionSeconds() As System.Nullable(Of Integer)
-		Get
-			Return Me._LastPositionSeconds
-		End Get
-		Set
-			If (Me._LastPositionSeconds.Equals(value) = false) Then
-				Me._LastPositionSeconds = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CompletionPercent", DbType:="Int NOT NULL")>  _
-	Public Property CompletionPercent() As Integer
-		Get
-			Return Me._CompletionPercent
-		End Get
-		Set
-			If ((Me._CompletionPercent = value)  _
-						= false) Then
-				Me._CompletionPercent = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Status", DbType:="Int NOT NULL")>  _
-	Public Property Status() As Integer
-		Get
-			Return Me._Status
-		End Get
-		Set
-			If ((Me._Status = value)  _
-						= false) Then
-				Me._Status = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsCompleted", DbType:="Bit NOT NULL")>  _
-	Public Property IsCompleted() As Boolean
-		Get
-			Return Me._IsCompleted
-		End Get
-		Set
-			If ((Me._IsCompleted = value)  _
-						= false) Then
-				Me._IsCompleted = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Training_Videos_ByLevelID_AndUserIDResult
-	
-	Private _LevelID As Integer
-	
-	Private _LevelTitle_Ar As String
-	
-	Private _LevelTitle_En As String
-	
-	Private _VideoID As Integer
-	
-	Private _Video_Image As String
-	
-	Private _VideoTitle_Ar As String
-	
-	Private _VideoTitle_En As String
-	
-	Private _Summary_Ar As String
-	
-	Private _Summary_En As String
-	
-	Private _VideoUrl_Ar As String
-	
-	Private _VideoUrl_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _DurationSeconds As System.Nullable(Of Integer)
-	
-	Private _UserID As System.Nullable(Of Integer)
-	
-	Private _StartDate As System.Nullable(Of Date)
-	
-	Private _EndDate As System.Nullable(Of Date)
-	
-	Private _LastPositionSeconds As System.Nullable(Of Integer)
-	
-	Private _CompletionPercent As Integer
-	
-	Private _Status As Integer
-	
-	Private _IsCompleted As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelID", DbType:="Int NOT NULL")>  _
-	Public Property LevelID() As Integer
-		Get
-			Return Me._LevelID
-		End Get
-		Set
-			If ((Me._LevelID = value)  _
-						= false) Then
-				Me._LevelID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTitle_Ar", DbType:="NVarChar(200)")>  _
-	Public Property LevelTitle_Ar() As String
-		Get
-			Return Me._LevelTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._LevelTitle_Ar, value) = false) Then
-				Me._LevelTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTitle_En", DbType:="NVarChar(200)")>  _
-	Public Property LevelTitle_En() As String
-		Get
-			Return Me._LevelTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._LevelTitle_En, value) = false) Then
-				Me._LevelTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoID", DbType:="Int NOT NULL")>  _
-	Public Property VideoID() As Integer
-		Get
-			Return Me._VideoID
-		End Get
-		Set
-			If ((Me._VideoID = value)  _
-						= false) Then
-				Me._VideoID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Video_Image", DbType:="NVarChar(MAX)")>  _
-	Public Property Video_Image() As String
-		Get
-			Return Me._Video_Image
-		End Get
-		Set
-			If (String.Equals(Me._Video_Image, value) = false) Then
-				Me._Video_Image = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoTitle_Ar", DbType:="NVarChar(500)")>  _
-	Public Property VideoTitle_Ar() As String
-		Get
-			Return Me._VideoTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._VideoTitle_Ar, value) = false) Then
-				Me._VideoTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoTitle_En", DbType:="NVarChar(500)")>  _
-	Public Property VideoTitle_En() As String
-		Get
-			Return Me._VideoTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._VideoTitle_En, value) = false) Then
-				Me._VideoTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Summary_Ar() As String
-		Get
-			Return Me._Summary_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Summary_Ar, value) = false) Then
-				Me._Summary_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Summary_En() As String
-		Get
-			Return Me._Summary_En
-		End Get
-		Set
-			If (String.Equals(Me._Summary_En, value) = false) Then
-				Me._Summary_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoUrl_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property VideoUrl_Ar() As String
-		Get
-			Return Me._VideoUrl_Ar
-		End Get
-		Set
-			If (String.Equals(Me._VideoUrl_Ar, value) = false) Then
-				Me._VideoUrl_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoUrl_En", DbType:="NVarChar(MAX)")>  _
-	Public Property VideoUrl_En() As String
-		Get
-			Return Me._VideoUrl_En
-		End Get
-		Set
-			If (String.Equals(Me._VideoUrl_En, value) = false) Then
-				Me._VideoUrl_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DurationSeconds", DbType:="Int")>  _
-	Public Property DurationSeconds() As System.Nullable(Of Integer)
-		Get
-			Return Me._DurationSeconds
-		End Get
-		Set
-			If (Me._DurationSeconds.Equals(value) = false) Then
-				Me._DurationSeconds = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserID", DbType:="Int")>  _
-	Public Property UserID() As System.Nullable(Of Integer)
-		Get
-			Return Me._UserID
-		End Get
-		Set
-			If (Me._UserID.Equals(value) = false) Then
-				Me._UserID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_StartDate", DbType:="DateTime")>  _
-	Public Property StartDate() As System.Nullable(Of Date)
-		Get
-			Return Me._StartDate
-		End Get
-		Set
-			If (Me._StartDate.Equals(value) = false) Then
-				Me._StartDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_EndDate", DbType:="DateTime")>  _
-	Public Property EndDate() As System.Nullable(Of Date)
-		Get
-			Return Me._EndDate
-		End Get
-		Set
-			If (Me._EndDate.Equals(value) = false) Then
-				Me._EndDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LastPositionSeconds", DbType:="Int")>  _
-	Public Property LastPositionSeconds() As System.Nullable(Of Integer)
-		Get
-			Return Me._LastPositionSeconds
-		End Get
-		Set
-			If (Me._LastPositionSeconds.Equals(value) = false) Then
-				Me._LastPositionSeconds = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CompletionPercent", DbType:="Int NOT NULL")>  _
-	Public Property CompletionPercent() As Integer
-		Get
-			Return Me._CompletionPercent
-		End Get
-		Set
-			If ((Me._CompletionPercent = value)  _
-						= false) Then
-				Me._CompletionPercent = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Status", DbType:="Int NOT NULL")>  _
-	Public Property Status() As Integer
-		Get
-			Return Me._Status
-		End Get
-		Set
-			If ((Me._Status = value)  _
-						= false) Then
-				Me._Status = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsCompleted", DbType:="Bit NOT NULL")>  _
-	Public Property IsCompleted() As Boolean
-		Get
-			Return Me._IsCompleted
-		End Get
-		Set
-			If ((Me._IsCompleted = value)  _
-						= false) Then
-				Me._IsCompleted = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Training_Videos_ByLevelID_UserID_AndVideoIDResult
-	
-	Private _LevelID As Integer
-	
-	Private _LevelTitle_Ar As String
-	
-	Private _LevelTitle_En As String
-	
-	Private _VideoID As Integer
-	
-	Private _Video_Image As String
-	
-	Private _VideoTitle_Ar As String
-	
-	Private _VideoTitle_En As String
-	
-	Private _Summary_Ar As String
-	
-	Private _Summary_En As String
-	
-	Private _VideoUrl_Ar As String
-	
-	Private _VideoUrl_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _DurationSeconds As System.Nullable(Of Integer)
-	
-	Private _UserID As System.Nullable(Of Integer)
-	
-	Private _StartDate As System.Nullable(Of Date)
-	
-	Private _EndDate As System.Nullable(Of Date)
-	
-	Private _LastPositionSeconds As System.Nullable(Of Integer)
-	
-	Private _CompletionPercent As Integer
-	
-	Private _Status As Integer
-	
-	Private _IsCompleted As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelID", DbType:="Int NOT NULL")>  _
-	Public Property LevelID() As Integer
-		Get
-			Return Me._LevelID
-		End Get
-		Set
-			If ((Me._LevelID = value)  _
-						= false) Then
-				Me._LevelID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTitle_Ar", DbType:="NVarChar(200)")>  _
-	Public Property LevelTitle_Ar() As String
-		Get
-			Return Me._LevelTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._LevelTitle_Ar, value) = false) Then
-				Me._LevelTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTitle_En", DbType:="NVarChar(200)")>  _
-	Public Property LevelTitle_En() As String
-		Get
-			Return Me._LevelTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._LevelTitle_En, value) = false) Then
-				Me._LevelTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoID", DbType:="Int NOT NULL")>  _
-	Public Property VideoID() As Integer
-		Get
-			Return Me._VideoID
-		End Get
-		Set
-			If ((Me._VideoID = value)  _
-						= false) Then
-				Me._VideoID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Video_Image", DbType:="NVarChar(MAX)")>  _
-	Public Property Video_Image() As String
-		Get
-			Return Me._Video_Image
-		End Get
-		Set
-			If (String.Equals(Me._Video_Image, value) = false) Then
-				Me._Video_Image = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoTitle_Ar", DbType:="NVarChar(500)")>  _
-	Public Property VideoTitle_Ar() As String
-		Get
-			Return Me._VideoTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._VideoTitle_Ar, value) = false) Then
-				Me._VideoTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoTitle_En", DbType:="NVarChar(500)")>  _
-	Public Property VideoTitle_En() As String
-		Get
-			Return Me._VideoTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._VideoTitle_En, value) = false) Then
-				Me._VideoTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Summary_Ar() As String
-		Get
-			Return Me._Summary_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Summary_Ar, value) = false) Then
-				Me._Summary_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Summary_En() As String
-		Get
-			Return Me._Summary_En
-		End Get
-		Set
-			If (String.Equals(Me._Summary_En, value) = false) Then
-				Me._Summary_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoUrl_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property VideoUrl_Ar() As String
-		Get
-			Return Me._VideoUrl_Ar
-		End Get
-		Set
-			If (String.Equals(Me._VideoUrl_Ar, value) = false) Then
-				Me._VideoUrl_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoUrl_En", DbType:="NVarChar(MAX)")>  _
-	Public Property VideoUrl_En() As String
-		Get
-			Return Me._VideoUrl_En
-		End Get
-		Set
-			If (String.Equals(Me._VideoUrl_En, value) = false) Then
-				Me._VideoUrl_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DurationSeconds", DbType:="Int")>  _
-	Public Property DurationSeconds() As System.Nullable(Of Integer)
-		Get
-			Return Me._DurationSeconds
-		End Get
-		Set
-			If (Me._DurationSeconds.Equals(value) = false) Then
-				Me._DurationSeconds = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserID", DbType:="Int")>  _
-	Public Property UserID() As System.Nullable(Of Integer)
-		Get
-			Return Me._UserID
-		End Get
-		Set
-			If (Me._UserID.Equals(value) = false) Then
-				Me._UserID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_StartDate", DbType:="DateTime")>  _
-	Public Property StartDate() As System.Nullable(Of Date)
-		Get
-			Return Me._StartDate
-		End Get
-		Set
-			If (Me._StartDate.Equals(value) = false) Then
-				Me._StartDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_EndDate", DbType:="DateTime")>  _
-	Public Property EndDate() As System.Nullable(Of Date)
-		Get
-			Return Me._EndDate
-		End Get
-		Set
-			If (Me._EndDate.Equals(value) = false) Then
-				Me._EndDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LastPositionSeconds", DbType:="Int")>  _
-	Public Property LastPositionSeconds() As System.Nullable(Of Integer)
-		Get
-			Return Me._LastPositionSeconds
-		End Get
-		Set
-			If (Me._LastPositionSeconds.Equals(value) = false) Then
-				Me._LastPositionSeconds = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CompletionPercent", DbType:="Int NOT NULL")>  _
-	Public Property CompletionPercent() As Integer
-		Get
-			Return Me._CompletionPercent
-		End Get
-		Set
-			If ((Me._CompletionPercent = value)  _
-						= false) Then
-				Me._CompletionPercent = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Status", DbType:="Int NOT NULL")>  _
-	Public Property Status() As Integer
-		Get
-			Return Me._Status
-		End Get
-		Set
-			If ((Me._Status = value)  _
-						= false) Then
-				Me._Status = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsCompleted", DbType:="Bit NOT NULL")>  _
-	Public Property IsCompleted() As Boolean
-		Get
-			Return Me._IsCompleted
-		End Get
-		Set
-			If ((Me._IsCompleted = value)  _
-						= false) Then
-				Me._IsCompleted = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Training_Videos_FilterResult
-	
-	Private _ID As Integer
-	
-	Private _LevelID As Integer
-	
-	Private _LevelTitle_Ar As String
-	
-	Private _LevelTitle_En As String
-	
-	Private _BrandID As System.Nullable(Of Integer)
-	
-	Private _BrandTitle_Ar As String
-	
-	Private _BrandTitle_En As String
-	
-	Private _Video_Image As String
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Summary_Ar As String
-	
-	Private _Summary_En As String
-	
-	Private _VideoUrl_Ar As String
-	
-	Private _VideoUrl_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _DurationSeconds As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelID", DbType:="Int NOT NULL")>  _
-	Public Property LevelID() As Integer
-		Get
-			Return Me._LevelID
-		End Get
-		Set
-			If ((Me._LevelID = value)  _
-						= false) Then
-				Me._LevelID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTitle_Ar", DbType:="NVarChar(200)")>  _
-	Public Property LevelTitle_Ar() As String
-		Get
-			Return Me._LevelTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._LevelTitle_Ar, value) = false) Then
-				Me._LevelTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelTitle_En", DbType:="NVarChar(200)")>  _
-	Public Property LevelTitle_En() As String
-		Get
-			Return Me._LevelTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._LevelTitle_En, value) = false) Then
-				Me._LevelTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandID", DbType:="Int")>  _
-	Public Property BrandID() As System.Nullable(Of Integer)
-		Get
-			Return Me._BrandID
-		End Get
-		Set
-			If (Me._BrandID.Equals(value) = false) Then
-				Me._BrandID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandTitle_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property BrandTitle_Ar() As String
-		Get
-			Return Me._BrandTitle_Ar
-		End Get
-		Set
-			If (String.Equals(Me._BrandTitle_Ar, value) = false) Then
-				Me._BrandTitle_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandTitle_En", DbType:="NVarChar(MAX)")>  _
-	Public Property BrandTitle_En() As String
-		Get
-			Return Me._BrandTitle_En
-		End Get
-		Set
-			If (String.Equals(Me._BrandTitle_En, value) = false) Then
-				Me._BrandTitle_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Video_Image", DbType:="NVarChar(MAX)")>  _
-	Public Property Video_Image() As String
-		Get
-			Return Me._Video_Image
-		End Get
-		Set
-			If (String.Equals(Me._Video_Image, value) = false) Then
-				Me._Video_Image = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(500)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(500)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Summary_Ar() As String
-		Get
-			Return Me._Summary_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Summary_Ar, value) = false) Then
-				Me._Summary_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Summary_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Summary_En() As String
-		Get
-			Return Me._Summary_En
-		End Get
-		Set
-			If (String.Equals(Me._Summary_En, value) = false) Then
-				Me._Summary_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoUrl_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property VideoUrl_Ar() As String
-		Get
-			Return Me._VideoUrl_Ar
-		End Get
-		Set
-			If (String.Equals(Me._VideoUrl_Ar, value) = false) Then
-				Me._VideoUrl_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoUrl_En", DbType:="NVarChar(MAX)")>  _
-	Public Property VideoUrl_En() As String
-		Get
-			Return Me._VideoUrl_En
-		End Get
-		Set
-			If (String.Equals(Me._VideoUrl_En, value) = false) Then
-				Me._VideoUrl_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DurationSeconds", DbType:="Int")>  _
-	Public Property DurationSeconds() As System.Nullable(Of Integer)
-		Get
-			Return Me._DurationSeconds
-		End Get
-		Set
-			If (Me._DurationSeconds.Equals(value) = false) Then
-				Me._DurationSeconds = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Training_Videos_NextVideoID_ByLevelID_And_CurrentVideoIDResult
-	
-	Private _NextVideoID As System.Nullable(Of Integer)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NextVideoID", DbType:="Int")>  _
-	Public Property NextVideoID() As System.Nullable(Of Integer)
-		Get
-			Return Me._NextVideoID
-		End Get
-		Set
-			If (Me._NextVideoID.Equals(value) = false) Then
-				Me._NextVideoID = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_Training_Videos_Status_AllResult
-	
-	Private _ID As Integer
-	
-	Private _Title_Ar As String
-	
-	Private _Title_En As String
-	
-	Private _Item_Order As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As System.Nullable(Of Date)
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As System.Nullable(Of Boolean)
-	
-	Private _IsActive As System.Nullable(Of Boolean)
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_Ar() As String
-		Get
-			Return Me._Title_Ar
-		End Get
-		Set
-			If (String.Equals(Me._Title_Ar, value) = false) Then
-				Me._Title_Ar = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
-	Public Property Title_En() As String
-		Get
-			Return Me._Title_En
-		End Get
-		Set
-			If (String.Equals(Me._Title_En, value) = false) Then
-				Me._Title_En = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
-	Public Property Item_Order() As System.Nullable(Of Integer)
-		Get
-			Return Me._Item_Order
-		End Get
-		Set
-			If (Me._Item_Order.Equals(value) = false) Then
-				Me._Item_Order = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
-	Public Property AddedDate() As System.Nullable(Of Date)
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If (Me._AddedDate.Equals(value) = false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit")>  _
-	Public Property IsDeleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If (Me._IsDeleted.Equals(value) = false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
-	Public Property IsActive() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If (Me._IsActive.Equals(value) = false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_User_Level_Progress_AllResult
-	
-	Private _ID As Integer
-	
-	Private _UserID As Integer
-	
-	Private _LevelID As Integer
-	
-	Private _StartDate As System.Nullable(Of Date)
-	
-	Private _EndDate As System.Nullable(Of Date)
-	
-	Private _Status As System.Nullable(Of Integer)
-	
-	Private _CompletionPercent As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As Boolean
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserID", DbType:="Int NOT NULL")>  _
-	Public Property UserID() As Integer
-		Get
-			Return Me._UserID
-		End Get
-		Set
-			If ((Me._UserID = value)  _
-						= false) Then
-				Me._UserID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelID", DbType:="Int NOT NULL")>  _
-	Public Property LevelID() As Integer
-		Get
-			Return Me._LevelID
-		End Get
-		Set
-			If ((Me._LevelID = value)  _
-						= false) Then
-				Me._LevelID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_StartDate", DbType:="DateTime")>  _
-	Public Property StartDate() As System.Nullable(Of Date)
-		Get
-			Return Me._StartDate
-		End Get
-		Set
-			If (Me._StartDate.Equals(value) = false) Then
-				Me._StartDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_EndDate", DbType:="DateTime")>  _
-	Public Property EndDate() As System.Nullable(Of Date)
-		Get
-			Return Me._EndDate
-		End Get
-		Set
-			If (Me._EndDate.Equals(value) = false) Then
-				Me._EndDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Status", DbType:="Int")>  _
-	Public Property Status() As System.Nullable(Of Integer)
-		Get
-			Return Me._Status
-		End Get
-		Set
-			If (Me._Status.Equals(value) = false) Then
-				Me._Status = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CompletionPercent", DbType:="Int")>  _
-	Public Property CompletionPercent() As System.Nullable(Of Integer)
-		Get
-			Return Me._CompletionPercent
-		End Get
-		Set
-			If (Me._CompletionPercent.Equals(value) = false) Then
-				Me._CompletionPercent = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit NOT NULL")>  _
-	Public Property IsDeleted() As Boolean
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If ((Me._IsDeleted = value)  _
-						= false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_User_Level_Progress_ByIDResult
-	
-	Private _ID As Integer
-	
-	Private _UserID As Integer
-	
-	Private _LevelID As Integer
-	
-	Private _StartDate As System.Nullable(Of Date)
-	
-	Private _EndDate As System.Nullable(Of Date)
-	
-	Private _Status As System.Nullable(Of Integer)
-	
-	Private _CompletionPercent As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As Boolean
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserID", DbType:="Int NOT NULL")>  _
-	Public Property UserID() As Integer
-		Get
-			Return Me._UserID
-		End Get
-		Set
-			If ((Me._UserID = value)  _
-						= false) Then
-				Me._UserID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelID", DbType:="Int NOT NULL")>  _
-	Public Property LevelID() As Integer
-		Get
-			Return Me._LevelID
-		End Get
-		Set
-			If ((Me._LevelID = value)  _
-						= false) Then
-				Me._LevelID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_StartDate", DbType:="DateTime")>  _
-	Public Property StartDate() As System.Nullable(Of Date)
-		Get
-			Return Me._StartDate
-		End Get
-		Set
-			If (Me._StartDate.Equals(value) = false) Then
-				Me._StartDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_EndDate", DbType:="DateTime")>  _
-	Public Property EndDate() As System.Nullable(Of Date)
-		Get
-			Return Me._EndDate
-		End Get
-		Set
-			If (Me._EndDate.Equals(value) = false) Then
-				Me._EndDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Status", DbType:="Int")>  _
-	Public Property Status() As System.Nullable(Of Integer)
-		Get
-			Return Me._Status
-		End Get
-		Set
-			If (Me._Status.Equals(value) = false) Then
-				Me._Status = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CompletionPercent", DbType:="Int")>  _
-	Public Property CompletionPercent() As System.Nullable(Of Integer)
-		Get
-			Return Me._CompletionPercent
-		End Get
-		Set
-			If (Me._CompletionPercent.Equals(value) = false) Then
-				Me._CompletionPercent = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit NOT NULL")>  _
-	Public Property IsDeleted() As Boolean
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If ((Me._IsDeleted = value)  _
-						= false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_User_Level_Progress_ByLevelIDResult
-	
-	Private _ID As Integer
-	
-	Private _UserID As Integer
-	
-	Private _LevelID As Integer
-	
-	Private _StartDate As System.Nullable(Of Date)
-	
-	Private _EndDate As System.Nullable(Of Date)
-	
-	Private _Status As System.Nullable(Of Integer)
-	
-	Private _CompletionPercent As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As Boolean
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserID", DbType:="Int NOT NULL")>  _
-	Public Property UserID() As Integer
-		Get
-			Return Me._UserID
-		End Get
-		Set
-			If ((Me._UserID = value)  _
-						= false) Then
-				Me._UserID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelID", DbType:="Int NOT NULL")>  _
-	Public Property LevelID() As Integer
-		Get
-			Return Me._LevelID
-		End Get
-		Set
-			If ((Me._LevelID = value)  _
-						= false) Then
-				Me._LevelID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_StartDate", DbType:="DateTime")>  _
-	Public Property StartDate() As System.Nullable(Of Date)
-		Get
-			Return Me._StartDate
-		End Get
-		Set
-			If (Me._StartDate.Equals(value) = false) Then
-				Me._StartDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_EndDate", DbType:="DateTime")>  _
-	Public Property EndDate() As System.Nullable(Of Date)
-		Get
-			Return Me._EndDate
-		End Get
-		Set
-			If (Me._EndDate.Equals(value) = false) Then
-				Me._EndDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Status", DbType:="Int")>  _
-	Public Property Status() As System.Nullable(Of Integer)
-		Get
-			Return Me._Status
-		End Get
-		Set
-			If (Me._Status.Equals(value) = false) Then
-				Me._Status = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CompletionPercent", DbType:="Int")>  _
-	Public Property CompletionPercent() As System.Nullable(Of Integer)
-		Get
-			Return Me._CompletionPercent
-		End Get
-		Set
-			If (Me._CompletionPercent.Equals(value) = false) Then
-				Me._CompletionPercent = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit NOT NULL")>  _
-	Public Property IsDeleted() As Boolean
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If ((Me._IsDeleted = value)  _
-						= false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_User_Level_Progress_ByUserIDResult
-	
-	Private _ID As Integer
-	
-	Private _UserID As Integer
-	
-	Private _LevelID As Integer
-	
-	Private _StartDate As System.Nullable(Of Date)
-	
-	Private _EndDate As System.Nullable(Of Date)
-	
-	Private _Status As System.Nullable(Of Integer)
-	
-	Private _CompletionPercent As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As Boolean
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserID", DbType:="Int NOT NULL")>  _
-	Public Property UserID() As Integer
-		Get
-			Return Me._UserID
-		End Get
-		Set
-			If ((Me._UserID = value)  _
-						= false) Then
-				Me._UserID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelID", DbType:="Int NOT NULL")>  _
-	Public Property LevelID() As Integer
-		Get
-			Return Me._LevelID
-		End Get
-		Set
-			If ((Me._LevelID = value)  _
-						= false) Then
-				Me._LevelID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_StartDate", DbType:="DateTime")>  _
-	Public Property StartDate() As System.Nullable(Of Date)
-		Get
-			Return Me._StartDate
-		End Get
-		Set
-			If (Me._StartDate.Equals(value) = false) Then
-				Me._StartDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_EndDate", DbType:="DateTime")>  _
-	Public Property EndDate() As System.Nullable(Of Date)
-		Get
-			Return Me._EndDate
-		End Get
-		Set
-			If (Me._EndDate.Equals(value) = false) Then
-				Me._EndDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Status", DbType:="Int")>  _
-	Public Property Status() As System.Nullable(Of Integer)
-		Get
-			Return Me._Status
-		End Get
-		Set
-			If (Me._Status.Equals(value) = false) Then
-				Me._Status = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CompletionPercent", DbType:="Int")>  _
-	Public Property CompletionPercent() As System.Nullable(Of Integer)
-		Get
-			Return Me._CompletionPercent
-		End Get
-		Set
-			If (Me._CompletionPercent.Equals(value) = false) Then
-				Me._CompletionPercent = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit NOT NULL")>  _
-	Public Property IsDeleted() As Boolean
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If ((Me._IsDeleted = value)  _
-						= false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_User_Level_Progress_ByUserID_And_LevelIDResult
-	
-	Private _ID As Integer
-	
-	Private _UserID As Integer
-	
-	Private _LevelID As Integer
-	
-	Private _StartDate As System.Nullable(Of Date)
-	
-	Private _EndDate As System.Nullable(Of Date)
-	
-	Private _Status As System.Nullable(Of Integer)
-	
-	Private _CompletionPercent As System.Nullable(Of Integer)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As Boolean
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserID", DbType:="Int NOT NULL")>  _
-	Public Property UserID() As Integer
-		Get
-			Return Me._UserID
-		End Get
-		Set
-			If ((Me._UserID = value)  _
-						= false) Then
-				Me._UserID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LevelID", DbType:="Int NOT NULL")>  _
-	Public Property LevelID() As Integer
-		Get
-			Return Me._LevelID
-		End Get
-		Set
-			If ((Me._LevelID = value)  _
-						= false) Then
-				Me._LevelID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_StartDate", DbType:="DateTime")>  _
-	Public Property StartDate() As System.Nullable(Of Date)
-		Get
-			Return Me._StartDate
-		End Get
-		Set
-			If (Me._StartDate.Equals(value) = false) Then
-				Me._StartDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_EndDate", DbType:="DateTime")>  _
-	Public Property EndDate() As System.Nullable(Of Date)
-		Get
-			Return Me._EndDate
-		End Get
-		Set
-			If (Me._EndDate.Equals(value) = false) Then
-				Me._EndDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Status", DbType:="Int")>  _
-	Public Property Status() As System.Nullable(Of Integer)
-		Get
-			Return Me._Status
-		End Get
-		Set
-			If (Me._Status.Equals(value) = false) Then
-				Me._Status = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CompletionPercent", DbType:="Int")>  _
-	Public Property CompletionPercent() As System.Nullable(Of Integer)
-		Get
-			Return Me._CompletionPercent
-		End Get
-		Set
-			If (Me._CompletionPercent.Equals(value) = false) Then
-				Me._CompletionPercent = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit NOT NULL")>  _
-	Public Property IsDeleted() As Boolean
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If ((Me._IsDeleted = value)  _
-						= false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_User_Video_Progress_AllResult
-	
-	Private _ID As Integer
-	
-	Private _UserID As Integer
-	
-	Private _VideoID As Integer
-	
-	Private _StartDate As System.Nullable(Of Date)
-	
-	Private _EndDate As System.Nullable(Of Date)
-	
-	Private _LastPositionSeconds As System.Nullable(Of Integer)
-	
-	Private _CompletionPercent As System.Nullable(Of Integer)
-	
-	Private _Status As System.Nullable(Of Integer)
-	
-	Private _IsCompleted As System.Nullable(Of Boolean)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As Boolean
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserID", DbType:="Int NOT NULL")>  _
-	Public Property UserID() As Integer
-		Get
-			Return Me._UserID
-		End Get
-		Set
-			If ((Me._UserID = value)  _
-						= false) Then
-				Me._UserID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoID", DbType:="Int NOT NULL")>  _
-	Public Property VideoID() As Integer
-		Get
-			Return Me._VideoID
-		End Get
-		Set
-			If ((Me._VideoID = value)  _
-						= false) Then
-				Me._VideoID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_StartDate", DbType:="DateTime")>  _
-	Public Property StartDate() As System.Nullable(Of Date)
-		Get
-			Return Me._StartDate
-		End Get
-		Set
-			If (Me._StartDate.Equals(value) = false) Then
-				Me._StartDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_EndDate", DbType:="DateTime")>  _
-	Public Property EndDate() As System.Nullable(Of Date)
-		Get
-			Return Me._EndDate
-		End Get
-		Set
-			If (Me._EndDate.Equals(value) = false) Then
-				Me._EndDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LastPositionSeconds", DbType:="Int")>  _
-	Public Property LastPositionSeconds() As System.Nullable(Of Integer)
-		Get
-			Return Me._LastPositionSeconds
-		End Get
-		Set
-			If (Me._LastPositionSeconds.Equals(value) = false) Then
-				Me._LastPositionSeconds = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CompletionPercent", DbType:="Int")>  _
-	Public Property CompletionPercent() As System.Nullable(Of Integer)
-		Get
-			Return Me._CompletionPercent
-		End Get
-		Set
-			If (Me._CompletionPercent.Equals(value) = false) Then
-				Me._CompletionPercent = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Status", DbType:="Int")>  _
-	Public Property Status() As System.Nullable(Of Integer)
-		Get
-			Return Me._Status
-		End Get
-		Set
-			If (Me._Status.Equals(value) = false) Then
-				Me._Status = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsCompleted", DbType:="Bit")>  _
-	Public Property IsCompleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsCompleted
-		End Get
-		Set
-			If (Me._IsCompleted.Equals(value) = false) Then
-				Me._IsCompleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit NOT NULL")>  _
-	Public Property IsDeleted() As Boolean
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If ((Me._IsDeleted = value)  _
-						= false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_User_Video_Progress_ByIDResult
-	
-	Private _ID As Integer
-	
-	Private _UserID As Integer
-	
-	Private _VideoID As Integer
-	
-	Private _StartDate As System.Nullable(Of Date)
-	
-	Private _EndDate As System.Nullable(Of Date)
-	
-	Private _LastPositionSeconds As System.Nullable(Of Integer)
-	
-	Private _CompletionPercent As System.Nullable(Of Integer)
-	
-	Private _Status As System.Nullable(Of Integer)
-	
-	Private _IsCompleted As System.Nullable(Of Boolean)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As Boolean
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserID", DbType:="Int NOT NULL")>  _
-	Public Property UserID() As Integer
-		Get
-			Return Me._UserID
-		End Get
-		Set
-			If ((Me._UserID = value)  _
-						= false) Then
-				Me._UserID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoID", DbType:="Int NOT NULL")>  _
-	Public Property VideoID() As Integer
-		Get
-			Return Me._VideoID
-		End Get
-		Set
-			If ((Me._VideoID = value)  _
-						= false) Then
-				Me._VideoID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_StartDate", DbType:="DateTime")>  _
-	Public Property StartDate() As System.Nullable(Of Date)
-		Get
-			Return Me._StartDate
-		End Get
-		Set
-			If (Me._StartDate.Equals(value) = false) Then
-				Me._StartDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_EndDate", DbType:="DateTime")>  _
-	Public Property EndDate() As System.Nullable(Of Date)
-		Get
-			Return Me._EndDate
-		End Get
-		Set
-			If (Me._EndDate.Equals(value) = false) Then
-				Me._EndDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LastPositionSeconds", DbType:="Int")>  _
-	Public Property LastPositionSeconds() As System.Nullable(Of Integer)
-		Get
-			Return Me._LastPositionSeconds
-		End Get
-		Set
-			If (Me._LastPositionSeconds.Equals(value) = false) Then
-				Me._LastPositionSeconds = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CompletionPercent", DbType:="Int")>  _
-	Public Property CompletionPercent() As System.Nullable(Of Integer)
-		Get
-			Return Me._CompletionPercent
-		End Get
-		Set
-			If (Me._CompletionPercent.Equals(value) = false) Then
-				Me._CompletionPercent = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Status", DbType:="Int")>  _
-	Public Property Status() As System.Nullable(Of Integer)
-		Get
-			Return Me._Status
-		End Get
-		Set
-			If (Me._Status.Equals(value) = false) Then
-				Me._Status = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsCompleted", DbType:="Bit")>  _
-	Public Property IsCompleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsCompleted
-		End Get
-		Set
-			If (Me._IsCompleted.Equals(value) = false) Then
-				Me._IsCompleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit NOT NULL")>  _
-	Public Property IsDeleted() As Boolean
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If ((Me._IsDeleted = value)  _
-						= false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
-				Me._IsActive = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Select_TR_User_Video_Progress_ByUserID_And_VideoIDResult
-	
-	Private _ID As Integer
-	
-	Private _UserID As Integer
-	
-	Private _VideoID As Integer
-	
-	Private _StartDate As System.Nullable(Of Date)
-	
-	Private _EndDate As System.Nullable(Of Date)
-	
-	Private _LastPositionSeconds As System.Nullable(Of Integer)
-	
-	Private _CompletionPercent As System.Nullable(Of Integer)
-	
-	Private _Status As System.Nullable(Of Integer)
-	
-	Private _IsCompleted As System.Nullable(Of Boolean)
-	
-	Private _AddedUser As System.Nullable(Of Integer)
-	
-	Private _AddedDate As Date
-	
-	Private _ModifyUser As System.Nullable(Of Integer)
-	
-	Private _ModifyDate As System.Nullable(Of Date)
-	
-	Private _IsDeleted As Boolean
-	
-	Private _IsActive As Boolean
-	
-	Public Sub New()
-		MyBase.New
-	End Sub
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int NOT NULL")>  _
-	Public Property ID() As Integer
-		Get
-			Return Me._ID
-		End Get
-		Set
-			If ((Me._ID = value)  _
-						= false) Then
-				Me._ID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UserID", DbType:="Int NOT NULL")>  _
-	Public Property UserID() As Integer
-		Get
-			Return Me._UserID
-		End Get
-		Set
-			If ((Me._UserID = value)  _
-						= false) Then
-				Me._UserID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_VideoID", DbType:="Int NOT NULL")>  _
-	Public Property VideoID() As Integer
-		Get
-			Return Me._VideoID
-		End Get
-		Set
-			If ((Me._VideoID = value)  _
-						= false) Then
-				Me._VideoID = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_StartDate", DbType:="DateTime")>  _
-	Public Property StartDate() As System.Nullable(Of Date)
-		Get
-			Return Me._StartDate
-		End Get
-		Set
-			If (Me._StartDate.Equals(value) = false) Then
-				Me._StartDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_EndDate", DbType:="DateTime")>  _
-	Public Property EndDate() As System.Nullable(Of Date)
-		Get
-			Return Me._EndDate
-		End Get
-		Set
-			If (Me._EndDate.Equals(value) = false) Then
-				Me._EndDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LastPositionSeconds", DbType:="Int")>  _
-	Public Property LastPositionSeconds() As System.Nullable(Of Integer)
-		Get
-			Return Me._LastPositionSeconds
-		End Get
-		Set
-			If (Me._LastPositionSeconds.Equals(value) = false) Then
-				Me._LastPositionSeconds = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CompletionPercent", DbType:="Int")>  _
-	Public Property CompletionPercent() As System.Nullable(Of Integer)
-		Get
-			Return Me._CompletionPercent
-		End Get
-		Set
-			If (Me._CompletionPercent.Equals(value) = false) Then
-				Me._CompletionPercent = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Status", DbType:="Int")>  _
-	Public Property Status() As System.Nullable(Of Integer)
-		Get
-			Return Me._Status
-		End Get
-		Set
-			If (Me._Status.Equals(value) = false) Then
-				Me._Status = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsCompleted", DbType:="Bit")>  _
-	Public Property IsCompleted() As System.Nullable(Of Boolean)
-		Get
-			Return Me._IsCompleted
-		End Get
-		Set
-			If (Me._IsCompleted.Equals(value) = false) Then
-				Me._IsCompleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedUser", DbType:="Int")>  _
-	Public Property AddedUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._AddedUser
-		End Get
-		Set
-			If (Me._AddedUser.Equals(value) = false) Then
-				Me._AddedUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime NOT NULL")>  _
-	Public Property AddedDate() As Date
-		Get
-			Return Me._AddedDate
-		End Get
-		Set
-			If ((Me._AddedDate = value)  _
-						= false) Then
-				Me._AddedDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyUser", DbType:="Int")>  _
-	Public Property ModifyUser() As System.Nullable(Of Integer)
-		Get
-			Return Me._ModifyUser
-		End Get
-		Set
-			If (Me._ModifyUser.Equals(value) = false) Then
-				Me._ModifyUser = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ModifyDate", DbType:="DateTime")>  _
-	Public Property ModifyDate() As System.Nullable(Of Date)
-		Get
-			Return Me._ModifyDate
-		End Get
-		Set
-			If (Me._ModifyDate.Equals(value) = false) Then
-				Me._ModifyDate = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsDeleted", DbType:="Bit NOT NULL")>  _
-	Public Property IsDeleted() As Boolean
-		Get
-			Return Me._IsDeleted
-		End Get
-		Set
-			If ((Me._IsDeleted = value)  _
-						= false) Then
-				Me._IsDeleted = value
-			End If
-		End Set
-	End Property
-	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit NOT NULL")>  _
-	Public Property IsActive() As Boolean
-		Get
-			Return Me._IsActive
-		End Get
-		Set
-			If ((Me._IsActive = value)  _
-						= false) Then
 				Me._IsActive = value
 			End If
 		End Set
@@ -32228,26 +13505,6 @@ Partial Public Class Select_UsersMembers_FilterResult
 	End Property
 End Class
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Partial Public Class Update_HR_Leaves_Types_ByIDResult
 	
 	Private _AffectedRows As Integer
@@ -32424,877 +13681,2242 @@ Partial Public Class Update_News_IsDeleted_ByIDResult
 	End Property
 End Class
 
-Partial Public Class Update_TR_Level_Types_ByIDResult
+Partial Public Class Select_Correspondence_Threads_ByUserIDResult
 	
-	Private _AffectedRows As Integer
+	Private _ID As Integer
 	
-	Public Sub New()
-		MyBase.New
-	End Sub
+	Private _Title As String
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
-		Get
-			Return Me._AffectedRows
-		End Get
-		Set
-			If ((Me._AffectedRows = value)  _
-						= false) Then
-				Me._AffectedRows = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Update_TR_Level_Types_IsActive_ByIDResult
+	Private _Brief As String
 	
-	Private _AffectedRows As Integer
+	Private _SenderID As System.Nullable(Of Integer)
 	
-	Public Sub New()
-		MyBase.New
-	End Sub
+	Private _ReceiverID As System.Nullable(Of Integer)
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
-		Get
-			Return Me._AffectedRows
-		End Get
-		Set
-			If ((Me._AffectedRows = value)  _
-						= false) Then
-				Me._AffectedRows = value
-			End If
-		End Set
-	End Property
-End Class
-
-Partial Public Class Update_TR_Level_Types_IsDeleted_ByIDResult
+	Private _CreatedBy As System.Nullable(Of Integer)
 	
-	Private _Deleted As Integer
+	Private _RequiresCompletion As System.Nullable(Of Boolean)
 	
-	Private _Message As String
+	Private _DueDate As System.Nullable(Of Date)
+	
+	Private _CloseDate As System.Nullable(Of Date)
+	
+	Private _IsCompleted As System.Nullable(Of Boolean)
+	
+	Private _IsBroadcast As System.Nullable(Of Boolean)
+	
+	Private _CreatedDate As System.Nullable(Of Date)
+	
+	Private _OtherName As String
+	
+	Private _OtherImage As String
+	
+	Private _MessageCount As Integer
+	
+	Private _UnreadCount As Integer
+	
+	Private _LastMessageDate As System.Nullable(Of Date)
+	
+	Private _LastBody As String
+	
+	Private _LastSenderID As System.Nullable(Of Integer)
+	
+	Private _CanClose As Boolean
+	
+	Private _TotalRows As Integer
 	
 	Public Sub New()
 		MyBase.New
 	End Sub
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Deleted", DbType:="Int NOT NULL")>  _
-	Public Property Deleted() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
 		Get
-			Return Me._Deleted
+			Return Me._ID
 		End Get
 		Set
-			If ((Me._Deleted = value)  _
+			If ((Me._ID = value)  _
 						= false) Then
-				Me._Deleted = value
+				Me._ID = value
 			End If
 		End Set
 	End Property
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Message", DbType:="NVarChar(50) NOT NULL", CanBeNull:=false)>  _
-	Public Property Message() As String
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title", DbType:="NVarChar(MAX)")>  _
+	Public Property Title() As String
 		Get
-			Return Me._Message
+			Return Me._Title
 		End Get
 		Set
-			If (String.Equals(Me._Message, value) = false) Then
-				Me._Message = value
+			If (String.Equals(Me._Title, value) = false) Then
+				Me._Title = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief", DbType:="NVarChar(MAX)")>  _
+	Public Property Brief() As String
+		Get
+			Return Me._Brief
+		End Get
+		Set
+			If (String.Equals(Me._Brief, value) = false) Then
+				Me._Brief = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SenderID", DbType:="Int")>  _
+	Public Property SenderID() As System.Nullable(Of Integer)
+		Get
+			Return Me._SenderID
+		End Get
+		Set
+			If (Me._SenderID.Equals(value) = false) Then
+				Me._SenderID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ReceiverID", DbType:="Int")>  _
+	Public Property ReceiverID() As System.Nullable(Of Integer)
+		Get
+			Return Me._ReceiverID
+		End Get
+		Set
+			If (Me._ReceiverID.Equals(value) = false) Then
+				Me._ReceiverID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CreatedBy", DbType:="Int")>  _
+	Public Property CreatedBy() As System.Nullable(Of Integer)
+		Get
+			Return Me._CreatedBy
+		End Get
+		Set
+			If (Me._CreatedBy.Equals(value) = false) Then
+				Me._CreatedBy = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_RequiresCompletion", DbType:="Bit")>  _
+	Public Property RequiresCompletion() As System.Nullable(Of Boolean)
+		Get
+			Return Me._RequiresCompletion
+		End Get
+		Set
+			If (Me._RequiresCompletion.Equals(value) = false) Then
+				Me._RequiresCompletion = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DueDate", DbType:="DateTime")>  _
+	Public Property DueDate() As System.Nullable(Of Date)
+		Get
+			Return Me._DueDate
+		End Get
+		Set
+			If (Me._DueDate.Equals(value) = false) Then
+				Me._DueDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CloseDate", DbType:="DateTime")>  _
+	Public Property CloseDate() As System.Nullable(Of Date)
+		Get
+			Return Me._CloseDate
+		End Get
+		Set
+			If (Me._CloseDate.Equals(value) = false) Then
+				Me._CloseDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsCompleted", DbType:="Bit")>  _
+	Public Property IsCompleted() As System.Nullable(Of Boolean)
+		Get
+			Return Me._IsCompleted
+		End Get
+		Set
+			If (Me._IsCompleted.Equals(value) = false) Then
+				Me._IsCompleted = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsBroadcast", DbType:="Bit")>  _
+	Public Property IsBroadcast() As System.Nullable(Of Boolean)
+		Get
+			Return Me._IsBroadcast
+		End Get
+		Set
+			If (Me._IsBroadcast.Equals(value) = false) Then
+				Me._IsBroadcast = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CreatedDate", DbType:="DateTime")>  _
+	Public Property CreatedDate() As System.Nullable(Of Date)
+		Get
+			Return Me._CreatedDate
+		End Get
+		Set
+			If (Me._CreatedDate.Equals(value) = false) Then
+				Me._CreatedDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_OtherName", DbType:="NVarChar(MAX)")>  _
+	Public Property OtherName() As String
+		Get
+			Return Me._OtherName
+		End Get
+		Set
+			If (String.Equals(Me._OtherName, value) = false) Then
+				Me._OtherName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_OtherImage", DbType:="NVarChar(MAX)")>  _
+	Public Property OtherImage() As String
+		Get
+			Return Me._OtherImage
+		End Get
+		Set
+			If (String.Equals(Me._OtherImage, value) = false) Then
+				Me._OtherImage = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_MessageCount", DbType:="Int")>  _
+	Public Property MessageCount() As Integer
+		Get
+			Return Me._MessageCount
+		End Get
+		Set
+			If ((Me._MessageCount = value)  _
+						= false) Then
+				Me._MessageCount = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UnreadCount", DbType:="Int")>  _
+	Public Property UnreadCount() As Integer
+		Get
+			Return Me._UnreadCount
+		End Get
+		Set
+			If ((Me._UnreadCount = value)  _
+						= false) Then
+				Me._UnreadCount = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LastMessageDate", DbType:="DateTime")>  _
+	Public Property LastMessageDate() As System.Nullable(Of Date)
+		Get
+			Return Me._LastMessageDate
+		End Get
+		Set
+			If (Me._LastMessageDate.Equals(value) = false) Then
+				Me._LastMessageDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LastBody", DbType:="NVarChar(MAX)")>  _
+	Public Property LastBody() As String
+		Get
+			Return Me._LastBody
+		End Get
+		Set
+			If (String.Equals(Me._LastBody, value) = false) Then
+				Me._LastBody = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LastSenderID", DbType:="Int")>  _
+	Public Property LastSenderID() As System.Nullable(Of Integer)
+		Get
+			Return Me._LastSenderID
+		End Get
+		Set
+			If (Me._LastSenderID.Equals(value) = false) Then
+				Me._LastSenderID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CanClose", DbType:="Bit")>  _
+	Public Property CanClose() As Boolean
+		Get
+			Return Me._CanClose
+		End Get
+		Set
+			If ((Me._CanClose = value)  _
+						= false) Then
+				Me._CanClose = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_TotalRows", DbType:="Int")>  _
+	Public Property TotalRows() As Integer
+		Get
+			Return Me._TotalRows
+		End Get
+		Set
+			If ((Me._TotalRows = value)  _
+						= false) Then
+				Me._TotalRows = value
 			End If
 		End Set
 	End Property
 End Class
 
-Partial Public Class Update_TR_User_Level_Progress_ByIDResult
+Partial Public Class Select_Correspondence_Thread_ByIDResult
 	
-	Private _AffectedRows As Integer
+	Private _ID As Integer
+	
+	Private _Title As String
+	
+	Private _Brief As String
+	
+	Private _SenderID As System.Nullable(Of Integer)
+	
+	Private _ReceiverID As System.Nullable(Of Integer)
+	
+	Private _CreatedBy As System.Nullable(Of Integer)
+	
+	Private _RequiresCompletion As System.Nullable(Of Boolean)
+	
+	Private _DueDate As System.Nullable(Of Date)
+	
+	Private _CloseDate As System.Nullable(Of Date)
+	
+	Private _IsCompleted As System.Nullable(Of Boolean)
+	
+	Private _IsBroadcast As System.Nullable(Of Boolean)
+	
+	Private _CreatedDate As System.Nullable(Of Date)
+	
+	Private _OtherName As String
+	
+	Private _OtherImage As String
+	
+	Private _MessageCount As Integer
+	
+	Private _UnreadCount As Integer
+	
+	Private _LastMessageDate As System.Nullable(Of Date)
+	
+	Private _LastBody As String
+	
+	Private _LastSenderID As System.Nullable(Of Integer)
+	
+	Private _CanClose As Boolean
 	
 	Public Sub New()
 		MyBase.New
 	End Sub
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
 		Get
-			Return Me._AffectedRows
+			Return Me._ID
 		End Get
 		Set
-			If ((Me._AffectedRows = value)  _
+			If ((Me._ID = value)  _
 						= false) Then
-				Me._AffectedRows = value
+				Me._ID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title", DbType:="NVarChar(MAX)")>  _
+	Public Property Title() As String
+		Get
+			Return Me._Title
+		End Get
+		Set
+			If (String.Equals(Me._Title, value) = false) Then
+				Me._Title = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief", DbType:="NVarChar(MAX)")>  _
+	Public Property Brief() As String
+		Get
+			Return Me._Brief
+		End Get
+		Set
+			If (String.Equals(Me._Brief, value) = false) Then
+				Me._Brief = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SenderID", DbType:="Int")>  _
+	Public Property SenderID() As System.Nullable(Of Integer)
+		Get
+			Return Me._SenderID
+		End Get
+		Set
+			If (Me._SenderID.Equals(value) = false) Then
+				Me._SenderID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ReceiverID", DbType:="Int")>  _
+	Public Property ReceiverID() As System.Nullable(Of Integer)
+		Get
+			Return Me._ReceiverID
+		End Get
+		Set
+			If (Me._ReceiverID.Equals(value) = false) Then
+				Me._ReceiverID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CreatedBy", DbType:="Int")>  _
+	Public Property CreatedBy() As System.Nullable(Of Integer)
+		Get
+			Return Me._CreatedBy
+		End Get
+		Set
+			If (Me._CreatedBy.Equals(value) = false) Then
+				Me._CreatedBy = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_RequiresCompletion", DbType:="Bit")>  _
+	Public Property RequiresCompletion() As System.Nullable(Of Boolean)
+		Get
+			Return Me._RequiresCompletion
+		End Get
+		Set
+			If (Me._RequiresCompletion.Equals(value) = false) Then
+				Me._RequiresCompletion = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DueDate", DbType:="DateTime")>  _
+	Public Property DueDate() As System.Nullable(Of Date)
+		Get
+			Return Me._DueDate
+		End Get
+		Set
+			If (Me._DueDate.Equals(value) = false) Then
+				Me._DueDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CloseDate", DbType:="DateTime")>  _
+	Public Property CloseDate() As System.Nullable(Of Date)
+		Get
+			Return Me._CloseDate
+		End Get
+		Set
+			If (Me._CloseDate.Equals(value) = false) Then
+				Me._CloseDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsCompleted", DbType:="Bit")>  _
+	Public Property IsCompleted() As System.Nullable(Of Boolean)
+		Get
+			Return Me._IsCompleted
+		End Get
+		Set
+			If (Me._IsCompleted.Equals(value) = false) Then
+				Me._IsCompleted = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsBroadcast", DbType:="Bit")>  _
+	Public Property IsBroadcast() As System.Nullable(Of Boolean)
+		Get
+			Return Me._IsBroadcast
+		End Get
+		Set
+			If (Me._IsBroadcast.Equals(value) = false) Then
+				Me._IsBroadcast = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CreatedDate", DbType:="DateTime")>  _
+	Public Property CreatedDate() As System.Nullable(Of Date)
+		Get
+			Return Me._CreatedDate
+		End Get
+		Set
+			If (Me._CreatedDate.Equals(value) = false) Then
+				Me._CreatedDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_OtherName", DbType:="NVarChar(MAX)")>  _
+	Public Property OtherName() As String
+		Get
+			Return Me._OtherName
+		End Get
+		Set
+			If (String.Equals(Me._OtherName, value) = false) Then
+				Me._OtherName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_OtherImage", DbType:="NVarChar(MAX)")>  _
+	Public Property OtherImage() As String
+		Get
+			Return Me._OtherImage
+		End Get
+		Set
+			If (String.Equals(Me._OtherImage, value) = false) Then
+				Me._OtherImage = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_MessageCount", DbType:="Int")>  _
+	Public Property MessageCount() As Integer
+		Get
+			Return Me._MessageCount
+		End Get
+		Set
+			If ((Me._MessageCount = value)  _
+						= false) Then
+				Me._MessageCount = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UnreadCount", DbType:="Int")>  _
+	Public Property UnreadCount() As Integer
+		Get
+			Return Me._UnreadCount
+		End Get
+		Set
+			If ((Me._UnreadCount = value)  _
+						= false) Then
+				Me._UnreadCount = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LastMessageDate", DbType:="DateTime")>  _
+	Public Property LastMessageDate() As System.Nullable(Of Date)
+		Get
+			Return Me._LastMessageDate
+		End Get
+		Set
+			If (Me._LastMessageDate.Equals(value) = false) Then
+				Me._LastMessageDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LastBody", DbType:="NVarChar(MAX)")>  _
+	Public Property LastBody() As String
+		Get
+			Return Me._LastBody
+		End Get
+		Set
+			If (String.Equals(Me._LastBody, value) = false) Then
+				Me._LastBody = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LastSenderID", DbType:="Int")>  _
+	Public Property LastSenderID() As System.Nullable(Of Integer)
+		Get
+			Return Me._LastSenderID
+		End Get
+		Set
+			If (Me._LastSenderID.Equals(value) = false) Then
+				Me._LastSenderID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CanClose", DbType:="Bit")>  _
+	Public Property CanClose() As Boolean
+		Get
+			Return Me._CanClose
+		End Get
+		Set
+			If ((Me._CanClose = value)  _
+						= false) Then
+				Me._CanClose = value
 			End If
 		End Set
 	End Property
 End Class
 
-Partial Public Class Update_TR_User_Level_Progress_ByUserID_And_LevelIDResult
+Partial Public Class Select_Correspondence_Messages_ByThreadIDResult
 	
-	Private _AffectedRows As Integer
+	Private _ID As Integer
+	
+	Private _ThreadID As System.Nullable(Of Integer)
+	
+	Private _SenderID As System.Nullable(Of Integer)
+	
+	Private _ReceivedID As System.Nullable(Of Integer)
+	
+	Private _Body As String
+	
+	Private _CreatedDate As System.Nullable(Of Date)
+	
+	Private _IsRead As Boolean
+	
+	Private _ReadDate As System.Nullable(Of Date)
+	
+	Private _SenderName As String
 	
 	Public Sub New()
 		MyBase.New
 	End Sub
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
 		Get
-			Return Me._AffectedRows
+			Return Me._ID
 		End Get
 		Set
-			If ((Me._AffectedRows = value)  _
+			If ((Me._ID = value)  _
 						= false) Then
-				Me._AffectedRows = value
+				Me._ID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ThreadID", DbType:="Int")>  _
+	Public Property ThreadID() As System.Nullable(Of Integer)
+		Get
+			Return Me._ThreadID
+		End Get
+		Set
+			If (Me._ThreadID.Equals(value) = false) Then
+				Me._ThreadID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SenderID", DbType:="Int")>  _
+	Public Property SenderID() As System.Nullable(Of Integer)
+		Get
+			Return Me._SenderID
+		End Get
+		Set
+			If (Me._SenderID.Equals(value) = false) Then
+				Me._SenderID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ReceivedID", DbType:="Int")>  _
+	Public Property ReceivedID() As System.Nullable(Of Integer)
+		Get
+			Return Me._ReceivedID
+		End Get
+		Set
+			If (Me._ReceivedID.Equals(value) = false) Then
+				Me._ReceivedID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Body", DbType:="NVarChar(MAX)")>  _
+	Public Property Body() As String
+		Get
+			Return Me._Body
+		End Get
+		Set
+			If (String.Equals(Me._Body, value) = false) Then
+				Me._Body = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CreatedDate", DbType:="DateTime")>  _
+	Public Property CreatedDate() As System.Nullable(Of Date)
+		Get
+			Return Me._CreatedDate
+		End Get
+		Set
+			If (Me._CreatedDate.Equals(value) = false) Then
+				Me._CreatedDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsRead", DbType:="Bit")>  _
+	Public Property IsRead() As Boolean
+		Get
+			Return Me._IsRead
+		End Get
+		Set
+			If ((Me._IsRead = value)  _
+						= false) Then
+				Me._IsRead = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ReadDate", DbType:="DateTime")>  _
+	Public Property ReadDate() As System.Nullable(Of Date)
+		Get
+			Return Me._ReadDate
+		End Get
+		Set
+			If (Me._ReadDate.Equals(value) = false) Then
+				Me._ReadDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SenderName", DbType:="NVarChar(MAX)")>  _
+	Public Property SenderName() As String
+		Get
+			Return Me._SenderName
+		End Get
+		Set
+			If (String.Equals(Me._SenderName, value) = false) Then
+				Me._SenderName = value
 			End If
 		End Set
 	End Property
 End Class
 
-Partial Public Class Update_TR_User_Level_Progress_CompletionPercent_ByUserID_And_LevelIDResult
+Partial Public Class Select_Correspondence_Attachments_ByThreadIDResult
 	
-	Private _AffectedRows As Integer
+	Private _ID As Integer
+	
+	Private _MessageID As System.Nullable(Of Integer)
+	
+	Private _FileName As String
+	
+	Private _File_Type As String
+	
+	Private _FileSize As System.Nullable(Of Long)
 	
 	Public Sub New()
 		MyBase.New
 	End Sub
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
 		Get
-			Return Me._AffectedRows
+			Return Me._ID
 		End Get
 		Set
-			If ((Me._AffectedRows = value)  _
+			If ((Me._ID = value)  _
 						= false) Then
-				Me._AffectedRows = value
+				Me._ID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_MessageID", DbType:="Int")>  _
+	Public Property MessageID() As System.Nullable(Of Integer)
+		Get
+			Return Me._MessageID
+		End Get
+		Set
+			If (Me._MessageID.Equals(value) = false) Then
+				Me._MessageID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_FileName", DbType:="NVarChar(MAX)")>  _
+	Public Property FileName() As String
+		Get
+			Return Me._FileName
+		End Get
+		Set
+			If (String.Equals(Me._FileName, value) = false) Then
+				Me._FileName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_File_Type", DbType:="NVarChar(MAX)")>  _
+	Public Property File_Type() As String
+		Get
+			Return Me._File_Type
+		End Get
+		Set
+			If (String.Equals(Me._File_Type, value) = false) Then
+				Me._File_Type = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_FileSize", DbType:="BigInt")>  _
+	Public Property FileSize() As System.Nullable(Of Long)
+		Get
+			Return Me._FileSize
+		End Get
+		Set
+			If (Me._FileSize.Equals(value) = false) Then
+				Me._FileSize = value
 			End If
 		End Set
 	End Property
 End Class
 
-Partial Public Class Update_TR_User_Level_Progress_EndDate_ByUserID_And_LevelIDResult
+Partial Public Class Select_Correspondence_RecipientsResult
 	
-	Private _AffectedRows As Integer
+	Private _ID As Integer
+	
+	Private _FullName_Ar As String
+	
+	Private _Type As System.Nullable(Of Integer)
 	
 	Public Sub New()
 		MyBase.New
 	End Sub
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
 		Get
-			Return Me._AffectedRows
+			Return Me._ID
 		End Get
 		Set
-			If ((Me._AffectedRows = value)  _
+			If ((Me._ID = value)  _
 						= false) Then
-				Me._AffectedRows = value
+				Me._ID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_FullName_Ar", DbType:="NVarChar(MAX)")>  _
+	Public Property FullName_Ar() As String
+		Get
+			Return Me._FullName_Ar
+		End Get
+		Set
+			If (String.Equals(Me._FullName_Ar, value) = false) Then
+				Me._FullName_Ar = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Type", DbType:="Int")>  _
+	Public Property Type() As System.Nullable(Of Integer)
+		Get
+			Return Me._Type
+		End Get
+		Set
+			If (Me._Type.Equals(value) = false) Then
+				Me._Type = value
 			End If
 		End Set
 	End Property
 End Class
 
-Partial Public Class Update_TR_User_Level_Progress_IsComplet_ByUserID_And_LevelIDResult
+Partial Public Class Select_Correspondence_UnreadCountResult
 	
-	Private _AffectedRows As Integer
+	Private _UnreadThreads As Integer
 	
 	Public Sub New()
 		MyBase.New
 	End Sub
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UnreadThreads", DbType:="Int")>  _
+	Public Property UnreadThreads() As Integer
 		Get
-			Return Me._AffectedRows
+			Return Me._UnreadThreads
 		End Get
 		Set
-			If ((Me._AffectedRows = value)  _
+			If ((Me._UnreadThreads = value)  _
 						= false) Then
-				Me._AffectedRows = value
+				Me._UnreadThreads = value
 			End If
 		End Set
 	End Property
 End Class
 
-Partial Public Class Update_TR_User_Level_Progress_Status_ByIDResult
+Partial Public Class Insert_Correspondence_ThreadResult
 	
-	Private _AffectedRows As Integer
+	Private _ID As Integer
 	
 	Public Sub New()
 		MyBase.New
 	End Sub
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
 		Get
-			Return Me._AffectedRows
+			Return Me._ID
 		End Get
 		Set
-			If ((Me._AffectedRows = value)  _
+			If ((Me._ID = value)  _
 						= false) Then
-				Me._AffectedRows = value
+				Me._ID = value
 			End If
 		End Set
 	End Property
 End Class
 
-Partial Public Class Update_TR_User_Level_Progress_Status_ByUserID_And_LevelIDResult
+Partial Public Class Insert_Correspondence_Thread_MessageResult
 	
-	Private _AffectedRows As Integer
+	Private _ID As Integer
 	
 	Public Sub New()
 		MyBase.New
 	End Sub
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
 		Get
-			Return Me._AffectedRows
+			Return Me._ID
 		End Get
 		Set
-			If ((Me._AffectedRows = value)  _
+			If ((Me._ID = value)  _
 						= false) Then
-				Me._AffectedRows = value
+				Me._ID = value
 			End If
 		End Set
 	End Property
 End Class
 
-Partial Public Class Update_TR_User_Video_Progress_ByUserID_And_VideoIDResult
+Partial Public Class Select_Correspondence_Threads_SearchResult
 	
-	Private _AffectedRows As Integer
+	Private _ID As Integer
+	
+	Private _Title As String
+	
+	Private _Brief As String
+	
+	Private _SenderID As System.Nullable(Of Integer)
+	
+	Private _ReceiverID As System.Nullable(Of Integer)
+	
+	Private _CreatedBy As System.Nullable(Of Integer)
+	
+	Private _RequiresCompletion As System.Nullable(Of Boolean)
+	
+	Private _DueDate As System.Nullable(Of Date)
+	
+	Private _CloseDate As System.Nullable(Of Date)
+	
+	Private _IsCompleted As System.Nullable(Of Boolean)
+	
+	Private _IsBroadcast As System.Nullable(Of Boolean)
+	
+	Private _CreatedDate As System.Nullable(Of Date)
+	
+	Private _OtherName As String
+	
+	Private _OtherImage As String
+	
+	Private _MessageCount As Integer
+	
+	Private _UnreadCount As Integer
+	
+	Private _LastMessageDate As System.Nullable(Of Date)
+	
+	Private _LastBody As String
+	
+	Private _LastSenderID As System.Nullable(Of Integer)
+	
+	Private _CanClose As Boolean
+	
+	Private _TotalRows As Integer
 	
 	Public Sub New()
 		MyBase.New
 	End Sub
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
 		Get
-			Return Me._AffectedRows
+			Return Me._ID
 		End Get
 		Set
-			If ((Me._AffectedRows = value)  _
+			If ((Me._ID = value)  _
 						= false) Then
-				Me._AffectedRows = value
+				Me._ID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title", DbType:="NVarChar(MAX)")>  _
+	Public Property Title() As String
+		Get
+			Return Me._Title
+		End Get
+		Set
+			If (String.Equals(Me._Title, value) = false) Then
+				Me._Title = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brief", DbType:="NVarChar(MAX)")>  _
+	Public Property Brief() As String
+		Get
+			Return Me._Brief
+		End Get
+		Set
+			If (String.Equals(Me._Brief, value) = false) Then
+				Me._Brief = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SenderID", DbType:="Int")>  _
+	Public Property SenderID() As System.Nullable(Of Integer)
+		Get
+			Return Me._SenderID
+		End Get
+		Set
+			If (Me._SenderID.Equals(value) = false) Then
+				Me._SenderID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ReceiverID", DbType:="Int")>  _
+	Public Property ReceiverID() As System.Nullable(Of Integer)
+		Get
+			Return Me._ReceiverID
+		End Get
+		Set
+			If (Me._ReceiverID.Equals(value) = false) Then
+				Me._ReceiverID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CreatedBy", DbType:="Int")>  _
+	Public Property CreatedBy() As System.Nullable(Of Integer)
+		Get
+			Return Me._CreatedBy
+		End Get
+		Set
+			If (Me._CreatedBy.Equals(value) = false) Then
+				Me._CreatedBy = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_RequiresCompletion", DbType:="Bit")>  _
+	Public Property RequiresCompletion() As System.Nullable(Of Boolean)
+		Get
+			Return Me._RequiresCompletion
+		End Get
+		Set
+			If (Me._RequiresCompletion.Equals(value) = false) Then
+				Me._RequiresCompletion = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DueDate", DbType:="DateTime")>  _
+	Public Property DueDate() As System.Nullable(Of Date)
+		Get
+			Return Me._DueDate
+		End Get
+		Set
+			If (Me._DueDate.Equals(value) = false) Then
+				Me._DueDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CloseDate", DbType:="DateTime")>  _
+	Public Property CloseDate() As System.Nullable(Of Date)
+		Get
+			Return Me._CloseDate
+		End Get
+		Set
+			If (Me._CloseDate.Equals(value) = false) Then
+				Me._CloseDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsCompleted", DbType:="Bit")>  _
+	Public Property IsCompleted() As System.Nullable(Of Boolean)
+		Get
+			Return Me._IsCompleted
+		End Get
+		Set
+			If (Me._IsCompleted.Equals(value) = false) Then
+				Me._IsCompleted = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsBroadcast", DbType:="Bit")>  _
+	Public Property IsBroadcast() As System.Nullable(Of Boolean)
+		Get
+			Return Me._IsBroadcast
+		End Get
+		Set
+			If (Me._IsBroadcast.Equals(value) = false) Then
+				Me._IsBroadcast = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CreatedDate", DbType:="DateTime")>  _
+	Public Property CreatedDate() As System.Nullable(Of Date)
+		Get
+			Return Me._CreatedDate
+		End Get
+		Set
+			If (Me._CreatedDate.Equals(value) = false) Then
+				Me._CreatedDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_OtherName", DbType:="NVarChar(MAX)")>  _
+	Public Property OtherName() As String
+		Get
+			Return Me._OtherName
+		End Get
+		Set
+			If (String.Equals(Me._OtherName, value) = false) Then
+				Me._OtherName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_OtherImage", DbType:="NVarChar(MAX)")>  _
+	Public Property OtherImage() As String
+		Get
+			Return Me._OtherImage
+		End Get
+		Set
+			If (String.Equals(Me._OtherImage, value) = false) Then
+				Me._OtherImage = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_MessageCount", DbType:="Int")>  _
+	Public Property MessageCount() As Integer
+		Get
+			Return Me._MessageCount
+		End Get
+		Set
+			If ((Me._MessageCount = value)  _
+						= false) Then
+				Me._MessageCount = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UnreadCount", DbType:="Int")>  _
+	Public Property UnreadCount() As Integer
+		Get
+			Return Me._UnreadCount
+		End Get
+		Set
+			If ((Me._UnreadCount = value)  _
+						= false) Then
+				Me._UnreadCount = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LastMessageDate", DbType:="DateTime")>  _
+	Public Property LastMessageDate() As System.Nullable(Of Date)
+		Get
+			Return Me._LastMessageDate
+		End Get
+		Set
+			If (Me._LastMessageDate.Equals(value) = false) Then
+				Me._LastMessageDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LastBody", DbType:="NVarChar(MAX)")>  _
+	Public Property LastBody() As String
+		Get
+			Return Me._LastBody
+		End Get
+		Set
+			If (String.Equals(Me._LastBody, value) = false) Then
+				Me._LastBody = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_LastSenderID", DbType:="Int")>  _
+	Public Property LastSenderID() As System.Nullable(Of Integer)
+		Get
+			Return Me._LastSenderID
+		End Get
+		Set
+			If (Me._LastSenderID.Equals(value) = false) Then
+				Me._LastSenderID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CanClose", DbType:="Bit")>  _
+	Public Property CanClose() As Boolean
+		Get
+			Return Me._CanClose
+		End Get
+		Set
+			If ((Me._CanClose = value)  _
+						= false) Then
+				Me._CanClose = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_TotalRows", DbType:="Int")>  _
+	Public Property TotalRows() As Integer
+		Get
+			Return Me._TotalRows
+		End Get
+		Set
+			If ((Me._TotalRows = value)  _
+						= false) Then
+				Me._TotalRows = value
 			End If
 		End Set
 	End Property
 End Class
 
-Partial Public Class Update_TR_User_Video_Progress_CompletionPercent_ByUserID_And_VideoIDResult
+Partial Public Class Select_Employee_Feedback_TopicsResult
 	
-	Private _AffectedRows As Integer
+	Private _ID As Integer
+	
+	Private _Type As Integer
+	
+	Private _Brand_ID As Integer
+	
+	Private _Title_Ar As String
+	
+	Private _Title_En As String
+	
+	Private _Item_Order As Integer
+	
+	Private _IsActive As Boolean
+	
+	Private _AddedDate As Date
+	
+	Private _BrandName As String
 	
 	Public Sub New()
 		MyBase.New
 	End Sub
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
 		Get
-			Return Me._AffectedRows
+			Return Me._ID
 		End Get
 		Set
-			If ((Me._AffectedRows = value)  _
+			If ((Me._ID = value)  _
 						= false) Then
-				Me._AffectedRows = value
+				Me._ID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Type", DbType:="Int")>  _
+	Public Property Type() As Integer
+		Get
+			Return Me._Type
+		End Get
+		Set
+			If ((Me._Type = value)  _
+						= false) Then
+				Me._Type = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Brand_ID", DbType:="Int")>  _
+	Public Property Brand_ID() As Integer
+		Get
+			Return Me._Brand_ID
+		End Get
+		Set
+			If ((Me._Brand_ID = value)  _
+						= false) Then
+				Me._Brand_ID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_Ar", DbType:="NVarChar(MAX)")>  _
+	Public Property Title_Ar() As String
+		Get
+			Return Me._Title_Ar
+		End Get
+		Set
+			If (String.Equals(Me._Title_Ar, value) = false) Then
+				Me._Title_Ar = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title_En", DbType:="NVarChar(MAX)")>  _
+	Public Property Title_En() As String
+		Get
+			Return Me._Title_En
+		End Get
+		Set
+			If (String.Equals(Me._Title_En, value) = false) Then
+				Me._Title_En = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Item_Order", DbType:="Int")>  _
+	Public Property Item_Order() As Integer
+		Get
+			Return Me._Item_Order
+		End Get
+		Set
+			If ((Me._Item_Order = value)  _
+						= false) Then
+				Me._Item_Order = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsActive", DbType:="Bit")>  _
+	Public Property IsActive() As Boolean
+		Get
+			Return Me._IsActive
+		End Get
+		Set
+			If ((Me._IsActive = value)  _
+						= false) Then
+				Me._IsActive = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
+	Public Property AddedDate() As Date
+		Get
+			Return Me._AddedDate
+		End Get
+		Set
+			If ((Me._AddedDate = value)  _
+						= false) Then
+				Me._AddedDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandName", DbType:="NVarChar(MAX)")>  _
+	Public Property BrandName() As String
+		Get
+			Return Me._BrandName
+		End Get
+		Set
+			If (String.Equals(Me._BrandName, value) = false) Then
+				Me._BrandName = value
 			End If
 		End Set
 	End Property
 End Class
 
-Partial Public Class Update_TR_User_Video_Progress_IsCompleted_ByUserID_And_VideoIDResult
+Partial Public Class Save_Employee_Feedback_TopicResult
 	
-	Private _AffectedRows As Integer
+	Private _ID As Integer
 	
 	Public Sub New()
 		MyBase.New
 	End Sub
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
 		Get
-			Return Me._AffectedRows
+			Return Me._ID
 		End Get
 		Set
-			If ((Me._AffectedRows = value)  _
+			If ((Me._ID = value)  _
 						= false) Then
-				Me._AffectedRows = value
+				Me._ID = value
 			End If
 		End Set
 	End Property
 End Class
 
-Partial Public Class Update_TR_User_Video_Progress_IsCompleted_EndDate_ByUserID_And_VideoIDResult
+Partial Public Class Select_Employee_Feedback_RecipientsResult
 	
-	Private _AffectedRows As Integer
+	Private _ID As Integer
+	
+	Private _Type As Integer
+	
+	Private _FullName_Ar As String
+	
+	Private _IsFallback As Boolean
 	
 	Public Sub New()
 		MyBase.New
 	End Sub
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
 		Get
-			Return Me._AffectedRows
+			Return Me._ID
 		End Get
 		Set
-			If ((Me._AffectedRows = value)  _
+			If ((Me._ID = value)  _
 						= false) Then
-				Me._AffectedRows = value
+				Me._ID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Type", DbType:="Int")>  _
+	Public Property Type() As Integer
+		Get
+			Return Me._Type
+		End Get
+		Set
+			If ((Me._Type = value)  _
+						= false) Then
+				Me._Type = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_FullName_Ar", DbType:="NVarChar(MAX)")>  _
+	Public Property FullName_Ar() As String
+		Get
+			Return Me._FullName_Ar
+		End Get
+		Set
+			If (String.Equals(Me._FullName_Ar, value) = false) Then
+				Me._FullName_Ar = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsFallback", DbType:="Bit")>  _
+	Public Property IsFallback() As Boolean
+		Get
+			Return Me._IsFallback
+		End Get
+		Set
+			If ((Me._IsFallback = value)  _
+						= false) Then
+				Me._IsFallback = value
 			End If
 		End Set
 	End Property
 End Class
 
-Partial Public Class Update_TR_User_Video_Progress_LastPositionSeconds_ByUserID_And_VideoIDResult
+Partial Public Class Insert_Employee_Feedback_RequestResult
 	
-	Private _AffectedRows As Integer
+	Private _ID As Integer
 	
 	Public Sub New()
 		MyBase.New
 	End Sub
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
 		Get
-			Return Me._AffectedRows
+			Return Me._ID
 		End Get
 		Set
-			If ((Me._AffectedRows = value)  _
+			If ((Me._ID = value)  _
 						= false) Then
-				Me._AffectedRows = value
+				Me._ID = value
 			End If
 		End Set
 	End Property
 End Class
 
-Partial Public Class Update_TR_User_Video_Progress_Status_ByUserID_And_VideoIDResult
+Partial Public Class Select_Employee_Feedback_RequestsResult
 	
-	Private _AffectedRows As Integer
+	Private _ID As Integer
+	
+	Private _Type As Integer
+	
+	Private _Title As String
+	
+	Private _Status As Integer
+	
+	Private _AddedDate As Date
+	
+	Private _CloseDate As System.Nullable(Of Date)
+	
+	Private _EmployeeName As String
+	
+	Private _BranchName As String
+	
+	Private _BrandName As String
+	
+	Private _CurrentRecipient As String
+	
+	Private _UnreadCount As Integer
 	
 	Public Sub New()
 		MyBase.New
 	End Sub
 	
-	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AffectedRows", DbType:="Int NOT NULL")>  _
-	Public Property AffectedRows() As Integer
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
 		Get
-			Return Me._AffectedRows
+			Return Me._ID
 		End Get
 		Set
-			If ((Me._AffectedRows = value)  _
+			If ((Me._ID = value)  _
 						= false) Then
-				Me._AffectedRows = value
+				Me._ID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Type", DbType:="Int")>  _
+	Public Property Type() As Integer
+		Get
+			Return Me._Type
+		End Get
+		Set
+			If ((Me._Type = value)  _
+						= false) Then
+				Me._Type = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title", DbType:="NVarChar(MAX)")>  _
+	Public Property Title() As String
+		Get
+			Return Me._Title
+		End Get
+		Set
+			If (String.Equals(Me._Title, value) = false) Then
+				Me._Title = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Status", DbType:="Int")>  _
+	Public Property Status() As Integer
+		Get
+			Return Me._Status
+		End Get
+		Set
+			If ((Me._Status = value)  _
+						= false) Then
+				Me._Status = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
+	Public Property AddedDate() As Date
+		Get
+			Return Me._AddedDate
+		End Get
+		Set
+			If ((Me._AddedDate = value)  _
+						= false) Then
+				Me._AddedDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CloseDate", DbType:="DateTime")>  _
+	Public Property CloseDate() As System.Nullable(Of Date)
+		Get
+			Return Me._CloseDate
+		End Get
+		Set
+			If (Me._CloseDate.Equals(value) = false) Then
+				Me._CloseDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_EmployeeName", DbType:="NVarChar(MAX)")>  _
+	Public Property EmployeeName() As String
+		Get
+			Return Me._EmployeeName
+		End Get
+		Set
+			If (String.Equals(Me._EmployeeName, value) = false) Then
+				Me._EmployeeName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BranchName", DbType:="NVarChar(MAX)")>  _
+	Public Property BranchName() As String
+		Get
+			Return Me._BranchName
+		End Get
+		Set
+			If (String.Equals(Me._BranchName, value) = false) Then
+				Me._BranchName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandName", DbType:="NVarChar(MAX)")>  _
+	Public Property BrandName() As String
+		Get
+			Return Me._BrandName
+		End Get
+		Set
+			If (String.Equals(Me._BrandName, value) = false) Then
+				Me._BrandName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CurrentRecipient", DbType:="NVarChar(MAX)")>  _
+	Public Property CurrentRecipient() As String
+		Get
+			Return Me._CurrentRecipient
+		End Get
+		Set
+			If (String.Equals(Me._CurrentRecipient, value) = false) Then
+				Me._CurrentRecipient = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UnreadCount", DbType:="Int")>  _
+	Public Property UnreadCount() As Integer
+		Get
+			Return Me._UnreadCount
+		End Get
+		Set
+			If ((Me._UnreadCount = value)  _
+						= false) Then
+				Me._UnreadCount = value
 			End If
 		End Set
 	End Property
 End Class
 
-' Correspondence module procedure mappings
-Partial Public Class Prosto_ERP_DataClassesDataContext
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Correspondence_Threads_ByUserID")>
-    Public Function Select_Correspondence_Threads_ByUserID(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="Int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Search", DbType:="NVarChar(200)")> ByVal [search] As String, <Global.System.Data.Linq.Mapping.Parameter(Name:="Filter", DbType:="VarChar(10)")> ByVal [filter] As String, <Global.System.Data.Linq.Mapping.Parameter(Name:="Page", DbType:="Int")> ByVal [page] As Integer) As ISingleResult(Of Select_Correspondence_Threads_ByUserIDResult)
-        Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod(), MethodInfo), [actor], [search], [filter], [page])
-        Return CType(result.ReturnValue, ISingleResult(Of Select_Correspondence_Threads_ByUserIDResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Correspondence_Thread_ByID")>
-    Public Function Select_Correspondence_Thread_ByID(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="Int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="ThreadID", DbType:="Int")> ByVal [threadid] As Integer) As ISingleResult(Of Select_Correspondence_Thread_ByIDResult)
-        Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod(), MethodInfo), [actor], [threadid])
-        Return CType(result.ReturnValue, ISingleResult(Of Select_Correspondence_Thread_ByIDResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Correspondence_Messages_ByThreadID")>
-    Public Function Select_Correspondence_Messages_ByThreadID(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="Int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="ThreadID", DbType:="Int")> ByVal [threadid] As Integer) As ISingleResult(Of Select_Correspondence_Messages_ByThreadIDResult)
-        Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod(), MethodInfo), [actor], [threadid])
-        Return CType(result.ReturnValue, ISingleResult(Of Select_Correspondence_Messages_ByThreadIDResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Correspondence_Attachments_ByThreadID")>
-    Public Function Select_Correspondence_Attachments_ByThreadID(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="Int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="ThreadID", DbType:="Int")> ByVal [threadid] As Integer) As ISingleResult(Of Select_Correspondence_Attachments_ByThreadIDResult)
-        Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod(), MethodInfo), [actor], [threadid])
-        Return CType(result.ReturnValue, ISingleResult(Of Select_Correspondence_Attachments_ByThreadIDResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Correspondence_Recipients")>
-    Public Function Select_Correspondence_Recipients(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="Int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Brand", DbType:="Int")> ByVal [brand] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Branch", DbType:="Int")> ByVal [branch] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Shift", DbType:="Int")> ByVal [shift] As Integer) As ISingleResult(Of Select_Correspondence_RecipientsResult)
-        Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod(), MethodInfo), [actor], [brand], [branch], [shift])
-        Return CType(result.ReturnValue, ISingleResult(Of Select_Correspondence_RecipientsResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Correspondence_UnreadCount")>
-    Public Function Select_Correspondence_UnreadCount(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="Int")> ByVal [actor] As Integer) As ISingleResult(Of Select_Correspondence_UnreadCountResult)
-        Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod(), MethodInfo), [actor])
-        Return CType(result.ReturnValue, ISingleResult(Of Select_Correspondence_UnreadCountResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Insert_Correspondence_Thread")>
-    Public Function Insert_Correspondence_Thread(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="Int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Brand", DbType:="Int")> ByVal [brand] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Recipients", DbType:="Xml")> ByVal [recipients] As System.Xml.Linq.XElement, <Global.System.Data.Linq.Mapping.Parameter(Name:="Title", DbType:="NVarChar(200)")> ByVal [title] As String, <Global.System.Data.Linq.Mapping.Parameter(Name:="Brief", DbType:="NVarChar(2000)")> ByVal [brief] As String, <Global.System.Data.Linq.Mapping.Parameter(Name:="Body", DbType:="NVarChar(4000)")> ByVal [body] As String, <Global.System.Data.Linq.Mapping.Parameter(Name:="RequiresCompletion", DbType:="Bit")> ByVal [requirescompletion] As Boolean, <Global.System.Data.Linq.Mapping.Parameter(Name:="DueDate", DbType:="DateTime")> ByVal [duedate] As DateTime?, <Global.System.Data.Linq.Mapping.Parameter(Name:="Files", DbType:="Xml")> ByVal [files] As System.Xml.Linq.XElement) As ISingleResult(Of Insert_Correspondence_ThreadResult)
-        Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod(), MethodInfo), [actor], [brand], [recipients], [title], [brief], [body], [requirescompletion], [duedate], [files])
-        Return CType(result.ReturnValue, ISingleResult(Of Insert_Correspondence_ThreadResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Insert_Correspondence_Thread_Message")>
-    Public Function Insert_Correspondence_Thread_Message(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="Int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="ThreadID", DbType:="Int")> ByVal [threadid] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Body", DbType:="NVarChar(4000)")> ByVal [body] As String, <Global.System.Data.Linq.Mapping.Parameter(Name:="Files", DbType:="Xml")> ByVal [files] As System.Xml.Linq.XElement) As ISingleResult(Of Insert_Correspondence_Thread_MessageResult)
-        Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod(), MethodInfo), [actor], [threadid], [body], [files])
-        Return CType(result.ReturnValue, ISingleResult(Of Insert_Correspondence_Thread_MessageResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Update_Correspondence_Thread_Close")>
-    Public Function Update_Correspondence_Thread_Close(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="Int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="ThreadID", DbType:="Int")> ByVal [threadid] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="IsCompleted", DbType:="Bit")> ByVal [iscompleted] As Boolean?) As Integer
-        Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod(), MethodInfo), [actor], [threadid], [iscompleted])
-        Return CType(result.ReturnValue, Integer)
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Update_Correspondence_Messages_Read")>
-    Public Function Update_Correspondence_Messages_Read(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="Int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="ThreadID", DbType:="Int")> ByVal [threadid] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="MessageIDs", DbType:="Xml")> ByVal [messageids] As System.Xml.Linq.XElement) As Integer
-        Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod(), MethodInfo), [actor], [threadid], [messageids])
-        Return CType(result.ReturnValue, Integer)
-    End Function
+Partial Public Class Select_Employee_Feedback_RequestResult
+	
+	Private _ID As Integer
+	
+	Private _Type As Integer
+	
+	Private _Title As String
+	
+	Private _Details As String
+	
+	Private _Status As Integer
+	
+	Private _AddedDate As Date
+	
+	Private _CloseDate As System.Nullable(Of Date)
+	
+	Private _RowVersion As System.Data.Linq.Binary
+	
+	Private _DiscloseIdentity As Boolean
+	
+	Private _EmployeeName As String
+	
+	Private _TopicName As String
+	
+	Private _BranchName As String
+	
+	Private _BrandName As String
+	
+	Private _DepartmentName As String
+	
+	Private _JobTitleName As String
+	
+	Private _ShiftName As String
+	
+	Private _CanAct As Boolean
+	
+	Private _ActorType As Integer
+	
+	Public Sub New()
+		MyBase.New
+	End Sub
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
+		Get
+			Return Me._ID
+		End Get
+		Set
+			If ((Me._ID = value)  _
+						= false) Then
+				Me._ID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Type", DbType:="Int")>  _
+	Public Property Type() As Integer
+		Get
+			Return Me._Type
+		End Get
+		Set
+			If ((Me._Type = value)  _
+						= false) Then
+				Me._Type = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title", DbType:="NVarChar(MAX)")>  _
+	Public Property Title() As String
+		Get
+			Return Me._Title
+		End Get
+		Set
+			If (String.Equals(Me._Title, value) = false) Then
+				Me._Title = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Details", DbType:="NVarChar(MAX)")>  _
+	Public Property Details() As String
+		Get
+			Return Me._Details
+		End Get
+		Set
+			If (String.Equals(Me._Details, value) = false) Then
+				Me._Details = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Status", DbType:="Int")>  _
+	Public Property Status() As Integer
+		Get
+			Return Me._Status
+		End Get
+		Set
+			If ((Me._Status = value)  _
+						= false) Then
+				Me._Status = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
+	Public Property AddedDate() As Date
+		Get
+			Return Me._AddedDate
+		End Get
+		Set
+			If ((Me._AddedDate = value)  _
+						= false) Then
+				Me._AddedDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CloseDate", DbType:="DateTime")>  _
+	Public Property CloseDate() As System.Nullable(Of Date)
+		Get
+			Return Me._CloseDate
+		End Get
+		Set
+			If (Me._CloseDate.Equals(value) = false) Then
+				Me._CloseDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_RowVersion", DbType:="Binary(8)", CanBeNull:=false)>  _
+	Public Property RowVersion() As System.Data.Linq.Binary
+		Get
+			Return Me._RowVersion
+		End Get
+		Set
+			If (Object.Equals(Me._RowVersion, value) = false) Then
+				Me._RowVersion = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DiscloseIdentity", DbType:="Bit")>  _
+	Public Property DiscloseIdentity() As Boolean
+		Get
+			Return Me._DiscloseIdentity
+		End Get
+		Set
+			If ((Me._DiscloseIdentity = value)  _
+						= false) Then
+				Me._DiscloseIdentity = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_EmployeeName", DbType:="NVarChar(MAX)")>  _
+	Public Property EmployeeName() As String
+		Get
+			Return Me._EmployeeName
+		End Get
+		Set
+			If (String.Equals(Me._EmployeeName, value) = false) Then
+				Me._EmployeeName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_TopicName", DbType:="NVarChar(MAX)")>  _
+	Public Property TopicName() As String
+		Get
+			Return Me._TopicName
+		End Get
+		Set
+			If (String.Equals(Me._TopicName, value) = false) Then
+				Me._TopicName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BranchName", DbType:="NVarChar(MAX)")>  _
+	Public Property BranchName() As String
+		Get
+			Return Me._BranchName
+		End Get
+		Set
+			If (String.Equals(Me._BranchName, value) = false) Then
+				Me._BranchName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_BrandName", DbType:="NVarChar(MAX)")>  _
+	Public Property BrandName() As String
+		Get
+			Return Me._BrandName
+		End Get
+		Set
+			If (String.Equals(Me._BrandName, value) = false) Then
+				Me._BrandName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_DepartmentName", DbType:="NVarChar(MAX)")>  _
+	Public Property DepartmentName() As String
+		Get
+			Return Me._DepartmentName
+		End Get
+		Set
+			If (String.Equals(Me._DepartmentName, value) = false) Then
+				Me._DepartmentName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_JobTitleName", DbType:="NVarChar(MAX)")>  _
+	Public Property JobTitleName() As String
+		Get
+			Return Me._JobTitleName
+		End Get
+		Set
+			If (String.Equals(Me._JobTitleName, value) = false) Then
+				Me._JobTitleName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ShiftName", DbType:="NVarChar(MAX)")>  _
+	Public Property ShiftName() As String
+		Get
+			Return Me._ShiftName
+		End Get
+		Set
+			If (String.Equals(Me._ShiftName, value) = false) Then
+				Me._ShiftName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_CanAct", DbType:="Bit")>  _
+	Public Property CanAct() As Boolean
+		Get
+			Return Me._CanAct
+		End Get
+		Set
+			If ((Me._CanAct = value)  _
+						= false) Then
+				Me._CanAct = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ActorType", DbType:="Int")>  _
+	Public Property ActorType() As Integer
+		Get
+			Return Me._ActorType
+		End Get
+		Set
+			If ((Me._ActorType = value)  _
+						= false) Then
+				Me._ActorType = value
+			End If
+		End Set
+	End Property
 End Class
 
-Public Class Select_Correspondence_Threads_ByUserIDResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="Title", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [Title] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="Brief", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [Brief] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="SenderID", DbType:="Int", CanBeNull:=True)>
-    Public Property [SenderID] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="ReceiverID", DbType:="Int", CanBeNull:=True)>
-    Public Property [ReceiverID] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="CreatedBy", DbType:="Int", CanBeNull:=True)>
-    Public Property [CreatedBy] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="RequiresCompletion", DbType:="Bit", CanBeNull:=True)>
-    Public Property [RequiresCompletion] As Boolean?
-    <Global.System.Data.Linq.Mapping.Column(Name:="DueDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [DueDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="CloseDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [CloseDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="IsCompleted", DbType:="Bit", CanBeNull:=True)>
-    Public Property [IsCompleted] As Boolean?
-    <Global.System.Data.Linq.Mapping.Column(Name:="IsBroadcast", DbType:="Bit", CanBeNull:=True)>
-    Public Property [IsBroadcast] As Boolean?
-    <Global.System.Data.Linq.Mapping.Column(Name:="CreatedDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [CreatedDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="OtherName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [OtherName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="OtherImage", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [OtherImage] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="MessageCount", DbType:="Int", CanBeNull:=False)>
-    Public Property [MessageCount] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="UnreadCount", DbType:="Int", CanBeNull:=False)>
-    Public Property [UnreadCount] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="LastMessageDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [LastMessageDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="LastBody", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [LastBody] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="LastSenderID", DbType:="Int", CanBeNull:=True)>
-    Public Property [LastSenderID] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="CanClose", DbType:="Bit", CanBeNull:=False)>
-    Public Property [CanClose] As Boolean
-    <Global.System.Data.Linq.Mapping.Column(Name:="TotalRows", DbType:="Int", CanBeNull:=False)>
-    Public Property [TotalRows] As Integer
+Partial Public Class Select_Employee_Feedback_WorkflowResult
+	
+	Private _GroupID As System.Guid
+	
+	Private _ActionType As Integer
+	
+	Private _AddedDate As Date
+	
+	Private _Comment As String
+	
+	Private _SenderName As String
+	
+	Private _ReceiverNames As String
+	
+	Public Sub New()
+		MyBase.New
+	End Sub
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_GroupID", DbType:="UniqueIdentifier")>  _
+	Public Property GroupID() As System.Guid
+		Get
+			Return Me._GroupID
+		End Get
+		Set
+			If ((Me._GroupID = value)  _
+						= false) Then
+				Me._GroupID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ActionType", DbType:="Int")>  _
+	Public Property ActionType() As Integer
+		Get
+			Return Me._ActionType
+		End Get
+		Set
+			If ((Me._ActionType = value)  _
+						= false) Then
+				Me._ActionType = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_AddedDate", DbType:="DateTime")>  _
+	Public Property AddedDate() As Date
+		Get
+			Return Me._AddedDate
+		End Get
+		Set
+			If ((Me._AddedDate = value)  _
+						= false) Then
+				Me._AddedDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Comment", DbType:="NVarChar(MAX)")>  _
+	Public Property Comment() As String
+		Get
+			Return Me._Comment
+		End Get
+		Set
+			If (String.Equals(Me._Comment, value) = false) Then
+				Me._Comment = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SenderName", DbType:="NVarChar(MAX)")>  _
+	Public Property SenderName() As String
+		Get
+			Return Me._SenderName
+		End Get
+		Set
+			If (String.Equals(Me._SenderName, value) = false) Then
+				Me._SenderName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ReceiverNames", DbType:="NVarChar(MAX)")>  _
+	Public Property ReceiverNames() As String
+		Get
+			Return Me._ReceiverNames
+		End Get
+		Set
+			If (String.Equals(Me._ReceiverNames, value) = false) Then
+				Me._ReceiverNames = value
+			End If
+		End Set
+	End Property
 End Class
 
-Public Class Select_Correspondence_Thread_ByIDResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="Title", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [Title] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="Brief", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [Brief] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="SenderID", DbType:="Int", CanBeNull:=True)>
-    Public Property [SenderID] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="ReceiverID", DbType:="Int", CanBeNull:=True)>
-    Public Property [ReceiverID] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="CreatedBy", DbType:="Int", CanBeNull:=True)>
-    Public Property [CreatedBy] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="RequiresCompletion", DbType:="Bit", CanBeNull:=True)>
-    Public Property [RequiresCompletion] As Boolean?
-    <Global.System.Data.Linq.Mapping.Column(Name:="DueDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [DueDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="CloseDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [CloseDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="IsCompleted", DbType:="Bit", CanBeNull:=True)>
-    Public Property [IsCompleted] As Boolean?
-    <Global.System.Data.Linq.Mapping.Column(Name:="IsBroadcast", DbType:="Bit", CanBeNull:=True)>
-    Public Property [IsBroadcast] As Boolean?
-    <Global.System.Data.Linq.Mapping.Column(Name:="CreatedDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [CreatedDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="OtherName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [OtherName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="OtherImage", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [OtherImage] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="MessageCount", DbType:="Int", CanBeNull:=False)>
-    Public Property [MessageCount] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="UnreadCount", DbType:="Int", CanBeNull:=False)>
-    Public Property [UnreadCount] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="LastMessageDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [LastMessageDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="LastBody", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [LastBody] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="LastSenderID", DbType:="Int", CanBeNull:=True)>
-    Public Property [LastSenderID] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="CanClose", DbType:="Bit", CanBeNull:=False)>
-    Public Property [CanClose] As Boolean
+Partial Public Class Select_Employee_Feedback_AttachmentsResult
+	
+	Private _ID As Integer
+	
+	Private _File_Type As String
+	
+	Private _FileSize As Long
+	
+	Private _GroupID As System.Nullable(Of System.Guid)
+	
+	Public Sub New()
+		MyBase.New
+	End Sub
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
+		Get
+			Return Me._ID
+		End Get
+		Set
+			If ((Me._ID = value)  _
+						= false) Then
+				Me._ID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_File_Type", DbType:="NVarChar(MAX)")>  _
+	Public Property File_Type() As String
+		Get
+			Return Me._File_Type
+		End Get
+		Set
+			If (String.Equals(Me._File_Type, value) = false) Then
+				Me._File_Type = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_FileSize", DbType:="BigInt")>  _
+	Public Property FileSize() As Long
+		Get
+			Return Me._FileSize
+		End Get
+		Set
+			If ((Me._FileSize = value)  _
+						= false) Then
+				Me._FileSize = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_GroupID", DbType:="UniqueIdentifier")>  _
+	Public Property GroupID() As System.Nullable(Of System.Guid)
+		Get
+			Return Me._GroupID
+		End Get
+		Set
+			If (Me._GroupID.Equals(value) = false) Then
+				Me._GroupID = value
+			End If
+		End Set
+	End Property
 End Class
 
-Public Class Select_Correspondence_Messages_ByThreadIDResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="ThreadID", DbType:="Int", CanBeNull:=True)>
-    Public Property [ThreadID] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="SenderID", DbType:="Int", CanBeNull:=True)>
-    Public Property [SenderID] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="ReceivedID", DbType:="Int", CanBeNull:=True)>
-    Public Property [ReceivedID] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="Body", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [Body] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="CreatedDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [CreatedDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="IsRead", DbType:="Bit", CanBeNull:=False)>
-    Public Property [IsRead] As Boolean
-    <Global.System.Data.Linq.Mapping.Column(Name:="ReadDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [ReadDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="SenderName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [SenderName] As String
+Partial Public Class Select_Employee_Feedback_DownloadResult
+	
+	Private _ID As Integer
+	
+	Private _FileName As String
+	
+	Private _File_Type As String
+	
+	Public Sub New()
+		MyBase.New
+	End Sub
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
+		Get
+			Return Me._ID
+		End Get
+		Set
+			If ((Me._ID = value)  _
+						= false) Then
+				Me._ID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_FileName", DbType:="NVarChar(MAX)")>  _
+	Public Property FileName() As String
+		Get
+			Return Me._FileName
+		End Get
+		Set
+			If (String.Equals(Me._FileName, value) = false) Then
+				Me._FileName = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_File_Type", DbType:="NVarChar(MAX)")>  _
+	Public Property File_Type() As String
+		Get
+			Return Me._File_Type
+		End Get
+		Set
+			If (String.Equals(Me._File_Type, value) = false) Then
+				Me._File_Type = value
+			End If
+		End Set
+	End Property
 End Class
 
-Public Class Select_Correspondence_Attachments_ByThreadIDResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="MessageID", DbType:="Int", CanBeNull:=True)>
-    Public Property [MessageID] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="FileName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [FileName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="File_Type", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [File_Type] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="FileSize", DbType:="BigInt", CanBeNull:=True)>
-    Public Property [FileSize] As Long?
+Partial Public Class Select_Employee_Feedback_UnreadCountResult
+	
+	Private _UnreadRequests As Integer
+	
+	Public Sub New()
+		MyBase.New
+	End Sub
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_UnreadRequests", DbType:="Int")>  _
+	Public Property UnreadRequests() As Integer
+		Get
+			Return Me._UnreadRequests
+		End Get
+		Set
+			If ((Me._UnreadRequests = value)  _
+						= false) Then
+				Me._UnreadRequests = value
+			End If
+		End Set
+	End Property
 End Class
 
-Public Class Select_Correspondence_RecipientsResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="FullName_Ar", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [FullName_Ar] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="Type", DbType:="Int", CanBeNull:=True)>
-    Public Property [Type] As Integer?
+Partial Public Class Select_Employee_Feedback_NotificationsResult
+	
+	Private _ID As Integer
+	
+	Private _Request_ID As Integer
+	
+	Private _NotificationType As Integer
+	
+	Private _SendDate As Date
+	
+	Private _IsRead As Boolean
+	
+	Private _Title As String
+	
+	Public Sub New()
+		MyBase.New
+	End Sub
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_ID", DbType:="Int")>  _
+	Public Property ID() As Integer
+		Get
+			Return Me._ID
+		End Get
+		Set
+			If ((Me._ID = value)  _
+						= false) Then
+				Me._ID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Request_ID", DbType:="Int")>  _
+	Public Property Request_ID() As Integer
+		Get
+			Return Me._Request_ID
+		End Get
+		Set
+			If ((Me._Request_ID = value)  _
+						= false) Then
+				Me._Request_ID = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_NotificationType", DbType:="Int")>  _
+	Public Property NotificationType() As Integer
+		Get
+			Return Me._NotificationType
+		End Get
+		Set
+			If ((Me._NotificationType = value)  _
+						= false) Then
+				Me._NotificationType = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_SendDate", DbType:="DateTime")>  _
+	Public Property SendDate() As Date
+		Get
+			Return Me._SendDate
+		End Get
+		Set
+			If ((Me._SendDate = value)  _
+						= false) Then
+				Me._SendDate = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_IsRead", DbType:="Bit")>  _
+	Public Property IsRead() As Boolean
+		Get
+			Return Me._IsRead
+		End Get
+		Set
+			If ((Me._IsRead = value)  _
+						= false) Then
+				Me._IsRead = value
+			End If
+		End Set
+	End Property
+	
+	<Global.System.Data.Linq.Mapping.ColumnAttribute(Storage:="_Title", DbType:="NVarChar(MAX)")>  _
+	Public Property Title() As String
+		Get
+			Return Me._Title
+		End Get
+		Set
+			If (String.Equals(Me._Title, value) = false) Then
+				Me._Title = value
+			End If
+		End Set
+	End Property
 End Class
-
-Public Class Select_Correspondence_UnreadCountResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="UnreadThreads", DbType:="Int", CanBeNull:=False)>
-    Public Property [UnreadThreads] As Integer
-End Class
-
-Public Class Insert_Correspondence_ThreadResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-End Class
-
-Public Class Insert_Correspondence_Thread_MessageResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-End Class
-
-Partial Public Class Prosto_ERP_DataClassesDataContext
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Correspondence_Threads_Search")>
-    Public Function Select_Correspondence_Threads_Search(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="Int")> actor As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Person", DbType:="NVarChar(200)")> person As String, <Global.System.Data.Linq.Mapping.Parameter(Name:="Title", DbType:="NVarChar(200)")> title As String, <Global.System.Data.Linq.Mapping.Parameter(Name:="Filter", DbType:="VarChar(10)")> filter As String) As ISingleResult(Of Select_Correspondence_Threads_SearchResult)
-        Dim result As IExecuteResult = Me.ExecuteMethodCall(Me, CType(MethodInfo.GetCurrentMethod(), MethodInfo), actor, person, title, filter)
-        Return CType(result.ReturnValue, ISingleResult(Of Select_Correspondence_Threads_SearchResult))
-    End Function
-End Class
-Public Class Select_Correspondence_Threads_SearchResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="Title", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [Title] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="Brief", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [Brief] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="SenderID", DbType:="Int", CanBeNull:=True)>
-    Public Property [SenderID] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="ReceiverID", DbType:="Int", CanBeNull:=True)>
-    Public Property [ReceiverID] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="CreatedBy", DbType:="Int", CanBeNull:=True)>
-    Public Property [CreatedBy] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="RequiresCompletion", DbType:="Bit", CanBeNull:=True)>
-    Public Property [RequiresCompletion] As Boolean?
-    <Global.System.Data.Linq.Mapping.Column(Name:="DueDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [DueDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="CloseDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [CloseDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="IsCompleted", DbType:="Bit", CanBeNull:=True)>
-    Public Property [IsCompleted] As Boolean?
-    <Global.System.Data.Linq.Mapping.Column(Name:="IsBroadcast", DbType:="Bit", CanBeNull:=True)>
-    Public Property [IsBroadcast] As Boolean?
-    <Global.System.Data.Linq.Mapping.Column(Name:="CreatedDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [CreatedDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="OtherName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [OtherName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="OtherImage", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [OtherImage] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="MessageCount", DbType:="Int", CanBeNull:=False)>
-    Public Property [MessageCount] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="UnreadCount", DbType:="Int", CanBeNull:=False)>
-    Public Property [UnreadCount] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="LastMessageDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [LastMessageDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="LastBody", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [LastBody] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="LastSenderID", DbType:="Int", CanBeNull:=True)>
-    Public Property [LastSenderID] As Integer?
-    <Global.System.Data.Linq.Mapping.Column(Name:="CanClose", DbType:="Bit", CanBeNull:=False)>
-    Public Property [CanClose] As Boolean
-    <Global.System.Data.Linq.Mapping.Column(Name:="TotalRows", DbType:="Int", CanBeNull:=False)>
-    Public Property [TotalRows] As Integer
-End Class
-
-' BEGIN EMPLOYEE FEEDBACK
-Partial Public Class Prosto_ERP_DataClassesDataContext
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Employee_Feedback_Topics")>
-    Public Function Select_Employee_Feedback_Topics(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="ID", DbType:="int")> ByVal [id] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Type", DbType:="int")> ByVal [type] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Brand", DbType:="int")> ByVal [brand] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Manage", DbType:="bit")> ByVal [manage] As Boolean) As ISingleResult(Of Select_Employee_Feedback_TopicsResult)
-        Dim value = Me.ExecuteMethodCall(Me, CType(System.Reflection.MethodInfo.GetCurrentMethod(), System.Reflection.MethodInfo), [actor], [id], [type], [brand], [manage])
-        Return CType(value.ReturnValue, ISingleResult(Of Select_Employee_Feedback_TopicsResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Save_Employee_Feedback_Topic")>
-    Public Function Save_Employee_Feedback_Topic(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="ID", DbType:="int")> ByVal [id] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Type", DbType:="int")> ByVal [type] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Brand", DbType:="int")> ByVal [brand] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="TitleAr", DbType:="nvarchar(200)")> ByVal [titlear] As String, <Global.System.Data.Linq.Mapping.Parameter(Name:="TitleEn", DbType:="nvarchar(200)")> ByVal [titleen] As String, <Global.System.Data.Linq.Mapping.Parameter(Name:="Order", DbType:="int")> ByVal [order] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Active", DbType:="bit")> ByVal [active] As Boolean) As ISingleResult(Of Save_Employee_Feedback_TopicResult)
-        Dim value = Me.ExecuteMethodCall(Me, CType(System.Reflection.MethodInfo.GetCurrentMethod(), System.Reflection.MethodInfo), [actor], [id], [type], [brand], [titlear], [titleen], [order], [active])
-        Return CType(value.ReturnValue, ISingleResult(Of Save_Employee_Feedback_TopicResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Delete_Employee_Feedback_Topic")>
-    Public Function Delete_Employee_Feedback_Topic(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="ID", DbType:="int")> ByVal [id] As Integer) As Integer
-        Dim value = Me.ExecuteMethodCall(Me, CType(System.Reflection.MethodInfo.GetCurrentMethod(), System.Reflection.MethodInfo), [actor], [id])
-        Return CType(value.ReturnValue, Integer)
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Employee_Feedback_Recipients")>
-    Public Function Select_Employee_Feedback_Recipients(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Target", DbType:="int")> ByVal [target] As Integer) As ISingleResult(Of Select_Employee_Feedback_RecipientsResult)
-        Dim value = Me.ExecuteMethodCall(Me, CType(System.Reflection.MethodInfo.GetCurrentMethod(), System.Reflection.MethodInfo), [actor], [target])
-        Return CType(value.ReturnValue, ISingleResult(Of Select_Employee_Feedback_RecipientsResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Insert_Employee_Feedback_Request")>
-    Public Function Insert_Employee_Feedback_Request(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Type", DbType:="int")> ByVal [type] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Topic", DbType:="int")> ByVal [topic] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Title", DbType:="nvarchar(300)")> ByVal [title] As String, <Global.System.Data.Linq.Mapping.Parameter(Name:="Details", DbType:="nvarchar(max)")> ByVal [details] As String, <Global.System.Data.Linq.Mapping.Parameter(Name:="Disclose", DbType:="bit")> ByVal [disclose] As Boolean, <Global.System.Data.Linq.Mapping.Parameter(Name:="Target", DbType:="int")> ByVal [target] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Files", DbType:="xml")> ByVal [files] As System.Xml.Linq.XElement) As ISingleResult(Of Insert_Employee_Feedback_RequestResult)
-        Dim value = Me.ExecuteMethodCall(Me, CType(System.Reflection.MethodInfo.GetCurrentMethod(), System.Reflection.MethodInfo), [actor], [type], [topic], [title], [details], [disclose], [target], [files])
-        Return CType(value.ReturnValue, ISingleResult(Of Insert_Employee_Feedback_RequestResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Employee_Feedback_Requests")>
-    Public Function Select_Employee_Feedback_Requests(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Mode", DbType:="int")> ByVal [mode] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Search", DbType:="nvarchar(300)")> ByVal [search] As String, <Global.System.Data.Linq.Mapping.Parameter(Name:="Type", DbType:="int")> ByVal [type] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Status", DbType:="int")> ByVal [status] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Brand", DbType:="int")> ByVal [brand] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Branch", DbType:="int")> ByVal [branch] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Shift", DbType:="int")> ByVal [shift] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="From", DbType:="date")> ByVal [from] As DateTime?, <Global.System.Data.Linq.Mapping.Parameter(Name:="To", DbType:="date")> ByVal [to] As DateTime?) As ISingleResult(Of Select_Employee_Feedback_RequestsResult)
-        Dim value = Me.ExecuteMethodCall(Me, CType(System.Reflection.MethodInfo.GetCurrentMethod(), System.Reflection.MethodInfo), [actor], [mode], [search], [type], [status], [brand], [branch], [shift], [from], [to])
-        Return CType(value.ReturnValue, ISingleResult(Of Select_Employee_Feedback_RequestsResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Employee_Feedback_Request")>
-    Public Function Select_Employee_Feedback_Request(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="ID", DbType:="int")> ByVal [id] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Report", DbType:="bit")> ByVal [report] As Boolean) As ISingleResult(Of Select_Employee_Feedback_RequestResult)
-        Dim value = Me.ExecuteMethodCall(Me, CType(System.Reflection.MethodInfo.GetCurrentMethod(), System.Reflection.MethodInfo), [actor], [id], [report])
-        Return CType(value.ReturnValue, ISingleResult(Of Select_Employee_Feedback_RequestResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Employee_Feedback_Workflow")>
-    Public Function Select_Employee_Feedback_Workflow(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="ID", DbType:="int")> ByVal [id] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Report", DbType:="bit")> ByVal [report] As Boolean) As ISingleResult(Of Select_Employee_Feedback_WorkflowResult)
-        Dim value = Me.ExecuteMethodCall(Me, CType(System.Reflection.MethodInfo.GetCurrentMethod(), System.Reflection.MethodInfo), [actor], [id], [report])
-        Return CType(value.ReturnValue, ISingleResult(Of Select_Employee_Feedback_WorkflowResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Employee_Feedback_Attachments")>
-    Public Function Select_Employee_Feedback_Attachments(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="ID", DbType:="int")> ByVal [id] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Report", DbType:="bit")> ByVal [report] As Boolean) As ISingleResult(Of Select_Employee_Feedback_AttachmentsResult)
-        Dim value = Me.ExecuteMethodCall(Me, CType(System.Reflection.MethodInfo.GetCurrentMethod(), System.Reflection.MethodInfo), [actor], [id], [report])
-        Return CType(value.ReturnValue, ISingleResult(Of Select_Employee_Feedback_AttachmentsResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Employee_Feedback_Download")>
-    Public Function Select_Employee_Feedback_Download(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="File", DbType:="int")> ByVal [file] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Report", DbType:="bit")> ByVal [report] As Boolean) As ISingleResult(Of Select_Employee_Feedback_DownloadResult)
-        Dim value = Me.ExecuteMethodCall(Me, CType(System.Reflection.MethodInfo.GetCurrentMethod(), System.Reflection.MethodInfo), [actor], [file], [report])
-        Return CType(value.ReturnValue, ISingleResult(Of Select_Employee_Feedback_DownloadResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Update_Employee_Feedback_Read")>
-    Public Function Update_Employee_Feedback_Read(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="ID", DbType:="int")> ByVal [id] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Report", DbType:="bit")> ByVal [report] As Boolean) As Integer
-        Dim value = Me.ExecuteMethodCall(Me, CType(System.Reflection.MethodInfo.GetCurrentMethod(), System.Reflection.MethodInfo), [actor], [id], [report])
-        Return CType(value.ReturnValue, Integer)
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Update_Employee_Feedback_Action")>
-    Public Function Update_Employee_Feedback_Action(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="int")> ByVal [actor] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="ID", DbType:="int")> ByVal [id] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Version", DbType:="binary(8)")> ByVal [version] As System.Data.Linq.Binary, <Global.System.Data.Linq.Mapping.Parameter(Name:="Action", DbType:="int")> ByVal [action] As Integer, <Global.System.Data.Linq.Mapping.Parameter(Name:="Comment", DbType:="nvarchar(max)")> ByVal [comment] As String, <Global.System.Data.Linq.Mapping.Parameter(Name:="Files", DbType:="xml")> ByVal [files] As System.Xml.Linq.XElement) As Integer
-        Dim value = Me.ExecuteMethodCall(Me, CType(System.Reflection.MethodInfo.GetCurrentMethod(), System.Reflection.MethodInfo), [actor], [id], [version], [action], [comment], [files])
-        Return CType(value.ReturnValue, Integer)
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Employee_Feedback_UnreadCount")>
-    Public Function Select_Employee_Feedback_UnreadCount(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="int")> ByVal [actor] As Integer) As ISingleResult(Of Select_Employee_Feedback_UnreadCountResult)
-        Dim value = Me.ExecuteMethodCall(Me, CType(System.Reflection.MethodInfo.GetCurrentMethod(), System.Reflection.MethodInfo), [actor])
-        Return CType(value.ReturnValue, ISingleResult(Of Select_Employee_Feedback_UnreadCountResult))
-    End Function
-
-    <Global.System.Data.Linq.Mapping.Function(Name:="dbo.Select_Employee_Feedback_Notifications")>
-    Public Function Select_Employee_Feedback_Notifications(<Global.System.Data.Linq.Mapping.Parameter(Name:="Actor", DbType:="int")> ByVal [actor] As Integer) As ISingleResult(Of Select_Employee_Feedback_NotificationsResult)
-        Dim value = Me.ExecuteMethodCall(Me, CType(System.Reflection.MethodInfo.GetCurrentMethod(), System.Reflection.MethodInfo), [actor])
-        Return CType(value.ReturnValue, ISingleResult(Of Select_Employee_Feedback_NotificationsResult))
-    End Function
-End Class
-Public Class Select_Employee_Feedback_TopicsResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="Type", DbType:="Int", CanBeNull:=False)>
-    Public Property [Type] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="Brand_ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [Brand_ID] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="Title_Ar", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [Title_Ar] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="Title_En", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [Title_En] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="Item_Order", DbType:="Int", CanBeNull:=False)>
-    Public Property [Item_Order] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="IsActive", DbType:="Bit", CanBeNull:=False)>
-    Public Property [IsActive] As Boolean
-    <Global.System.Data.Linq.Mapping.Column(Name:="AddedDate", DbType:="DateTime", CanBeNull:=False)>
-    Public Property [AddedDate] As DateTime
-    <Global.System.Data.Linq.Mapping.Column(Name:="BrandName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [BrandName] As String
-End Class
-
-Public Class Save_Employee_Feedback_TopicResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-End Class
-
-Public Class Select_Employee_Feedback_RecipientsResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="Type", DbType:="Int", CanBeNull:=False)>
-    Public Property [Type] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="FullName_Ar", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [FullName_Ar] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="IsFallback", DbType:="Bit", CanBeNull:=False)>
-    Public Property [IsFallback] As Boolean
-End Class
-
-Public Class Insert_Employee_Feedback_RequestResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-End Class
-
-Public Class Select_Employee_Feedback_RequestsResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="Type", DbType:="Int", CanBeNull:=False)>
-    Public Property [Type] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="Title", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [Title] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="Status", DbType:="Int", CanBeNull:=False)>
-    Public Property [Status] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="AddedDate", DbType:="DateTime", CanBeNull:=False)>
-    Public Property [AddedDate] As DateTime
-    <Global.System.Data.Linq.Mapping.Column(Name:="CloseDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [CloseDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="EmployeeName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [EmployeeName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="BranchName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [BranchName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="BrandName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [BrandName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="CurrentRecipient", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [CurrentRecipient] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="UnreadCount", DbType:="Int", CanBeNull:=False)>
-    Public Property [UnreadCount] As Integer
-End Class
-
-Public Class Select_Employee_Feedback_RequestResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="Type", DbType:="Int", CanBeNull:=False)>
-    Public Property [Type] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="Title", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [Title] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="Details", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [Details] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="Status", DbType:="Int", CanBeNull:=False)>
-    Public Property [Status] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="AddedDate", DbType:="DateTime", CanBeNull:=False)>
-    Public Property [AddedDate] As DateTime
-    <Global.System.Data.Linq.Mapping.Column(Name:="CloseDate", DbType:="DateTime", CanBeNull:=True)>
-    Public Property [CloseDate] As DateTime?
-    <Global.System.Data.Linq.Mapping.Column(Name:="RowVersion", DbType:="Binary(8)", CanBeNull:=False)>
-    Public Property [RowVersion] As System.Data.Linq.Binary
-    <Global.System.Data.Linq.Mapping.Column(Name:="DiscloseIdentity", DbType:="Bit", CanBeNull:=False)>
-    Public Property [DiscloseIdentity] As Boolean
-    <Global.System.Data.Linq.Mapping.Column(Name:="EmployeeName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [EmployeeName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="TopicName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [TopicName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="BranchName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [BranchName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="BrandName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [BrandName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="DepartmentName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [DepartmentName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="JobTitleName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [JobTitleName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="ShiftName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [ShiftName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="CanAct", DbType:="Bit", CanBeNull:=False)>
-    Public Property [CanAct] As Boolean
-    <Global.System.Data.Linq.Mapping.Column(Name:="ActorType", DbType:="Int", CanBeNull:=False)>
-    Public Property [ActorType] As Integer
-End Class
-
-Public Class Select_Employee_Feedback_WorkflowResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="GroupID", DbType:="UniqueIdentifier", CanBeNull:=False)>
-    Public Property [GroupID] As Guid
-    <Global.System.Data.Linq.Mapping.Column(Name:="ActionType", DbType:="Int", CanBeNull:=False)>
-    Public Property [ActionType] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="AddedDate", DbType:="DateTime", CanBeNull:=False)>
-    Public Property [AddedDate] As DateTime
-    <Global.System.Data.Linq.Mapping.Column(Name:="Comment", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [Comment] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="SenderName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [SenderName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="ReceiverNames", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [ReceiverNames] As String
-End Class
-
-Public Class Select_Employee_Feedback_AttachmentsResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="File_Type", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [File_Type] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="FileSize", DbType:="BigInt", CanBeNull:=False)>
-    Public Property [FileSize] As Long
-    <Global.System.Data.Linq.Mapping.Column(Name:="GroupID", DbType:="UniqueIdentifier", CanBeNull:=True)>
-    Public Property [GroupID] As Guid?
-End Class
-
-Public Class Select_Employee_Feedback_DownloadResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="FileName", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [FileName] As String
-    <Global.System.Data.Linq.Mapping.Column(Name:="File_Type", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [File_Type] As String
-End Class
-
-Public Class Select_Employee_Feedback_UnreadCountResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="UnreadRequests", DbType:="Int", CanBeNull:=False)>
-    Public Property [UnreadRequests] As Integer
-End Class
-
-Public Class Select_Employee_Feedback_NotificationsResult
-    <Global.System.Data.Linq.Mapping.Column(Name:="ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [ID] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="Request_ID", DbType:="Int", CanBeNull:=False)>
-    Public Property [Request_ID] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="NotificationType", DbType:="Int", CanBeNull:=False)>
-    Public Property [NotificationType] As Integer
-    <Global.System.Data.Linq.Mapping.Column(Name:="SendDate", DbType:="DateTime", CanBeNull:=False)>
-    Public Property [SendDate] As DateTime
-    <Global.System.Data.Linq.Mapping.Column(Name:="IsRead", DbType:="Bit", CanBeNull:=False)>
-    Public Property [IsRead] As Boolean
-    <Global.System.Data.Linq.Mapping.Column(Name:="Title", DbType:="NVarChar(MAX)", CanBeNull:=True)>
-    Public Property [Title] As String
-End Class
-' END EMPLOYEE FEEDBACK

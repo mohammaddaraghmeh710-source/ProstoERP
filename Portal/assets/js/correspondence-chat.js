@@ -1,9 +1,9 @@
-(function () {
+﻿(function () {
   'use strict';
   if (window.CorrespondenceChat) return;
 
   var root, active = '0', drafts = Object.create(null), scrolls = Object.create(null), unseen = Object.create(null);
-  var manager, hooksBound = false, request = null, navigation = null, uploadActive = false;
+  var manager, hooksBound = false, request = null, navigation = null, uploadActive = false, uploadHadError = false;
   var currentUrl = window.location.href, uploadCount = 0, stickyBottom = true, resizeFrame = 0, tableState = null, localFilterBound = false, editorToken = null, createdThread = null, editorCompleted = false;
 
   function byId(id) { return document.getElementById(id); }
@@ -11,17 +11,29 @@
   function replyBox() { return byId('txtReply') || root.querySelector('[id$="txtReply"]'); }
   function field(id, value) { var node = byId(id); if (node && value !== undefined) node.value = value; return node; }
   function visible() { field('hfVisible', document.hidden ? '0' : '1'); }
+  function publishRead() {
+    document.dispatchEvent(new CustomEvent('correspondence-read'));
+  }
   function serializeDrafts() { field('hfDraftText', JSON.stringify(drafts)); }
   function saveDraft() {
     var box = root && replyBox();
     if (box && active !== '0') drafts[active] = box.value;
     serializeDrafts();
   }
+  function updateReply(box) {
+    var count = byId('reply-count');
+    if (count) count.textContent = box.value.length + ' / 4000';
+    box.style.height = 'auto';
+    if (box.scrollHeight) box.style.height = (box.scrollHeight + box.offsetHeight - box.clientHeight) + 'px';
+  }
   function restoreDraft() {
     var box = replyBox();
     if (!box) return;
     if (active !== '0' && Object.prototype.hasOwnProperty.call(drafts, active)) box.value = drafts[active];
     box.readOnly = false;
+    var partner = byId('correspondence-partner'), label = byId('reply-partner');
+    if (label) label.textContent = partner ? 'على ' + partner.textContent.trim() : '';
+    updateReply(box);
   }
   function notice(text, error) {
     var host = byId('correspondence-client-notice');
@@ -139,14 +151,14 @@
     if (root.dataset.draft) url.searchParams.set('draft', root.dataset.draft);
     return url;
   }
-  function select(id, sourceUrl, fromHistory) {
+  function select(id, sourceUrl, fromHistory, noticeId) {
     id = threadId(id);
     if (busy() || pendingUpload()) {
       notice(pendingUpload() ? 'ارفع الملفات المحددة أو امسحها قبل تبديل المحادثة.' : 'جارٍ إكمال العملية الحالية، يرجى الانتظار.', false);
       if (fromHistory) window.history.replaceState({ correspondence: active }, '', currentUrl);
       return;
     }
-    if (id === active) { if (id !== '0') bottom(); return; }
+    if (id === active && !noticeId) { if (id !== '0') bottom(); return; }
     if (!manager || !window.__doPostBack || !root.dataset.selectTarget) { window.location.href = route(id, sourceUrl).href; return; }
     saveDraft();
     snapshotScroll();
@@ -154,6 +166,7 @@
     field('hfThread', id);
     field('hfNavigation', '1');
     notice('', false);
+    field('hfNotice',noticeId ? threadId(noticeId) : '0');
     window.__doPostBack(root.dataset.selectTarget, '');
     // An initializeRequest cancellation must not leave a stale requested thread.
     if (!request) { navigation = null; field('hfThread', active); field('hfNavigation', '0'); }
@@ -297,9 +310,11 @@
       }
       navigation = null;
       field('hfNavigation', '0');
+      field('hfNotice', '0');
       restoreDraft();
       refreshTable();
       initializeMessages();
+      if (!error) publishRead();
       loading(false);
       var switched = previous && previous.id !== active;
       restoreScroll(switched ? null : previous ? previous.scroll : scrolls[active], switched || sendSucceeded);
@@ -311,11 +326,14 @@
   function preview(link, event) {
     var url;
     try { url = new URL(link.href, window.location.href); } catch (ignore) { return; }
-    if (url.origin !== window.location.origin || !/\.(pdf|png|jpe?g|gif)$/i.test(url.pathname)) return;
+    if (url.origin !== window.location.origin || !/\.(pdf|docx|png|jpe?g|gif)$/i.test(url.pathname)) return;
     var modal = byId('correspondence-preview'), frame = byId('correspondence-preview-frame');
     if (!modal || !frame || !window.bootstrap) return;
     event.preventDefault();
-    frame.src = url.href;
+    var word=/\.docx$/i.test(url.pathname),name=decodeURIComponent(url.pathname.split('/').pop());
+    var download=byId('correspondence-preview-download');
+    if(download)download.href=word?'DocxPreview.aspx?download=1&file='+encodeURIComponent(name):url.href;
+    frame.src=word?'DocxPreview.aspx?file='+encodeURIComponent(name):url.href;
     bootstrap.Modal.getOrCreateInstance(modal).show();
   }
   function pendingEditorUpload(doc, child) {
@@ -326,7 +344,10 @@
   }
   function initializeEditor() {
     var token = new URL(window.location.href).searchParams.get('editor');
-    if (!/^[a-f0-9]{32}$/i.test(token || '') || window.parent === window) return;
+    var embedded = /^[a-f0-9]{32}$/i.test(token || '') && window.parent !== window;
+    initializeFields();
+    if (window.Sys && Sys.Application) Sys.Application.add_load(initializeFields);
+    if (!embedded) return;
     var editorBusy = false, frozenEditorControls = [], editorManager;
     function editorStatus(text) {
       var status = document.getElementById('correspondence-editor-status');
@@ -357,10 +378,8 @@
           if (!jQuery(node).data('select2')) jQuery(node).select2({ dir: 'rtl', width: '100%', dropdownParent: jQuery(node).parent(), language: { noResults: function () { return 'لا توجد نتائج'; } } });
         });
       });
-      window.parent.postMessage({ type: 'correspondence-editor-ready', token: token }, window.location.origin);
+      if (embedded) window.parent.postMessage({ type: 'correspondence-editor-ready', token: token }, window.location.origin);
     }
-    initializeFields();
-    if (window.Sys && Sys.Application) Sys.Application.add_load(initializeFields);
     document.addEventListener('click', function (event) {
       var cancel = event.target.closest('[data-correspondence-cancel], .correspondence-new-heading a');
       if (!cancel) return;
@@ -454,9 +473,10 @@
     refreshTable();
     if (window.Sys && Sys.Application) Sys.Application.add_load(bindRequests);
     document.addEventListener('visibilitychange', visible);
+    publishRead();
     if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
     document.addEventListener('input', function (event) {
-      if (event.target === replyBox()) saveDraft();
+      if (event.target === replyBox()) { updateReply(event.target); saveDraft(); }
       if (event.target.id === 'txtTitleSearch' || event.target.id === 'txtPerson') applySearch();
     });
     document.addEventListener('keydown', function (event) {
@@ -493,15 +513,22 @@
   }
 
   window.CorrespondenceChat = {
-    uploadStarted: function () { uploadActive = true; notice('جارٍ رفع المرفقات. يرجى الانتظار قبل إرسال الرد أو تبديل المحادثة.', false); },
+    uploadStarted: function () { uploadActive = true; uploadHadError = false; notice('جارٍ رفع المرفقات. يرجى الانتظار قبل إرسال الرد أو تبديل المحادثة.', false); },
     uploadCompleted: function (sender, args) {
       uploadActive = false;
-      uploadCount += args && args.get_filesUploaded ? Number(args.get_filesUploaded()) || 0 : 0;
+      var uploaded = args && args.get_filesUploaded ? Number(args.get_filesUploaded()) || 0 : 0;
+      uploadCount += uploaded;
       var queued = byId('lblQueued') || (root && root.querySelector('[id$="lblQueued"]'));
       if (queued) queued.textContent = uploadCount ? 'المرفقات المحفوظة: ' + uploadCount : '';
+      var upload = queued && queued.closest('details');
+      if (uploadHadError || !uploaded) return;
+      if (upload) {
+        upload.open = false;
+        if (replyBox()) replyBox().focus();
+      }
       notice('اكتمل رفع المرفقات. اضغط إرسال لإضافتها إلى المحادثة.', false);
     },
-    uploadFailed: function () { uploadActive = false; notice('تعذر رفع أحد الملفات. راجع حالة المرفقات، وأعد رفع الملف أو امسحه قبل المتابعة.', true); },
+    uploadFailed: function () { uploadActive = false; uploadHadError = true; notice('تعذر رفع أحد الملفات. راجع حالة المرفقات، وأعد رفع الملف أو امسحه قبل المتابعة.', true); },
     select: select
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

@@ -36,10 +36,8 @@ Public Class QRCode_Reader
 
                 Dim url As String = ""
                 Select Case (row.EntityType & "").ToLower()
-                    Case "brands"
-                        url = "/modules/Branches_Dashboards/Branches_Dashboards.aspx?BrandID=" & row.EntityID
-                    Case "branches"
-                        url = "/Modules/Branch_Shift_Manager/Branch_Shift_Manager_Dashboard.aspx?BranchID=" & row.EntityID.ToString() + "&ShiftID=" + ShiftId.ToString()
+                    Case "brands", "branches"
+                        url = "/Modules/Employees/Dashboard.aspx"
                     Case "departments"
                         url = "/Modules/QRCode/Departments_Viewer_QRCode.aspx?Departmentid=" & row.EntityID.ToString()
                     Case "jobtitles"
@@ -47,7 +45,7 @@ Public Class QRCode_Reader
                     Case "jobitem"
                         url = "/Modules/QRCode/Tools_Viewer_QRCode.aspx?JobTitle_ItemsID=" & row.EntityID
                     Case "employees"
-                        url = "/modules/Employees/Employee_Evaluation.aspx?EmployeeID=" & row.EntityID
+                        url = "/Modules/Employees/MyProfile.aspx?EmployeeID=" & row.EntityID
                     Case Else
                         Return New With {.ok = False, .msg = "نوع QR غير مدعوم"}
                 End Select

@@ -37,7 +37,13 @@
 
                     Case "DeleteItem"
                         Dim ID As Integer = CType(e.CommandArgument, Integer)
-                        db.Update_Brands_IsDelete_ByID(ID, True, SessionManager.GetInstance.Users.UserID)
+                        Using changes As New AdminRecords(Me,db)
+                            If Not changes.CanDelete(ID) Then Return
+                            db.Update_Brands_IsDelete_ByID(ID, True, SessionManager.GetInstance.Users.UserID)
+                            changes.Record(ID,"delete")
+                            changes.Commit()
+                            ScriptManager.RegisterStartupScript(Me,Me.GetType(),"deleted","SystemAdministration.notice('تم حذف السجل بنجاح.');",True)
+                        End Using
                         FillData()
 
                     Case "QRCode"
@@ -46,6 +52,7 @@
 
                 End Select
             Catch ex As Exception
+                AdminRecords.Warn(Me,"تعذّر إكمال الإجراء. راجع ارتباطات السجل وأعد المحاولة.")
             End Try
         End Using
     End Sub

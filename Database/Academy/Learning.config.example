@@ -1,0 +1,6 @@
+<!-- Merge inside the application root configuration when deploying the learning module.
+     Keep the access restriction in FileManager/Academy/web.config with the published files. -->
+<location path="Modules/Academy/Learning.ashx">
+  <system.web><httpRuntime maxRequestLength="525312" executionTimeout="900" /></system.web>
+  <system.webServer><security><requestFiltering><requestLimits maxAllowedContentLength="537919488"/></requestFiltering></security></system.webServer>
+</location>

@@ -80,16 +80,22 @@
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
             ' نفترض أن Update_Shift_ByID في الـ DBML أصبح:
             ' Update_Shift_ByID(ID, Title_Ar, Title_En, Start_Time, End_Time, Start_Time_Ramadan, End_Time_Ramadan, ModifyUser, IsActive)
-            db.Update_Shift_ByID(
-                iD:=ID,
-                title_Ar:=NameAr,
-                title_En:=NameEn,
-                start_Time:=startTime,
-                end_Time:=endTime,
-                start_Time_Ramadan:=startRamadan,
-                end_Time_Ramadan:=endRamadan,
-                modifyUser:=SessionManager.GetInstance.Users.UserID
-            )
+            Using changes As New AdminRecords(Me,db)
+                If Not changes.Valid(ID,NameAr,NameEn) Then Return
+                db.Update_Shift_ByID(
+                    iD:=ID,
+                    title_Ar:=NameAr,
+                    title_En:=NameEn,
+                    start_Time:=startTime,
+                    end_Time:=endTime,
+                    start_Time_Ramadan:=startRamadan,
+                    end_Time_Ramadan:=endRamadan,
+                    modifyUser:=SessionManager.GetInstance.Users.UserID
+                )
+                db.ExecuteCommand("UPDATE dbo.[Shift] SET IsActive={0} WHERE ID={1} AND IsDeleted=0", ChActive, ID)
+                changes.Record(ID,"edit")
+                changes.Commit()
+            End Using
         End Using
 
         If Not SystemAdministrationUI.Complete(Me) Then LBLPOP_ModalPopupExtender.Show()

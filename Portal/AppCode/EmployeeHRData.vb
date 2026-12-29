@@ -48,6 +48,21 @@ AND NOT EXISTS(SELECT 1 FROM dbo.UsersMembers other WHERE other.ID<>e.ID AND oth
         End Using
     End Function
 
+    ' Administrator catalogs use current active identity/brand, independent of an employee mapping.
+    Public Shared Function AdminContext(actor As Integer, brandId As Integer) As DataRow
+        Const sql As String = "SELECT b.ID AS Brand_ID,s.HrUrl,s.HrUsername,s.HrPassword,s.Version FROM dbo.UsersMembers a LEFT JOIN dbo.Brands b ON b.ID=@Brand AND b.IsActive=1 AND ISNULL(b.IsDeleted,0)=0 LEFT JOIN dbo.AttendanceIntegrationSettings s ON s.BrandID=b.ID WHERE a.ID=@Actor AND a.Type=1 AND a.IsActive=1 AND ISNULL(a.IsDeleted,0)=0 AND (@Brand=0 OR b.ID IS NOT NULL)"
+        Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext(), command As New SqlCommand(sql, DirectCast(db.Connection, SqlConnection))
+            command.Parameters.Add("@Actor", SqlDbType.Int).Value = actor
+            command.Parameters.Add("@Brand", SqlDbType.Int).Value = brandId
+            Using adapter As New SqlDataAdapter(command)
+                Dim rows As New DataTable()
+                adapter.Fill(rows)
+                If rows.Rows.Count <> 1 Then Throw New System.Web.HttpException(403, "غير مسموح بعرض بيانات الموارد البشرية لهذه العلامة التجارية.")
+                Return rows.Rows(0)
+            End Using
+        End Using
+    End Function
+
     Public Shared Function Api(row As DataRow) As EmployeeHRClient
         If row.IsNull("HrUrl") OrElse String.IsNullOrWhiteSpace(CStr(row("HrUrl"))) OrElse row.IsNull("HrUsername") OrElse row.IsNull("HrPassword") Then
             Throw New HRDisplayException("لم يتم إعداد اتصال الموارد البشرية لهذه العلامة التجارية. يرجى مراجعة مدير النظام.")
@@ -160,6 +175,14 @@ Public NotInheritable Class EmployeeHRClient
         Dim rows = Await Read(route, New JObject(New JProperty(key, id)), key, True).ConfigureAwait(False)
         If rows.Count = 0 Then Return Nothing
         If rows.Count <> 1 OrElse Number(rows(0), key) <> id Then Throw New HRDisplayException("تعذّر مطابقة التعريف المرتبط ببطاقة الموظف.")
+        Return rows(0)
+    End Function
+
+    Public Async Function VacationType(id As Integer) As Task(Of JObject)
+        If id <= 0 Then Throw New HRDisplayException("رقم نوع الإجازة أو المغادرة غير صالح.")
+        Dim rows = Await Read("GetVacations", New JObject(New JProperty("VacationNo", id)), "VacationNo", True).ConfigureAwait(False)
+        If rows.Count = 0 Then Return Nothing
+        If rows.Count <> 1 OrElse Number(rows(0), "VacationNo") <> id Then Throw New HRDisplayException("نوع الإجازة أو المغادرة المرتجع لا يطابق الرقم المطلوب.")
         Return rows(0)
     End Function
 

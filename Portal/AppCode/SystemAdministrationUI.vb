@@ -1,4 +1,4 @@
-﻿Imports System.Data
+Imports System.Data
 Imports System.Data.SqlClient
 Imports System.Linq
 Imports System.Web
@@ -16,16 +16,12 @@ Public NotInheritable Class SystemAdministrationUI
   Public Property Special As String
  End Class
  Private Shared ReadOnly Modules As ModuleDefinition()={
-  Define("صلاحيات الشكاوى والاقتراحات","Employee_Feedback_Permissions","ManageEmployeeFeedbackPermissions",Nothing,Nothing,"permissions"),
-  Define("أنواع الشكاوى والاقتراحات","Employee_Feedback_Types","ManageEmployeeFeedbackTypes","AddEmployeeFeedbackTypes","EditEmployeeFeedbackTypes"),
-  Define("مواضيع الشكاوى والاقتراحات","Employee_Feedback_Topics","ManageEmployeeFeedbackTopics","AddEmployeeFeedbackTopics","EditEmployeeFeedbackTopics"),
   Define("العلامات التجارية","Brands","ManageBrands","AddBrands","EditBrands"),
   Define("الأفرع","Branches","ManageBranches","AddBranches","EditBranches"),
   Define("الأقسام","Departments","ManageDepartments","AddDepartments","EditDepartments"),
   Define("المحطات التعريفية","JobTitles","ManageJobTitles","AddJobTitles","EditJobTitles"),
   Define("أنواع الأدوات","JobTitle_Items_Types","ManageJobTitle_Items_types","AddJobTitle_Items_types","EditJobTitle_Items_types"),
   Define("الأدوات","JobTitle_Items","Manage_JobTitle_Items","Add_JobTitle_Items","Edit_JobTitle_Items"),
-  Define("شركات الصيانة","Maintenance_Companies","ManageMaintenance_Companies","AddMaintenance_Companies","EditMaintenance_Companies"),
   Define("فترات العمل","Shift","ManageShift","AddShift","EditShift"),
   Define("أنواع الإجازات","HR_Vacations_Types","Manage_HR_Vacations_Types","Add_HR_Vacations_Types","Edit_HR_Vacations_Types"),
   Define("أنواع المغادرات","HR_Leaves_Types","Manage_HR_Leaves_Types","Add_HR_Leaves_Types","Edit_HR_Leaves_Types"),
@@ -52,6 +48,7 @@ Public NotInheritable Class SystemAdministrationUI
   Dim info=Definition(page)
   If page.Request.HttpMethod="GET" AndAlso Not IsEditor(page) AndAlso Not String.Equals(page.Request.Url.AbsolutePath,info.Manage,StringComparison.OrdinalIgnoreCase) Then
    Dim id As Integer,query=If(String.Equals(page.Request.Url.AbsolutePath,info.Add,StringComparison.OrdinalIgnoreCase),"?new=1",If(Integer.TryParse(page.Request.QueryString("ID"),id) AndAlso id>0,"?edit=" & id.ToString(),""))
+   If page.Request.QueryString("lang") = "en" Then query &= If(query = "", "?", "&") & "lang=en"
    page.Response.Redirect(info.Manage & query)
   End If
  End Sub
@@ -68,10 +65,6 @@ Public NotInheritable Class SystemAdministrationUI
  End Sub
  Public Shared Function Statistics(page As Page) As Object
   Dim info=Definition(page)
-  If info.Special="permissions" Then
-   Dim rows=EmployeeFeedbackConfig.Permissions(SessionManager.GetInstance.Users.UserID,True)
-   Return New With {.total=rows.Count,.active=rows.Where(Function(r) r.CanSubmit).Count(),.inactive=rows.Where(Function(r) r.CanTransfer).Count()}
-  End If
   Dim table=info.Manage.Split("/"c)(2),active="IsActive"
   If table="Users" Then table="UsersMembers"
   If table="HR_Vacations_Types" OrElse table="HR_Leaves_Types" Then active="Is_Active"
@@ -98,8 +91,8 @@ Public NotInheritable Class SystemAdministrationUI
    Dim content=page.Master.FindControl("ContentPlaceHolder1"),selector=TryCast(content.FindControl(If(info.Special="integration","ddlBrand","ddlRole")),ListControl)
    If selector IsNot Nothing Then Integer.TryParse(selector.SelectedValue,recordID)
   End If
-  Dim payload=Json(New With {.type="system-admin-complete",.token=page.Request.QueryString("saEditor"),.cancelled=cancelled,.recordId=recordID})
-  ScriptManager.RegisterStartupScript(page,page.GetType(),"system-admin-complete","window.parent.postMessage(" & payload & ",window.location.origin);",True)
+  Dim result=Json(New With {.cancelled=cancelled,.recordId=recordID})
+  ScriptManager.RegisterStartupScript(page,page.GetType(),"system-admin-complete","SystemAdministration.finish(" & result & ");",True)
   Return True
  End Function
  Public Shared Sub Redirect(page As Page,url As String,Optional cancelled As Boolean=False)

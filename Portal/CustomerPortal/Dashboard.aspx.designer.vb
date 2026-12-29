@@ -1,7 +1,4 @@
-﻿Partial Public Class CustomerDashboard
-    Protected WithEvents circularCount As Global.System.Web.UI.WebControls.Literal
-    Protected WithEvents circularBrandFilter As Global.System.Web.UI.WebControls.DropDownList
-    Protected WithEvents customerCirculars As Global.System.Web.UI.WebControls.Repeater
+Partial Public Class CustomerDashboard
     Protected WithEvents customerCircularReader As Global.CRM.CircularReader
     Protected WithEvents litMessage As Global.System.Web.UI.WebControls.Literal
     Protected WithEvents welcomeName As Global.System.Web.UI.WebControls.Literal

@@ -99,7 +99,7 @@
                 <div>
                     <h4 class="mb-1">تفاصيل المحطة التعريفية</h4>
                     <p class="text-muted mb-0">
-                        أدناه تفاصيل المحطة التعريفية المرتبطة بالـ QR Code، ويمكنك استخدام زر <strong>تقييم</strong> للانتقال لصفحة التقييم بعد اختيار نوع التقييم.
+                        أدناه تفاصيل المحطة التعريفية المرتبطة بالـ QR Code.
                     </p>
                 </div>
 
@@ -146,9 +146,7 @@
 
                             <!-- Actions Desktop -->
                             <div class="jt-actions d-none d-md-flex gap-2">
-                                <button type="button" class="btn btn-primary" onclick="openTypeModalForJobTitle();">
-                                    <i class="bx bx-check-shield"></i> تقييم
-                                </button>
+                                
 
                                 <button type="button" class="btn btn-outline-secondary" onclick="goBack();">
                                     <i class="bx bx-arrow-back"></i> رجوع
@@ -215,9 +213,7 @@
 
                         <!-- Actions Mobile -->
                         <div class="jt-actions d-grid gap-2 mt-3 d-md-none">
-                            <button type="button" class="btn btn-primary" onclick="openTypeModalForJobTitle();">
-                                <i class="bx bx-check-shield"></i> تقييم
-                            </button>
+                            
 
                             <button type="button" class="btn btn-outline-secondary" onclick="goBack();">
                                 <i class="bx bx-arrow-back"></i> رجوع
@@ -249,104 +245,8 @@
     </div>
 
     <!-- Modal: Types -->
-    <div class="modal fade" id="evaluationTypeModal" tabindex="-1" aria-labelledby="evaluationTypeModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-md modal-dialog-centered">
-            <div class="modal-content" style="border-radius: .75rem;">
-                <div class="modal-header">
-                    <h6 id="evaluationTypeModalLabel" class="modal-title">اختيار نوع التقييم</h6>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
+    
 
-                <div class="modal-body">
-
-                    <asp:Panel ID="pnlNoChecklistTypes" runat="server" Visible="false">
-                        <div class="alert alert-info mb-0">لا توجد أنواع تقييم مفعّلة.</div>
-                    </asp:Panel>
-
-                    <asp:Repeater ID="rptChecklistTypes" runat="server">
-                        <HeaderTemplate><div class="list-group"></HeaderTemplate>
-
-                        <ItemTemplate>
-                            <button type="button"
-                                class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
-                                onclick="selectEvalTypeForJobTitle('<%# Eval("ID") %>');">
-                                <span><%# Eval("Title_Ar") %></span>
-                                <i class="bx bx-chevron-left"></i>
-                            </button>
-                        </ItemTemplate>
-
-                        <FooterTemplate></div></FooterTemplate>
-                    </asp:Repeater>
-
-                </div>
-
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إلغاء</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script type="text/javascript">
-
-        function showPageLoader() {
-            var loader = document.getElementById('pageLoader');
-            if (!loader) return;
-
-            setTimeout(function () { loader.classList.remove('d-none'); }, 120);
-        }
-
-        function hidePageLoader() {
-            var loader = document.getElementById('pageLoader');
-            if (loader) loader.classList.add('d-none');
-        }
-
-        window.addEventListener('pageshow', function () { hidePageLoader(); });
-        window.addEventListener('popstate', function () { hidePageLoader(); });
-        document.addEventListener('visibilitychange', function () { if (!document.hidden) hidePageLoader(); });
-        document.addEventListener('DOMContentLoaded', function () { hidePageLoader(); });
-
-        function goBack() { try { history.back(); } catch (e) { } }
-
-        function openTypeModalForJobTitle() {
-            try {
-                var el = document.getElementById('evaluationTypeModal');
-                if (!el) return;
-                var m = bootstrap.Modal.getOrCreateInstance(el);
-                m.show();
-            } catch (e) { }
-        }
-
-        // ✅ توجيه بعد اختيار نوع التقييم
-        function selectEvalTypeForJobTitle(typeId) {
-
-            var jtHf = document.getElementById('<%= hidJobTitleID.ClientID %>');
-            var shHf = document.getElementById('<%= hidShiftID.ClientID %>');
-            var dpHf = document.getElementById('<%= hidDepartmentID.ClientID %>');
-
-            var jobTitleId = jtHf ? jtHf.value : '';
-            var shiftId = shHf ? shHf.value : '';
-            var deptId = dpHf ? dpHf.value : '';
-
-            if (!jobTitleId) {
-                alert('حدث خطأ: لم يتم تحديد رقم المحطة التعريفية.');
-                return;
-            }
-            if (!deptId) {
-                alert('حدث خطأ: لم يتم تحديد رقم القسم المرتبط بالمحطة التعريفية.');
-                return;
-            }
-
-            showPageLoader();
-
-            var url = '/Modules/Evaluations/JobTitles_Evaluation.aspx?Departmentid='
-                + encodeURIComponent(deptId)
-                + '&shiftID=' + encodeURIComponent(shiftId || '0')
-                + '&Type=' + encodeURIComponent(typeId)
-                + '&JobTitleID=' + encodeURIComponent(jobTitleId);
-
-            window.location.href = url;
-        }
-    </script>
+    <script>function goBack(){history.back();}</script>
 
 </asp:Content>

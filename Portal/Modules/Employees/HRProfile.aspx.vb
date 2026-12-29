@@ -50,7 +50,14 @@ Public Class HRProfile
         includeOffDates = WasRequested("offdates")
         includePenalties = WasRequested("penalties")
         If includeSalary AndAlso Not ParseDate(txtSalaryMonth.Text & "-01", salaryDate) Then salaryDate = DateTime.MinValue
-        lnkProfile.NavigateUrl = "~/Modules/Employees/MyProfile.aspx?EmployeeID=" & employeeId.ToString(CultureInfo.InvariantCulture)
+        lnkLearning.NavigateUrl = "~/Modules/Academy/Tracking.aspx?employee=" & employeeId.ToString(CultureInfo.InvariantCulture)
+        lnkProfile.NavigateUrl = "~/Modules/Employees/Dashboard.aspx"
+        ' Reuse the authorized portal portrait only; all employment fields stay API-sourced.
+        Dim portrait = PortalSqlData.Query("dbo.EmployeePortal_Profile", PortalSqlData.Parameter("@Actor", SqlDbType.Int, Actor), PortalSqlData.Parameter("@Employee", SqlDbType.Int, employeeId))
+        If portrait.Rows.Count > 0 Then
+            Dim image = Convert.ToString(portrait.Rows(0)("User_Image"))
+            If (image.StartsWith("/") OrElse image.StartsWith("~/")) AndAlso Not image.StartsWith("//") AndAlso Not image.Contains("..") AndAlso Not image.Contains("\") Then employeePhoto.ImageUrl = image
+        End If
         If initialError IsNot Nothing Then
             litMessage.Text = Alert(initialError)
             btnRefresh.Enabled = False : btnSalary.Enabled = False
@@ -113,12 +120,18 @@ Public Class HRProfile
             Try
                 Dim employee = Await api.Employee(empNo)
                 hrEmployee = employee
-                personal = Fields(employee, PersonalFields)
-                finance = Fields(employee, FinanceFields)
+                personal = FieldGroup(employee, "البيانات الشخصية", PersonalFields) &
+                    FieldGroup(employee, "معلومات التواصل", ContactFields) &
+                    FieldGroup(employee, "بيانات العمل", WorkFields)
+                If personal.Length = 0 Then personal = Empty("لا توجد بيانات متاحة لهذا القسم.")
+                finance = FieldGroup(employee, "الراتب والعقد", FinanceFields) &
+                    FieldGroup(employee, "بيانات التحويل", BankFields) &
+                    FieldGroup(employee, "الضمان والتأمين والضريبة", InsuranceFields)
+                If finance.Length = 0 Then finance = Empty("لا توجد بيانات مالية متاحة.")
                 If employee.GetValue("EssSalary", StringComparison.OrdinalIgnoreCase) Is Nothing AndAlso employee.GetValue("TotalSalary", StringComparison.OrdinalIgnoreCase) Is Nothing Then
                     finance &= "<p class='text-muted small mt-3 mb-0'>لم تُرجع خدمة الموارد البشرية الراتب الأساسي أو إجمالي الراتب ضمن بطاقة الموظف.</p>"
                 End If
-                apiIdentity = "<p class='mb-2'>" & H(EmployeeHRData.Value(employee, "ArEmployeeName")) & " · " & H(EmployeeHRData.Value(employee, "EmpNo")) & "</p>"
+                apiIdentity = "<h1 class='h4 mb-2'>" & H(EmployeeHRData.Value(employee, "ArEmployeeName")) & "</h1><p class='mb-2 text-muted'><i class='bx bx-id-card me-1' aria-hidden='true'></i>الرقم الوظيفي: " & H(EmployeeHRData.Value(employee, "EmpNo")) & "</p>"
                 Dim shiftNo = EmployeeHRClient.Number(employee, "ShiftNo")
                 If shiftNo > 0 Then
                     Try
@@ -294,15 +307,19 @@ Public Class HRProfile
     Private Shared ReadOnly PersonalFields As String() = {
         "EmpNo|الرقم الوظيفي", "ArEmployeeName|الاسم بالعربية", "EnEmployeeName|الاسم بالإنجليزية",
         "ArFirstName|الاسم الأول", "ArSecondName|اسم الأب", "ArThirdName|اسم الجد", "ArFourthName|اسم العائلة",
-        "DateOfBirth|تاريخ الميلاد", "PlaceOfBirth|مكان الميلاد", "NationalityNo|رقم الجنسية", "IDNumber|رقم الهوية", "NationalNo|الرقم الوطني",
-        "Address1|العنوان", "Address2|العنوان الإضافي", "Phone1|الهاتف", "Phone2|الهاتف الإضافي", "EnternalPhone|الهاتف الداخلي", "Email|البريد الإلكتروني",
+        "DateOfBirth|تاريخ الميلاد", "PlaceOfBirth|مكان الميلاد", "NationalityNo|رقم الجنسية", "IDNumber|رقم الهوية", "NationalNo|الرقم الوطني"}
+    Private Shared ReadOnly ContactFields As String() = {
+        "Address1|العنوان", "Address2|العنوان الإضافي", "Phone1|الهاتف", "Phone2|الهاتف الإضافي", "EnternalPhone|الهاتف الداخلي", "Email|البريد الإلكتروني"}
+    Private Shared ReadOnly WorkFields As String() = {
         "EmpStarted|تاريخ بدء العمل", "JobNo|رقم الوظيفة", "EmpType|رمز نوع التوظيف", "QualificationNo|رقم المؤهل", "SpecializationNo|رقم التخصص",
         "WorkHoursDaily|ساعات العمل اليومية", "ChkFinishWork|منتهي الخدمة", "WorkFinishDate|تاريخ انتهاء الخدمة", "WorkFinishReason|سبب انتهاء الخدمة"}
 
     Private Shared ReadOnly FinanceFields As String() = {
         "EssSalary|الراتب الأساسي", "Transfer|النقل", "Allowances|العلاوات", "TotalSalary|إجمالي الراتب",
-        "EssSalaryCurrency|الراتب بالعملة", "ContractSalary|راتب العقد", "ContractH|ساعات العقد", "AddSal|قيمة الإضافة",
-        "MainBankNo|رقم البنك", "SubBankNo|رقم فرع البنك", "AccBankNo|الحساب البنكي", "RecieptMethod|رمز طريقة استلام الراتب",
+        "EssSalaryCurrency|الراتب بالعملة", "ContractSalary|راتب العقد", "ContractH|ساعات العقد", "AddSal|قيمة الإضافة"}
+    Private Shared ReadOnly BankFields As String() = {
+        "MainBankNo|رقم البنك", "SubBankNo|رقم فرع البنك", "AccBankNo|الحساب البنكي", "RecieptMethod|رمز طريقة استلام الراتب"}
+    Private Shared ReadOnly InsuranceFields As String() = {
         "SocialInsuranceChk|مشترك بالضمان", "SocialInsuranceNo|رقم الضمان", "SocialInsuranceSalary|الراتب الخاضع للضمان",
         "SocialInsuranceDate|تاريخ الضمان", "Insurance|قيمة التأمين", "InsuranceCompany|تأمين الشركة", "IncomeTax|خاضع لضريبة الدخل", "IncomeTaxNo|الرقم الضريبي"}
 
@@ -334,16 +351,22 @@ Public Class HRProfile
             "</div><div class='col-lg-6'><h6>الاقتطاعات</h6>" & If(deductions.Length = 0, Empty("لم تُرجع الخدمة تفاصيل الاقتطاعات."), deductions) & "</div></div>"
     End Function
 
+    Private Shared Function FieldGroup(record As JObject, title As String, specs As String()) As String
+        Dim body = Fields(record, specs, False)
+        If body.Length = 0 Then Return ""
+        Return "<section class='hr-block'><h3>" & H(title) & "</h3>" & body & "</section>"
+    End Function
+
     Private Shared Function Fields(record As JObject, specs As String(), Optional showEmpty As Boolean = True) As String
         Dim html As New StringBuilder()
         For Each spec In specs
             Dim pair = spec.Split("|"c)
             Dim value = EmployeeHRData.Value(record, pair(0))
             If value.Length = 0 Then Continue For
-            html.Append("<dt class='col-sm-5 text-muted fw-normal'>").Append(H(pair(1))).Append("</dt><dd class='col-sm-7 text-break'>").Append(H(value)).Append("</dd>")
+            html.Append("<div><dt>").Append(H(pair(1))).Append("</dt><dd><bdi>").Append(H(value)).Append("</bdi></dd></div>")
         Next
         If html.Length = 0 Then Return If(showEmpty, Empty("لا توجد بيانات متاحة لهذا القسم."), "")
-        Return "<dl class='row mb-0'>" & html.ToString() & "</dl>"
+        Return "<dl class='hr-facts'>" & html.ToString() & "</dl>"
     End Function
     Private Shared Function H(value As String) As String
         Return System.Web.HttpUtility.HtmlEncode(value)

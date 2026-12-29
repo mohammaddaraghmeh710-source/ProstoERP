@@ -35,7 +35,7 @@ namespace Prosto_ERP_API.Mobile
         internal static async Task<CorrespondenceFiles> Read(HttpRequestMessage request) {
             var result=new CorrespondenceFiles();
             if(request.Content==null || !request.Content.IsMimeMultipartContent("form-data"))
-                throw new FeedbackException(HttpStatusCode.UnsupportedMediaType,"MULTIPART_REQUIRED","أرسل data والملفات باستخدام multipart/form-data.");
+                throw new MobileRequestException(HttpStatusCode.UnsupportedMediaType,"MULTIPART_REQUIRED","أرسل data والملفات باستخدام multipart/form-data.");
             if(request.Content.Headers.ContentLength>MaxBody) throw TooLarge();
             try { await request.Content.LoadIntoBufferAsync(MaxBody); }
             catch(HttpRequestException) { throw TooLarge(); }
@@ -44,17 +44,17 @@ namespace Prosto_ERP_API.Mobile
                 try { await request.Content.ReadAsMultipartAsync(provider); }
                 catch(Exception ex) {
                     for(Exception inner=ex;inner!=null;inner=inner.InnerException) {
-                        var known=inner as FeedbackException; if(known!=null) throw known;
+                        var known=inner as MobileRequestException; if(known!=null) throw known;
                     }
-                    if(ex is IOException || ex is HttpRequestException) throw FeedbackController.Invalid();
+                    if(ex is IOException || ex is HttpRequestException) throw MobileRequestSupport.Invalid();
                     throw;
                 }
                 foreach(var content in provider.Contents) {
                     var header=content.Headers.ContentDisposition;
-                    if(header==null || header.DispositionType!="form-data") throw FeedbackController.Invalid();
+                    if(header==null || header.DispositionType!="form-data") throw MobileRequestSupport.Invalid();
                     string key=(header.Name??"").Trim('"');
                     if(key=="data" && header.FileName==null && header.FileNameStar==null) {
-                        if(result.Data!=null) throw FeedbackController.Invalid();
+                        if(result.Data!=null) throw MobileRequestSupport.Invalid();
                         byte[] bytes=await content.ReadAsByteArrayAsync();
                         if(bytes.Length>65536) throw TooLarge();
                         result.Data=new UTF8Encoding(false,true).GetString(bytes);
@@ -63,13 +63,13 @@ namespace Prosto_ERP_API.Mobile
                         string name=(header.FileNameStar??header.FileName??"").Trim('"');
                         string ext=Path.GetExtension(name).TrimStart('.').ToLowerInvariant();
                         if(!new[]{"pdf","doc","docx","xls","xlsx","png","jpg","jpeg","gif"}.Contains(ext))
-                            throw new FeedbackException(HttpStatusCode.BadRequest,"FILE_TYPE","المرفقات المسموحة: PDF وWord وExcel والصور.");
+                            throw new MobileRequestException(HttpStatusCode.BadRequest,"FILE_TYPE","المرفقات المسموحة: PDF وWord وExcel والصور.");
                         byte[] bytes=await content.ReadAsByteArrayAsync();
                         if(bytes.Length==0 || bytes.Length>MaxBytes) throw TooLarge();
                         result.files.Add(new Part { Bytes=bytes,Extension=ext,Name=Path.GetFileName(name) });
-                    } else throw FeedbackController.Invalid();
+                    } else throw MobileRequestSupport.Invalid();
                 }
-                if(result.Data==null) throw FeedbackController.Invalid();
+                if(result.Data==null) throw MobileRequestSupport.Invalid();
                 return result;
             } finally { foreach(var content in provider.Contents) content.Dispose(); }
         }
@@ -135,8 +135,8 @@ namespace Prosto_ERP_API.Mobile
             }
             Xml=xml.ToString(SaveOptions.DisableFormatting);
         }
-        static FeedbackException BadFile() { return new FeedbackException(HttpStatusCode.BadRequest,"INVALID_FILE","الملف غير صالح أو أبعاد الصورة أكبر من المسموح."); }
-        static FeedbackException TooLarge() { return new FeedbackException((HttpStatusCode)413,"UPLOAD_LIMIT","الحد الأقصى خمسة ملفات، 10MB لكل ملف."); }
+        static MobileRequestException BadFile() { return new MobileRequestException(HttpStatusCode.BadRequest,"INVALID_FILE","الملف غير صالح أو أبعاد الصورة أكبر من المسموح."); }
+        static MobileRequestException TooLarge() { return new MobileRequestException((HttpStatusCode)413,"UPLOAD_LIMIT","الحد الأقصى خمسة ملفات، 10MB لكل ملف."); }
         internal static string Mime(string ext) {
             switch(ext) { case "doc":return "application/msword";case "docx":return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";case "xls":return "application/vnd.ms-excel";case "xlsx":return "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";case "pdf":return "application/pdf";case "png":return "image/png";case "jpg":case "jpeg":return "image/jpeg";case "gif":return "image/gif";default:return "application/octet-stream"; }
         }

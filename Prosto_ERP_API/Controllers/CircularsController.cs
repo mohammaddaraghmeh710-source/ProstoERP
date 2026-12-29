@@ -52,7 +52,13 @@ namespace Prosto_ERP_API.Mobile
                     P("@TokenHash",SqlDbType.Binary,Request.Properties["MobileTokenHash"],32));
                 var row=data.Tables[0].Rows[0];
                 var response=Request.CreateResponse(HttpStatusCode.OK);
-                response.Content=new ByteArrayContent((byte[])row["FileBytes"]);
+                if (row.Table.Columns.Contains("FilePath") && !row.IsNull("FilePath"))
+                {
+                    string path=MobileFileManagerStorage.FileManagerPath("Circulars",Convert.ToString(row["FilePath"]));
+                    if (!System.IO.File.Exists(path)) return Request.CreateResponse(HttpStatusCode.NotFound);
+                    response.Content=new StreamContent(System.IO.File.OpenRead(path));
+                }
+                else response.Content=new ByteArrayContent((byte[])row["FileBytes"]);
                 response.Content.Headers.ContentType=new MediaTypeHeaderValue("application/pdf");
                 response.Content.Headers.ContentDisposition=new ContentDispositionHeaderValue(model.Action=="download"?"attachment":"inline")
                     {FileName="circular-"+id+".pdf",FileNameStar=Convert.ToString(row["FileName"])};

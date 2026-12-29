@@ -69,7 +69,7 @@ Response `Data`:
 | `RecipientBranches`, `RecipientShifts` | `{ID,Title}` represented among currently allowed recipients for the chosen brand |
 | `HistoricalOrganization` | `{Kind,ID,Title,ParentID}` snapshot brand/branch choices for oversight search; distinct from current recipient options |
 | `FileRules` | `MaxFiles=5`, `MaxFileBytes=10485760`, allowed extensions |
-| `Limits` | Title 200, brief 2000, body 4000, reason 1000 characters; recipients 1 for employee, up to 100 for authorized managers |
+| `Limits` | Title 200, brief 2000, body 4000, reason 1000 characters; up to 100 recipients for authorized creators |
 | `PollIntervalSeconds` | 30; polling recommendation, not push delivery |
 
 If an active options array is empty, show an explanation and disable the related submission; refer the user to the administrator. `PriorityFilters` is for searching only, not new sends. Use the thread's snapshot `PriorityName`/`PriorityUrgent` for display, not today's catalog label.
@@ -82,7 +82,7 @@ All filters optional except employeeNumber. Search max 200 characters. Pages sta
 {"Success":true,"Data":{"TotalItems":1,"Page":1,"PageSize":30,"Items":[{"ID":2,"FullName_Ar":"مدير الفرع","Type":2,"Brand_ID":29,"Branch_ID":25,"Shif_ID":1}]}}
 ```
 
-IDs/types/scope follow the portal's recipient rules. Type 4 employees select one permitted branch/shift manager. Managers can select multiple permitted recipients; each gets an independent conversation. Moving an employee changes these choices, while participation in existing conversations remains.
+IDs/types/scope follow the portal's recipient rules. Only types 1/2/3 may create correspondence or select recipients; type 4 employees may receive and reply within existing authorized conversations. Authorized creators can select multiple permitted recipients; each gets an independent conversation. Moving an employee changes these choices, while participation in existing conversations remains.
 
 ## 2. Thread list and counters
 
@@ -144,7 +144,7 @@ Example `data`:
 }
 ```
 
-Required feature fields: nonblank Title, PriorityID, unique RecipientIDs. Brief/Body/DueDate/RelatedThreadID nullable. Body may be empty only when files exist. RequiresCompletion defaults false, BrandID defaults 0. A due date must be in the future and belongs to a task. Type 4 cannot create tasks or specify a due date. The administrator must specify the selected BrandID.
+Required feature fields: nonblank Title, PriorityID, unique RecipientIDs. Brief/Body/DueDate/RelatedThreadID nullable. Body may be empty only when files exist. RequiresCompletion defaults false, BrandID defaults 0. A due date must be in the future and belongs to a task. Type 4 cannot create correspondence or tasks. The administrator must specify the selected BrandID.
 
 Response: `{"Success":true,"Data":{"ThreadIDs":[101,102],"Replayed":false}}`. One thread per recipient; if any recipient is invalid, the entire operation fails. Returned IDs do not imply order matching the supplied recipient array; fetch each thread to identify its receiver.
 
@@ -188,7 +188,7 @@ Response: `{ThreadID:101,MessageID:501,Replayed:false}`.
 }
 ```
 
-Only the creator can close. A task requires explicit true/false IsCompleted; ordinary correspondence stores null. Normal closure requires a reply from the other participant. A transfer-behavior reason is task-only, requires nonblank Explanation and an explicit outcome, and may be selected before the first reply. `CanClose` means the closure screen is available; individual reason rules still apply.
+Only the creator can close. A task requires explicit true/false IsCompleted; ordinary correspondence stores null. Every closure requires the latest message to be a reply from the other participant; a new creator message disables closure until the next recipient reply. A transfer-behavior reason is task-only, requires nonblank Explanation and an explicit outcome, and follows the same latest-recipient-reply condition. `CanClose` means the closure screen is available; individual reason rules still apply.
 
 ClosureReasonID comes from active options; Explanation is separate and limited to 1000 characters. Response `{ThreadID,Replayed}`. Closed threads and their files remain readable and reject further replies/closure.
 
@@ -198,7 +198,7 @@ Transfer workflow: close with a reason whose Behavior is `transfer`, then create
 
 `GET /notifications?employeeNumber=82004&page=1&pageSize=20&unreadOnly=false`
 
-Response `{TotalItems,UnreadNotifications,UnreadThreads,Page,PageSize,Items}`. TotalItems follows unreadOnly; counters cover all owned accessible notices/threads. Sort ID descending. Each item: `{ID,ThreadID,MessageID,SendDate,IsRead,Title}`. MessageID is nullable (closure notification).
+Response `{TotalItems,UnreadNotifications,UnreadThreads,Page,PageSize,Items}`. TotalItems follows unreadOnly; counters cover all owned accessible notices/threads. Sort ID descending. Each item: `{ID,ThreadID,MessageID,SendDate,IsRead,Title,EventType,ActorID}`. MessageID is nullable. EventType is created or closed. New correspondence notifies its recipient only; closure, including transfer closure, notifies both participants. Reply/read/archive events do not create notices, and unsupported historical notices are excluded from inboxes and counts.
 
 `POST /notifications/601/read`: JSON operation fields only. Response `{NotificationID,Replayed}`. Only the notification owner can acknowledge it. This changes no message read receipt. There is no FCM/APNs delivery in this change; use polling and the existing session/device flow.
 
@@ -243,3 +243,5 @@ IIS may reject an oversized request before the controller; this host-level respo
 6. Run `Test-MobileApi.ps1 -BuildDirectory <compiled API directory>`: an isolated SQL database, synthetic accounts, in-memory HTTPS Web API host, real Bearer authentication, controllers, transactions and files. Test databases and files are cleaned by the test runner. No test messages are sent to actual employees.
 
 The app's screens, actual device behavior, external HTTPS deployment and asset-host accessibility must be verified by the application/deployment team against its environment.
+
+Deploy 009_PortalFlow.sql then 010_NoticePolicy.sql using ApplyPortalFlow.ps1 (-Migration selects the script) alongside the rebuilt portal/API. Do not reapply older procedure overrides afterward. Test-PortalFlow.ps1 covers the current role/closure/notice rules in an isolated database.

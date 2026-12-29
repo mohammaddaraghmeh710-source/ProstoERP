@@ -1,7 +1,9 @@
 ﻿Partial Public Class HRProfile
+    Protected WithEvents employeePhoto As Global.System.Web.UI.WebControls.Image
     Protected WithEvents updHR As Global.System.Web.UI.UpdatePanel
     Protected WithEvents pnlHR As Global.System.Web.UI.WebControls.Panel
     Protected WithEvents litIdentity As Global.System.Web.UI.WebControls.Literal
+    Protected WithEvents lnkLearning As Global.System.Web.UI.WebControls.HyperLink
     Protected WithEvents lnkProfile As Global.System.Web.UI.WebControls.HyperLink
     Protected WithEvents btnRefresh As Global.System.Web.UI.WebControls.Button
     Protected WithEvents litMessage As Global.System.Web.UI.WebControls.Literal

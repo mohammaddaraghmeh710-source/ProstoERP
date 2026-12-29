@@ -29,13 +29,13 @@
                 </asp:Panel>
                 <div class="table-responsive">
                     <table id="ERPTable" class="ERP_ProstoTBL card-list-table table table-bordered dt-responsive nowrap">
-                        <thead><tr><th>الرقم</th><th>الاسم بالعربية</th><th>الاسم بالإنجليزية</th><th>الترتيب</th><th>الحالة</th><th>تاريخ الإنشاء</th><th>الإجراءات</th></tr></thead>
+                        <thead><tr><th>الاسم بالعربية</th><th>الاسم بالإنجليزية</th><th>الترتيب</th><th>الحالة</th><th>تاريخ الإنشاء</th><th>الإجراءات</th></tr></thead>
                         <tbody>
                             <asp:ListView ID="lstData" runat="server" OnItemCommand="lstData_ItemCommand">
                                 <LayoutTemplate><asp:PlaceHolder ID="ItemPlaceHolder" runat="server" /></LayoutTemplate>
                                 <ItemTemplate>
                                     <tr data-admin-name='<%#: CRM.SystemAdministrationUI.SearchName(Container.DataItem) %>' data-admin-id='<%#: Eval("ID") %>' data-admin-active='<%# CRM.SystemAdministrationUI.State(Container.DataItem) %>'>
-                                        <td data-title="الرقم"><%#: Eval("ID") %></td>
+
                                         <td data-title="الاسم بالعربية"><%#: Eval("Title_Ar") %></td>
                                         <td data-title="الاسم بالإنجليزية"><%#: Eval("Title_En") %></td>
                                         <td data-title="الترتيب"><%#: Eval("Item_Order") %></td>

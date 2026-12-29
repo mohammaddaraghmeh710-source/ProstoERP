@@ -32,6 +32,8 @@
                             <thead>
                                 <tr>
                                     <th>العلامة التجارية</th>
+                                    <th>المنطقة</th>
+                                    <th>نوع الفرع</th>
                                     <th>اسم الفرع بالعربية</th>
                                     <th>اسم الفرع بالانجليزية</th>
                                     <th>تاريخ الإنشاء</th>
@@ -49,6 +51,8 @@
                                     <ItemTemplate>
                                         <tr data-admin-name='<%#: CRM.SystemAdministrationUI.SearchName(Container.DataItem) %>' data-admin-id='<%#: Eval("ID") %>' data-admin-active='<%# CRM.SystemAdministrationUI.State(Container.DataItem) %>'>
                                               <td data-title="العلامة التجارية"><%#: Eval("BrandTitle_Ar") %></td>
+                                              <td data-title="المنطقة"><%#: Eval("RegionName") %></td>
+                                              <td data-title="نوع الفرع"><%#: Eval("BranchTypeName") %></td>
                                             <td data-title="اسم الفرع بالعربية"><%#: Eval("Title_Ar") %></td>
                                             <td data-title="اسم الفرع بالانجليزية"><%#: Eval("Title_En") %></td>
                                             <td data-title="تاريخ الإنشاء"><%#: Eval("AddedDate", "{0:yyyy/MM/dd HH:mm}") %></td>

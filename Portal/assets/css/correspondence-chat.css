@@ -1,4 +1,4 @@
-/* This page alone uses the Template workspace without master chrome. */
+﻿/* This page alone uses the Template workspace without master chrome. */
 html:is(.correspondence-fullscreen, .correspondence-editor) :is(#layout-navbar, #layout-menu, #template-customizer, .content-footer, .layout-overlay, .drag-target, .content-backdrop) { display: none !important; }
 html:is(.correspondence-fullscreen, .correspondence-editor) :is(.layout-wrapper, .layout-container, .layout-page, .content-wrapper) { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
 html:is(.correspondence-fullscreen, .correspondence-editor) #erp-main-content { padding: 0 !important; }
@@ -94,7 +94,7 @@ html:is(.correspondence-fullscreen, .correspondence-editor) .correspondence-page
 #correspondence-workspace [data-correspondence-file] { max-width: 100%; overflow-wrap: anywhere; }
 #correspondence-workspace a:has(> .correspondence-image) { display: block; }
 #correspondence-workspace #correspondence-compose { flex: 0 0 auto; border-top: 1px solid var(--erp-border); padding: .6rem .85rem; background: var(--erp-surface); }
-#correspondence-workspace #txtReply { resize: vertical; min-height: 2.5rem; max-height: 8rem; margin-bottom: .65rem !important; }
+#correspondence-workspace #txtReply { resize: none; min-height: 2.5rem; max-height: 8rem; margin-bottom: .65rem !important; }
 #correspondence-workspace .correspondence-compose-toolbar { display: flex !important; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
 #correspondence-workspace .correspondence-compose-toolbar #txtReply { flex: 1 1 8rem; min-width: 0; width: auto; margin-bottom: 0 !important; }
 #correspondence-workspace .correspondence-compose-toolbar #btnSend { flex: 0 0 auto; align-self: flex-end; }
@@ -181,3 +181,48 @@ html.correspondence-editor .correspondence-new-page .ajax__fileupload { max-widt
   html.correspondence-editor .correspondence-new-page > .correspondence-editor-card > .correspondence-editor-form { padding: 1rem; }
   html.correspondence-editor .correspondence-new-page > .alert { margin: 1rem 1rem 0; }
 }
+
+#correspondence-workspace .correspondence-thread.is-unread{background:var(--bs-warning-bg-subtle,#fff4df);border-inline-start:3px solid #ffab00}
+#correspondence-workspace .correspondence-thread.is-unread.is-active{background:#ffedc7}
+#correspondence-workspace .correspondence-header-meta{flex:1 0 100%;min-width:0;font-size:.75rem;line-height:1.6}
+#correspondence-workspace .correspondence-header-meta .badge{font-size:.7rem;padding:.3em .5em}
+#correspondence-workspace .correspondence-party{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .5rem;margin-top:.15rem}
+#correspondence-workspace .correspondence-header-meta .alert{padding:.4rem .6rem;margin:.25rem 0}
+
+/* Conversation and reply */
+#correspondence-workspace .correspondence-bubble {
+  padding: .75rem 1rem;
+  font-size: .95rem;
+  line-height: 1.85;
+  border: 1px solid var(--erp-border);
+}
+#correspondence-workspace .is-own .correspondence-bubble { border-color: transparent; }
+#correspondence-workspace .correspondence-author { line-height: 1.55; font-size: .825rem; }
+#correspondence-workspace .is-own .correspondence-author { color: var(--bs-primary-text-emphasis, var(--erp-text)); }
+#correspondence-workspace .correspondence-message-meta { font-size: .78rem; padding-inline: .2rem; }
+#correspondence-workspace .is-other .correspondence-message-meta { justify-content: flex-end; }
+#correspondence-workspace .reply-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .35rem;
+}
+#correspondence-workspace .reply-heading label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  font-size: .875rem;
+  cursor: text;
+}
+#correspondence-workspace #reply-count { white-space: nowrap; font-size: .75rem; }
+#correspondence-workspace #txtReply { line-height: 1.65; font-size: .95rem; text-align: start; }
+#correspondence-workspace #btnSend { min-height: 2.75rem; }
+#correspondence-workspace .correspondence-upload summary { width: fit-content; padding-block: .2rem; }
+@media (max-width: 575.98px) {
+  #correspondence-workspace .correspondence-bubble { padding: .55rem .7rem; }
+  #correspondence-workspace #txtReply { font-size: 1rem; max-height: 18dvh; }
+  #correspondence-workspace #btnSend { padding-inline: .7rem; }
+  #correspondence-workspace #correspondence-compose details[open] { max-height: 24dvh; }
+}
+#correspondence-workspace #txtReply:placeholder-shown { direction: rtl; text-align: right; }

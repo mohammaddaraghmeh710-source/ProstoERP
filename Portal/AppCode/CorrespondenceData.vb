@@ -11,12 +11,68 @@ Public Enum CorrespondenceStatus
     Closed = 3
 End Enum
 
+' All requests to the upload folder, including old links, must pass this check.
+Public NotInheritable Class CorrespondenceAttachmentHandler
+    Implements IHttpHandler, System.Web.SessionState.IReadOnlySessionState
+
+    Public ReadOnly Property IsReusable As Boolean Implements IHttpHandler.IsReusable
+        Get
+            Return False
+        End Get
+    End Property
+
+    Public Sub ProcessRequest(context As HttpContext) Implements IHttpHandler.ProcessRequest
+        Dim response = context.Response
+        response.Cache.SetCacheability(HttpCacheability.NoCache)
+        response.Cache.SetNoStore()
+        response.AddHeader("X-Content-Type-Options", "nosniff")
+        response.AddHeader("X-Frame-Options", "SAMEORIGIN")
+        response.TrySkipIisCustomErrors = True
+        response.StatusCode = 404
+        Dim request = context.Request
+        If request.HttpMethod <> "GET" AndAlso request.HttpMethod <> "HEAD" Then Return
+        Dim user = SessionManager.GetInstance.Users
+        If user Is Nothing Then Return
+        Dim name = Path.GetFileName(request.FilePath)
+        Dim fileId As Guid
+        If Not Guid.TryParse(Path.GetFileNameWithoutExtension(name), fileId) Then Return
+        Dim ext = Path.GetExtension(name).ToLowerInvariant()
+        Dim inline As Boolean
+        Select Case ext
+            Case ".png", ".jpg", ".jpeg", ".gif", ".pdf"
+                inline = True
+            Case ".doc", ".docx", ".xls", ".xlsx"
+                inline = False
+            Case Else
+                Return
+        End Select
+        Dim access = CorrespondenceData.Query("dbo.Correspondence_AttachmentAccess",
+            CorrespondenceData.P("@Actor", SqlDbType.Int, user.UserID),
+            CorrespondenceData.P("@FileName", SqlDbType.NVarChar, name, 255))
+        If access.Rows.Count = 0 Then Return
+        Dim file = New FileInfo(context.Server.MapPath("~/FileManager/Correspondence/" & name))
+        If Not file.Exists Then Return
+        response.StatusCode = 200
+        response.ContentType = MimeMapping.GetMimeMapping(name)
+        response.AddHeader("Content-Disposition", If(inline, "inline", "attachment") & "; filename=""" & name & """")
+        response.AddHeader("Content-Length", file.Length.ToString(System.Globalization.CultureInfo.InvariantCulture))
+        If request.HttpMethod = "GET" Then response.TransmitFile(file.FullName)
+    End Sub
+End Class
+
 Public NotInheritable Class CorrespondenceData
     Public Shared Function P(name As String, type As System.Data.SqlDbType, value As Object, Optional size As Integer = 0) As SqlParameter
         Return PortalSqlData.Parameter(name, type, value, size)
     End Function
     Public Shared Function Query(procedure As String, ParamArray parameters As SqlParameter()) As System.Data.DataTable
         Return PortalSqlData.Query(procedure, parameters)
+    End Function
+    Public Shared Function Flags(actor As Integer) As Integer
+        Const cacheKey As String = "Correspondence.Flags."
+        Dim key = cacheKey & actor.ToString()
+        Dim items = HttpContext.Current.Items
+        If items(key) Is Nothing Then items(key) = Query("dbo.Correspondence_MyFlags", P("@Actor", System.Data.SqlDbType.Int, actor)).Rows(0)("Flags")
+        Return CInt(items(key))
     End Function
     Public Shared Function ThreadQuery(procedure As String, actor As Integer, thread As Integer) As System.Data.DataTable
         Return Query(procedure, P("@Actor", System.Data.SqlDbType.Int, actor), P("@ThreadID", System.Data.SqlDbType.Int, thread))

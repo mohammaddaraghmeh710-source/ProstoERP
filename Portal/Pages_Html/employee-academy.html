@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="light-style" data-theme="theme-default" data-template="horizontal-menu-template">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الأكاديمية التعليمية | بوابة الموظف</title>
+<link rel="stylesheet" href="../assets/vendor/fonts/boxicons.css">
+<link rel="stylesheet" href="../assets/vendor/fonts/fontawesome.css">
+<link rel="stylesheet" href="../assets/vendor/css/rtl/core.css">
+<link rel="stylesheet" href="../assets/vendor/css/rtl/theme-default.css">
+<link rel="stylesheet" href="../assets/css/erp-theme.css">
+<link rel="stylesheet" href="../Modules/Employees/academy-demo.css?v=11">
+<style>
+
+body.erp-ui{background:#f4f6fa;color:#51647a;font-family:"ERP Almarai",Tahoma,sans-serif;line-height:1.7}
+*{min-width:0}button,a,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid #2265cb;outline-offset:3px}
+button{font:inherit;color:inherit;border:none;background:none;padding:0}
+a{text-decoration:none}h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.55!important;color:#30465f!important;font-weight:700!important}
+h1{font-size:1.56rem}h2{font-size:1.13rem}h3{font-size:1rem}
+.wrap{width:min(92%,1250px);margin-inline:auto}
+header{background:white;box-shadow:0 3px 12px #33475f10}
+.head,.navline,.line,.tools,.actions,.fact,.between{display:flex;align-items:center;gap:.75rem}
+.between,.head{justify-content:space-between}
+.head{min-height:64px}.head img{width:42px;height:42px;object-fit:contain}
+.navline{gap:2rem;overflow:auto;scrollbar-width:thin;min-height:58px}
+.navline>*{white-space:nowrap;flex:none;display:flex;align-items:center;gap:.5rem;padding:.92rem .15rem;border-bottom:3px solid transparent}
+.navline a{color:#3564c6;font-weight:bold;border-color:#5a8dee}
+.divider{border-top:1px solid #e5eaf1}
+.avatar,.square,.round{display:inline-grid;place-items:center;flex:none;background:#e7efff;color:#3769c7}
+.avatar,.round{width:40px;height:40px;border-radius:50%}
+.square{border-radius:.55rem;width:46px;height:46px;font-size:1.25rem}
+header details{position:relative}
+header summary{list-style:none;cursor:pointer}
+header .previewtools{margin:0;border:1px solid #e1e7f0;position:absolute;top:calc(100% + 8px);left:0;background:white;padding:.75rem;border-radius:.5rem;z-index:20;width:min(19rem,88vw);box-shadow:0 6px 18px #26446122}
+header .previewtools button{width:100%;text-align:start}
+
+@media(max-width:620px){.hide-sm,.head .avatar,.navline>span:not(:first-child){display:none}.head img{width:32px;height:32px}}
+</style>
+</head>
+<body class="erp-ui">
+<header>
+<div class="wrap head">
+ <div class="line"><img src="../assets/img/Prosto/Logo_Circle.png" alt="بروستو"><strong>بوابة الموظف <span class="hide-sm"> · بروستو</span></strong></div>
+ <div class="tools"><span class="hide-sm">أحمد خالد</span><span class="avatar">أ خ</span>
+ </div>
+</div>
+<div class="divider"><nav class="wrap navline" aria-label="بوابة الموظف">
+<span><i class="bx bx-home"></i>الصفحة الرئيسية</span>
+<a href="#academyDemo" aria-current="page"><i class="bx bx-book-reader"></i>الأكاديمية التعليمية</a>
+<span><i class="bx bx-calendar"></i>الإجازات والمغادرات</span>
+<span><i class="bx bx-envelope"></i>المراسلات</span>
+<span><i class="bx bx-news"></i>الأخبار</span>
+</nav></div>
+</header>
+<main class="wrap" id="academyDemo"></main>
+<script src="../Modules/Employees/academy-demo.js?v=8"></script>
+</body>
+</html>

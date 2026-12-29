@@ -3,6 +3,50 @@ Imports System.Data
 Imports System.Security.Cryptography
 Imports System.Web
 
+Public NotInheritable Class CustomerPortalScope
+    Implements IHttpModule
+
+    Private Shared ReadOnly SharedRoutes As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase) From {
+        "~/Login.aspx",
+        "~/Modules/Splash/view.js",
+        "~/Modules/Splash/splash.css",
+        "~/Modules/SystemGuides/Library.aspx",
+        "~/CircularNotifications.aspx",
+        "~/CircularReader.aspx",
+        "~/SupportAttachment.ashx",
+        "~/WebResource.axd",
+        "~/ScriptResource.axd"
+    }
+
+    Public Sub Init(app As HttpApplication) Implements IHttpModule.Init
+        AddHandler app.PostMapRequestHandler, AddressOf EnableReadOnlySession
+        AddHandler app.PostAcquireRequestState, AddressOf EnforceCustomerScope
+    End Sub
+
+    Private Shared Sub EnableReadOnlySession(sender As Object, e As EventArgs)
+        Dim context = DirectCast(sender, HttpApplication).Context
+        If context.Handler IsNot Nothing AndAlso Not TypeOf context.Handler Is SessionState.IRequiresSessionState AndAlso
+            Not TypeOf context.Handler Is SessionState.IReadOnlySessionState Then
+            context.SetSessionStateBehavior(SessionState.SessionStateBehavior.ReadOnly)
+        End If
+    End Sub
+
+    Private Shared Sub EnforceCustomerScope(sender As Object, e As EventArgs)
+        Dim app = DirectCast(sender, HttpApplication)
+        Dim context = app.Context
+        If context.Session Is Nothing OrElse CustomerPortalData.Current Is Nothing Then Return
+
+        Dim path = context.Request.AppRelativeCurrentExecutionFilePath
+        If path.Equals("~/Modules/Splash/Splash.ashx",StringComparison.OrdinalIgnoreCase) AndAlso context.Request.QueryString("op")="claim" Then Return
+        If path.StartsWith("~/CustomerPortal/", StringComparison.OrdinalIgnoreCase) OrElse SharedRoutes.Contains(path) Then Return
+
+        Throw New HttpException(403, "هذه الخدمة مخصصة للموظفين.")
+    End Sub
+
+    Public Sub Dispose() Implements IHttpModule.Dispose
+    End Sub
+End Class
+
 <Serializable>
 Public Class CustomerIdentity
     Public Property AccountID As Integer

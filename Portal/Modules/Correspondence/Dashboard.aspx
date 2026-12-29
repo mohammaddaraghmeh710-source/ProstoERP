@@ -11,6 +11,19 @@
   </div>
   <asp:Literal ID="litMessage" runat="server" />
   <asp:Literal ID="litMetrics" runat="server" />
+  <asp:Panel runat="server" ID="archivePanel" CssClass="card mb-3" Visible="false">
+   <div class="card-body">
+    <h2 class="h6 mb-1"><i class="fa-solid fa-box-archive me-1 text-warning" aria-hidden="true"></i>الأرشفة الإدارية</h2>
+    <p class="small text-muted">تظهر هنا المراسلات المفتوحة التي تعطّل حساب منشئها. بعد الأرشفة تبقى الرسائل والمرفقات للقراءة فقط دون تحديد نتيجة الإنجاز.</p>
+    <div class="row g-3 align-items-end">
+     <div class="col-12 col-lg-5"><asp:Label runat="server" AssociatedControlID="archiveThread" CssClass="form-label" Text="المراسلة" />
+      <asp:DropDownList ID="archiveThread" runat="server" CssClass="form-select" /></div>
+     <div class="col-12 col-lg"><asp:Label runat="server" AssociatedControlID="archiveReason" CssClass="form-label" Text="سبب الأرشفة (مطلوب)" />
+      <asp:TextBox ID="archiveReason" runat="server" CssClass="form-control" MaxLength="1000" /></div>
+     <div class="col-12 col-lg-auto"><asp:Button runat="server" ID="archiveSubmit" CssClass="btn btn-outline-danger" Text="أرشفة المراسلة" OnClick="ArchiveSelected" OnClientClick="if (!confirm('هل تريد أرشفة المراسلة المحددة وجعلها للقراءة فقط؟')) return false;" /></div>
+    </div>
+   </div>
+  </asp:Panel>
   <div class="row g-3 mb-3" aria-label="إدارة المراسلات"><asp:Repeater ID="rptLinks" runat="server"><ItemTemplate>
    <div class="col-12 col-md-4"><section class="card h-100"><div class="card-body type-flex align-items-center gap-3 p-3">
     <span class="avatar flex-shrink-0"><span class='<%# "avatar-initial rounded bg-label-" & Eval("Color") %>'><i class='<%# "fa-solid " & Eval("Icon") %>' aria-hidden="true"></i></span></span>

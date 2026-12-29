@@ -9,6 +9,7 @@ Public Class CircularsAdminAjax
  Protected Overrides Sub OnLoad(e As EventArgs)
   MyBase.OnLoad(e)
   Response.ContentType="application/json; charset=utf-8" : Response.Cache.SetNoStore() : Response.AddHeader("X-Content-Type-Options","nosniff")
+  Dim staged As New List(Of String)
   Try
    If SessionManager.GetInstance.Users Is Nothing Then Throw New HttpException(401,"سجّل الدخول مجددًا.")
    If Request.HttpMethod<>"POST" Then Throw New HttpException(405,"استخدم POST.")
@@ -21,6 +22,18 @@ Public Class CircularsAdminAjax
    Dim data=serializer.Deserialize(Of Collections.Generic.Dictionary(Of String,Object))(raw), action=Request.QueryString("action"), result As Object=Nothing
    Dim id=If(data.ContainsKey("id"),ContentManagementData.Number(data,"id"),0)
    Select Case action
+    Case "versions"
+     Dim ds=CircularsData.Query("dbo.Circular_VersionHistory",CircularsData.P("@Actor",SqlDbType.Int,actor),CircularsData.P("@ID",SqlDbType.Int,id))
+     result=New With {.currentVersion=CInt(ds.Tables(0).Rows(0)("CurrentVersion")),.rows=Rows(ds.Tables(1))}
+    Case "versionLogs"
+     Dim ds=CircularsData.Query("dbo.Circular_VersionLogs",CircularsData.P("@Actor",SqlDbType.Int,actor),CircularsData.P("@ID",SqlDbType.Int,id),
+      CircularsData.P("@Version",SqlDbType.Int,ContentManagementData.Number(data,"version",1)),CircularsData.P("@Page",SqlDbType.Int,ContentManagementData.Number(data,"page",1)))
+     result=New With {.total=CInt(ds.Tables(0).Rows(0)("Total")),.rows=Rows(ds.Tables(1))}
+    Case "restore"
+     Dim ds=CircularsData.Query("dbo.Circular_RestoreVersion",CircularsData.P("@Actor",SqlDbType.Int,actor),CircularsData.P("@ID",SqlDbType.Int,id),
+      CircularsData.P("@ExpectedVersion",SqlDbType.Int,ContentManagementData.Number(data,"version",1)),CircularsData.P("@FromVersion",SqlDbType.Int,ContentManagementData.Number(data,"fromVersion",1)))
+     result=New With {.id=CInt(ds.Tables(0).Rows(0)("ID")),.version=CInt(ds.Tables(0).Rows(0)("Version"))}
+     Dispatch()
     Case "list","editor","logs"
      Dim page=If(data.ContainsKey("page"),ContentManagementData.Number(data,"page",1),1)
      Dim ds=CircularsData.Query("dbo.Circular_AdminData",CircularsData.P("@Actor",SqlDbType.Int,actor),CircularsData.P("@Mode",SqlDbType.VarChar,action,10),CircularsData.P("@ID",SqlDbType.Int,id),CircularsData.P("@Page",SqlDbType.Int,page))
@@ -32,6 +45,10 @@ Public Class CircularsAdminAjax
      Else
       result=New With {.total=CInt(ds.Tables(0).Rows(0)("Total")),.rows=Rows(ds.Tables(1))}
      End If
+    Case "archive","unarchive"
+     Dim ds=CircularsData.Query("dbo.Circular_SetArchive",CircularsData.P("@Actor",SqlDbType.Int,actor),CircularsData.P("@ID",SqlDbType.Int,id),
+      CircularsData.P("@ExpectedVersion",SqlDbType.Int,ContentManagementData.Number(data,"version",1)),CircularsData.P("@Archive",SqlDbType.Bit,action="archive"))
+     result=New With {.id=CInt(ds.Tables(0).Rows(0)("ID"))}
     Case "toggle"
      Dim enabled=Flag(data,"enabled")
      Dim ds=CircularsData.Query("dbo.Circular_AdminToggle",CircularsData.P("@Actor",SqlDbType.Int,actor),CircularsData.P("@ID",SqlDbType.Int,id),CircularsData.P("@ExpectedVersion",SqlDbType.Int,ContentManagementData.Number(data,"version",1)),CircularsData.P("@Enabled",SqlDbType.Bit,enabled))
@@ -45,7 +62,7 @@ Public Class CircularsAdminAjax
       startUtc=InformationPagesData.ParseDate(ContentManagementData.Text(data,"start",20,True)) : endUtc=InformationPagesData.ParseDate(ContentManagementData.Text(data,"end",20,True))
      End If
      Dim targets As New XElement("targets")
-     For Each kind In {"role","branch","department","shift","customer","customerType"}
+     For Each kind In {"role","branch","department","shift","employee","customer","customerType"}
       For Each part In ContentManagementData.Text(data,kind,20000).Split(","c).Where(Function(x) Not String.IsNullOrWhiteSpace(x)).Distinct()
        Dim target As Integer
        If Not Integer.TryParse(part,target) OrElse target<=0 Then Throw New ArgumentException("اختيار غير صحيح.")
@@ -59,9 +76,21 @@ Public Class CircularsAdminAjax
      ElseIf id=0 Then
       Throw New ArgumentException("أرفق ملف PDF للتعميم.")
      End If
+     Dim filePath As String = Nothing, fileSize As Object = Nothing, hash As Byte() = Nothing
+     If bytes IsNot Nothing Then
+      filePath = FileManagerStorage.CreatePath(FileManagerStorage.Circulars, ".pdf")
+      fileSize = bytes.Length
+      Using sha = System.Security.Cryptography.SHA256.Create()
+       hash = sha.ComputeHash(bytes)
+      End Using
+      Using source As New IO.MemoryStream(bytes, False)
+       FileManagerStorage.Save(FileManagerStorage.Circulars, filePath, source, staged)
+      End Using
+     End If
      Dim ds=CircularsData.Query("dbo.Circular_AdminSave",CircularsData.P("@Actor",SqlDbType.Int,actor),CircularsData.P("@ID",SqlDbType.Int,id),CircularsData.P("@ExpectedVersion",SqlDbType.Int,ContentManagementData.Number(data,"version")),CircularsData.P("@BrandID",SqlDbType.Int,ContentManagementData.Number(data,"brand",1)),
       CircularsData.P("@Title",SqlDbType.NVarChar,ContentManagementData.Text(data,"titleAr",250,True),250),CircularsData.P("@Title_EN",SqlDbType.NVarChar,ContentManagementData.Text(data,"titleEn",250,True),250),CircularsData.P("@Summary",SqlDbType.NVarChar,ContentManagementData.Text(data,"summaryAr",2000,True),2000),CircularsData.P("@Summary_EN",SqlDbType.NVarChar,ContentManagementData.Text(data,"summaryEn",2000,True),2000),
-      CircularsData.P("@CircularDate",SqlDbType.Date,dateValue),CircularsData.P("@HasPeriod",SqlDbType.Bit,period),CircularsData.P("@StartUtc",SqlDbType.DateTime2,startUtc),CircularsData.P("@EndUtc",SqlDbType.DateTime2,endUtc),CircularsData.P("@IsEnabled",SqlDbType.Bit,enabled),CircularsData.P("@AllowDownload",SqlDbType.Bit,download),CircularsData.P("@Audience",SqlDbType.VarChar,ContentManagementData.Text(data,"audience",16,True),16),CircularsData.P("@Targets",SqlDbType.Xml,targets.ToString()),CircularsData.P("@FileName",SqlDbType.NVarChar,filename,250),CircularsData.P("@FileBytes",SqlDbType.VarBinary,bytes,-1))
+      CircularsData.P("@CircularDate",SqlDbType.Date,dateValue),CircularsData.P("@HasPeriod",SqlDbType.Bit,period),CircularsData.P("@StartUtc",SqlDbType.DateTime2,startUtc),CircularsData.P("@EndUtc",SqlDbType.DateTime2,endUtc),CircularsData.P("@IsEnabled",SqlDbType.Bit,enabled),CircularsData.P("@AllowDownload",SqlDbType.Bit,download),CircularsData.P("@Audience",SqlDbType.VarChar,ContentManagementData.Text(data,"audience",16,True),16),CircularsData.P("@Targets",SqlDbType.Xml,targets.ToString()),CircularsData.P("@FileName",SqlDbType.NVarChar,filename,250),CircularsData.P("@FilePath",SqlDbType.NVarChar,filePath,260),CircularsData.P("@FileSizeBytes",SqlDbType.Int,fileSize),CircularsData.P("@FileContentHash",SqlDbType.Binary,hash,32))
+     staged.Clear()
      result=New With {.id=CInt(ds.Tables(0).Rows(0)("ID")),.version=CInt(ds.Tables(0).Rows(0)("Version"))}
      Dispatch()
     Case Else
@@ -69,8 +98,9 @@ Public Class CircularsAdminAjax
    End Select
    Response.Write(serializer.Serialize(result))
   Catch ex As Exception
+   FileManagerStorage.RemoveUncommitted(staged)
    Dim http=TryCast(ex,HttpException),sql=TryCast(ex,System.Data.SqlClient.SqlException)
-   Response.StatusCode=If(http IsNot Nothing,http.GetHttpCode(),If(TypeOf ex Is ArgumentException,422,If(sql IsNot Nothing AndAlso sql.Number=51809,409,If(sql IsNot Nothing AndAlso sql.Number=51801,403,If(sql IsNot Nothing AndAlso sql.Number=51804,404,If(sql IsNot Nothing AndAlso sql.Number=51800,422,500))))))
+   Response.StatusCode=If(http IsNot Nothing,http.GetHttpCode(),If(TypeOf ex Is ArgumentException,422,If(sql IsNot Nothing AndAlso sql.Number=51809,409,If(sql IsNot Nothing AndAlso sql.Number=51801,403,If(sql IsNot Nothing AndAlso {51804,51810}.Contains(sql.Number),404,If(sql IsNot Nothing AndAlso sql.Number=51800,422,500))))))
    Response.TrySkipIisCustomErrors=True
    Response.Write((New JavaScriptSerializer()).Serialize(New With {.message=If(http IsNot Nothing,http.Message,CircularsData.ErrorText(ex))}))
   End Try

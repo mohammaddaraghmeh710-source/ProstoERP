@@ -1,0 +1,21 @@
+﻿#academy [hidden]{display:none!important}
+#academy :is(td,.alert,.btn,.type-stat-card){white-space:normal;overflow-wrap:anywhere}
+#academy .offcanvas-body{min-height:0;overflow-y:auto}
+#academy .type-stat-count{font-size:1.5rem;font-weight:600}
+#academy .type-row-actions{gap:.25rem}
+#academy .type-row-actions .btn-icon{width:2.5rem;height:2.5rem}
+#academy #stats .type-stat-icon{font-size:1.35rem}
+@media(max-width:768px){
+ body:has(#academy) #template-customizer,#academy .type-stat-icon,#academy .type-page-header nav{display:none!important}
+ #academy #stats .card-body{padding:.75rem;font-size:.82rem}
+ #academy #ERPTable tbody td[data-title]{display:flex!important;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:.75rem;gap:.4rem}
+ #academy #ERPTable tbody td[data-title]::before{position:static;transform:none;white-space:normal;width:auto}
+ #academy #ERPTable td small{flex:1 1 100%;text-align:end}
+ #academy .pagination,#academy .type-toolbar-actions{flex-wrap:wrap}
+ #academy #stats{--bs-gutter-x:.5rem}
+}
+
+#academy.branch-types .type-filters{margin:0;padding:1.25rem .75rem;row-gap:1rem}
+#academy.branch-types .type-filters>div{margin-top:0}
+#academy.branch-types #ERPTable_wrapper :is(.dataTables_filter,.dt-search){display:none}
+#academy.branch-types #typeBrands{max-height:14rem;overflow-y:auto}

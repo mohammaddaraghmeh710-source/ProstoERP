@@ -41,7 +41,13 @@ Public Class ManageJobTitle_Items_types
             Dim userId = SessionManager.GetInstance.Users.UserID
 
             Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
-                db.Update_JobTitle_Items_Types_IsDeleted_ByID(id, True, userId)
+                Using changes As New AdminRecords(Me,db)
+                    If Not changes.CanDelete(ID) Then Return
+                    db.Update_JobTitle_Items_Types_IsDeleted_ByID(id, True, userId)
+                    changes.Record(ID,"delete")
+                    changes.Commit()
+                    ScriptManager.RegisterStartupScript(Me,Me.GetType(),"deleted","SystemAdministration.notice('تم حذف السجل بنجاح.');",True)
+                End Using
             End Using
 
             BindData()

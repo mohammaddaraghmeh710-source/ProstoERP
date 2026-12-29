@@ -254,6 +254,7 @@ Partial Public Class AddUsers
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
+    Protected WithEvents careerData As Global.System.Web.UI.WebControls.HiddenField
     Protected WithEvents ddlBrand As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
@@ -435,4 +436,5 @@ Partial Public Class AddUsers
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents LBLPOP As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents cbIsHR As Global.System.Web.UI.WebControls.CheckBox
 End Class

@@ -4,6 +4,7 @@ Imports System.Linq
 
 Public Class Edit_HR_Leaves_Types
     Inherits HRTypePageBase
+    Protected policyEditor As HRPolicyFields
 
     Private ReadOnly Property ItemID As Integer
         Get
@@ -29,8 +30,13 @@ Public Class Edit_HR_Leaves_Types
                     txtCoreID.Text = row.Core_ID.ToString(CultureInfo.InvariantCulture)
                     txtNameAR.Text = row.Name_AR
                     txtNameEn.Text = row.Name_En
-                    txtMaxValue.Text = row.Max_Value.ToString(CultureInfo.InvariantCulture)
+                    txtMaxValue.Text = If(row.Max_Value.HasValue, row.Max_Value.Value.ToString(CultureInfo.InvariantCulture), "")
+                    txtOrder.Text = row.Sort_Order.ToString(CultureInfo.InvariantCulture)
                     chkIsActive.Checked = row.Is_Active
+                    Dim policy = HRRequestData.TypePolicies("leave", id)
+                    policyEditor.Populate(False, policy)
+                    chkAllowPast.SelectedValue = If(CBool(policy("AllowPastDate")), "1", "0")
+                    chkAllowInsufficient.SelectedValue = If(CBool(policy("AllowInsufficientBalance")), "1", "0")
                 End Using
             Catch ex As SqlException
                 ShowDatabaseError(litMessage, ex)
@@ -42,16 +48,27 @@ Public Class Edit_HR_Leaves_Types
     Protected Sub btnSave_Click(sender As Object, e As EventArgs)
         litMessage.Text = ""
         Dim coreID As Integer
-        Dim maxValue As Decimal
+        Dim maxValue As Decimal?
         If Not ReadValues(txtCoreID, txtNameAR, txtNameEn, txtMaxValue, True, litMessage, coreID, maxValue) Then Return
+        Dim sortOrder As Integer
+        If Not ReadOrder(txtOrder, litMessage, sortOrder) Then Return
         Try
             Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext()
-                Dim result = db.Update_HR_Leaves_Types_ByID(ItemID, coreID, txtNameAR.Text, txtNameEn.Text, maxValue, chkIsActive.Checked, SessionManager.GetInstance.Users.UserID).FirstOrDefault()
+                db.Connection.Open()
+                Using tx = DirectCast(db.Connection, SqlConnection).BeginTransaction()
+                    db.Transaction = tx
+                Dim result = db.Update_HR_Leaves_Types_ByID(ItemID, coreID, txtNameAR.Text, txtNameEn.Text, maxValue, chkIsActive.Checked, SessionManager.GetInstance.Users.UserID, sortOrder).FirstOrDefault()
                 If result Is Nothing OrElse result.AffectedRows <> 1 Then
                     ShowMessage(litMessage, "العنصر غير موجود أو تم حذفه. ارجع إلى صفحة الإدارة.")
                     Return
                 End If
+                HRRequestData.SavePolicies(DirectCast(db.Connection, SqlConnection), tx, SessionManager.GetInstance.Users.UserID, "leave", ItemID, chkAllowPast.SelectedValue = "1", chkAllowInsufficient.SelectedValue = "1", policyEditor, chkIsActive.Checked)
+                tx.Commit()
+                End Using
             End Using
+        Catch ex As ArgumentException
+            ShowMessage(litMessage, ex.Message)
+            Return
         Catch ex As SqlException
             ShowDatabaseError(litMessage, ex)
             Return

@@ -6,9 +6,10 @@ Imports System.Linq
 
 Public NotInheritable Class NewsData
     Public Shared Function CleanDetails(value As String) As String
-        Dim text = System.Web.HttpUtility.HtmlDecode(System.Text.RegularExpressions.Regex.Replace(If(value, ""), "<[^>]*>", ""))
-        If String.IsNullOrWhiteSpace(text) Then Return ""
-        Return InformationPagesData.CleanHtml(value)
+        Return InformationPagesData.CleanGuideHtml(value)
+    End Function
+    Public Shared Function EmployeeItems(Optional id As Integer? = Nothing) As DataTable
+        Return PortalSqlData.Query("dbo.EmployeePortal_News",PortalSqlData.Parameter("@Actor",SqlDbType.Int,SessionManager.GetInstance.Users.UserID),PortalSqlData.Parameter("@ID",SqlDbType.Int,id))
     End Function
     Public Shared Function CustomerItems(Optional id As Integer? = Nothing) As DataTable
         Return CustomerPortalData.CustomerQuery("dbo.Customer_News", CustomerPortalData.P("@ID", SqlDbType.Int, id))

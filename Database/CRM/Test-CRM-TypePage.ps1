@@ -1,6 +1,5 @@
-﻿param([switch]$IncludeManagement,[switch]$DatabaseOnly,[switch]$AccessOnly,[switch]$GuideOnly,[switch]$KeepDatabase,[switch]$MultiBrandOnly)
+param([switch]$IncludeManagement,[switch]$DatabaseOnly,[switch]$KeepDatabase,[switch]$MultiBrandOnly)
 $ErrorActionPreference='Stop'
-if(($AccessOnly -or $GuideOnly) -and -not $IncludeManagement){throw 'AccessOnly/GuideOnly require IncludeManagement.'}
 Add-Type -AssemblyName System.Web
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
 $portal=Join-Path $root 'ERP_Prosto/Portal'
@@ -80,7 +79,6 @@ SET IDENTITY_INSERT UsersMembers ON;INSERT UsersMembers(ID,FullName_Ar,UserName,
   foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot '010_CRM_Inline_Logos.sql')),'(?im)^\s*GO\s*$')){if($batch.Trim()){[void](Q $test.ConnectionString $batch)}}
   foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot '011_CRM_ContactTitles_Activity.sql')),'(?im)^\s*GO\s*$')){if($batch.Trim()){[void](Q $test.ConnectionString $batch)}}
   foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot '012_CRM_FileLogos.sql')),'(?im)^\s*GO\s*$')){if($batch.Trim()){[void](Q $test.ConnectionString $batch)}}
-  foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot '013_CRM_WorkGuide.sql')),'(?im)^\s*GO\s*$')){if($batch.Trim()){[void](Q $test.ConnectionString $batch)}}
   $customerSql=[IO.File]::ReadAllText((Join-Path $PSScriptRoot '../CustomerPortal/001_Accounts.sql'))
   [void](Q $test.ConnectionString ([regex]::Match($customerSql,'(?s) CREATE TABLE dbo.Customer_Logins.*?(?= CREATE TABLE dbo.Customer_Portal_Activity)').Value))
   [void](Q $test.ConnectionString ([regex]::Match($customerSql,'(?s) CREATE TABLE dbo.Customer_Portal_Activity.*?(?= CREATE TABLE dbo.Customer_Portal_Feedback)').Value))
@@ -88,26 +86,19 @@ SET IDENTITY_INSERT UsersMembers ON;INSERT UsersMembers(ID,FullName_Ar,UserName,
   foreach($batch in [regex]::Split($customerSql,'(?im)^\s*GO\s*$')){if($batch -match 'CREATE OR ALTER PROCEDURE dbo.Customer_AdminData\b'){[void](Q $test.ConnectionString $batch)}}
   foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot '../CustomerPortal/007_SelfService.sql')),'(?im)^\s*GO\s*$')){if($batch.Trim()){[void](Q $test.ConnectionString $batch)}}
  }
- if($IncludeManagement){foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot '014_CRM_WorkGuide_Access.sql')),'(?im)^\s*GO\s*$')){if($batch.Trim()){[void](Q $test.ConnectionString $batch)}}}
  if($IncludeManagement){
   [void](Q $test.ConnectionString "SET IDENTITY_INSERT Brands ON;INSERT Brands(ID,Title_Ar,IsActive,IsDeleted) VALUES(1,N'علامة أولى',1,0),(2,N'علامة ثانية',1,0);SET IDENTITY_INSERT Brands OFF;")
-  foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot '015_CRM_WorkGuide_Brands.sql')),'(?im)^\s*GO\s*$')){if($batch.Trim()){[void](Q $test.ConnectionString $batch)}}
  }
- if($IncludeManagement){foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot '016_CRM_WorkGuide_Content.sql')),'(?im)^\s*GO\s*$')){if($batch.Trim()){[void](Q $test.ConnectionString $batch)}}}
  for($i=1;$i -le 13;$i++){[void](Q $test.ConnectionString 'EXEC CRM_Save_Account_Types @Actor_ID=1,@Data=@x' @{'@x'="<row><Name_AR>نوع اختبار $i</Name_AR><Name_EN>Type $i</Name_EN><Notes>بيانات تجريبية</Notes><Is_Active>$($i%2)</Is_Active></row>"})}
  if($IncludeManagement){foreach($file in @('017_CRM_Suppliers.sql','018_CRM_Supplier_Tools.sql','019_CRM_Retire_Suppliers.sql')){foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot $file)),'(?im)^\s*GO\s*$')){if($batch.Trim()){[void](Q $test.ConnectionString $batch)}}}}
  if($MultiBrandOnly){
   if(-not $IncludeManagement){throw 'MultiBrandOnly requires IncludeManagement.'}
-  foreach($file in @('020_CRM_Account_Organization.sql','021_CRM_MultiBrand_WorkGuide.sql')){foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot $file)),'(?im)^\s*GO\s*$')){if($batch.Trim()){[void](Q $test.ConnectionString $batch)}}}
+  foreach($file in @('020_CRM_Account_Organization.sql')){foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot $file)),'(?im)^\s*GO\s*$')){if($batch.Trim()){[void](Q $test.ConnectionString $batch)}}}
   $result=Q $test.ConnectionString ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Tests-AccountOrganization.sql')));$result|Format-Table -AutoSize
-  $result=Q $test.ConnectionString ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Tests-MultiBrand-WorkGuide.sql')));$result|Format-Table -AutoSize
  }
  $typeExtra=[int][bool]$IncludeManagement
- if($IncludeManagement -and -not $MultiBrandOnly){$guideSqlTests=Q $test.ConnectionString ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Tests-WorkGuide.sql')));$guideSqlTests|Format-Table -AutoSize}
- if($IncludeManagement -and -not $MultiBrandOnly){$accessSqlTests=Q $test.ConnectionString ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Tests-WorkGuideAccess.sql')));$accessSqlTests|Format-Table -AutoSize}
- if($IncludeManagement -and -not $MultiBrandOnly){$brandSqlTests=Q $test.ConnectionString ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Tests-WorkGuideBrands.sql')));$brandSqlTests|Format-Table -AutoSize}
- if($IncludeManagement -and -not $MultiBrandOnly){foreach($file in @('020_CRM_Account_Organization.sql','021_CRM_MultiBrand_WorkGuide.sql')){foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot $file)),'(?im)^\s*GO\s*$')){if($batch.Trim()){[void](Q $test.ConnectionString $batch)}}}}
- if($DatabaseOnly){if(-not $IncludeManagement){throw 'DatabaseOnly requires IncludeManagement.'};'PASS isolated CRM work-guide database checks.';return}
+ if($IncludeManagement -and -not $MultiBrandOnly){foreach($file in @('020_CRM_Account_Organization.sql')){foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot $file)),'(?im)^\s*GO\s*$')){if($batch.Trim()){[void](Q $test.ConnectionString $batch)}}}}
+ if($DatabaseOnly){if(-not $IncludeManagement){throw 'DatabaseOnly requires IncludeManagement.'};'PASS isolated CRM database checks.';return}
  [void][IO.Directory]::CreateDirectory((Join-Path $stage 'bin'));[void][IO.Directory]::CreateDirectory((Join-Path $stage 'Modules/CRM_Account_Types'));[void][IO.Directory]::CreateDirectory($output)
  Copy-Item -Path (Join-Path $portal 'bin/*.dll') -Destination (Join-Path $stage 'bin') -Force
  Copy-Item -LiteralPath (Join-Path $portal 'Site.Master') -Destination $stage
@@ -116,11 +107,10 @@ SET IDENTITY_INSERT UsersMembers ON;INSERT UsersMembers(ID,FullName_Ar,UserName,
  if($IncludeManagement){
   Copy-Item -LiteralPath (Join-Path $portal 'Customer.Master') -Destination $stage
   $customerDirectory=Join-Path $stage 'CustomerPortal';[void][IO.Directory]::CreateDirectory($customerDirectory)
-  foreach($file in @('WorkGuide.aspx','WorkGuideDetail.aspx','WorkGuideFile.aspx')){Copy-Item -LiteralPath (Join-Path $portal ('CustomerPortal/'+$file)) -Destination $customerDirectory}
  }
 
  Copy-Item -LiteralPath (Join-Path $portal 'Modules/CRM_Account_Types/ManageCRMAccountTypes.aspx') -Destination (Join-Path $stage 'Modules/CRM_Account_Types')
- if($IncludeManagement){foreach($entity in @('Accounts','Contacts','Contract_Types','Payment_Methods','WorkGuide')){$directory=Join-Path $stage ('Modules/CRM_'+$entity);[void][IO.Directory]::CreateDirectory($directory);Copy-Item -LiteralPath (Join-Path $portal ('Modules/CRM_'+$entity+'/ManageCRM'+$entity.Replace('_','')+'.aspx')) -Destination $directory}}
+ if($IncludeManagement){foreach($entity in @('Accounts','Contacts','Contract_Types','Payment_Methods')){$directory=Join-Path $stage ('Modules/CRM_'+$entity);[void][IO.Directory]::CreateDirectory($directory);Copy-Item -LiteralPath (Join-Path $portal ('Modules/CRM_'+$entity+'/ManageCRM'+$entity.Replace('_','')+'.aspx')) -Destination $directory}}
  if($IncludeManagement){Copy-Item -LiteralPath (Join-Path $portal 'Modules/CRM_Accounts/Logo.aspx') -Destination (Join-Path $stage 'Modules/CRM_Accounts')}
  $assemblyPath=Join-Path $stage 'bin/CRMTypePageHost.dll'
  Add-Type -TypeDefinition @'
@@ -187,15 +177,10 @@ public class CRMTypeTestIdentity : IHttpModule {
  if($null -eq $modules){$modules=$config.CreateElement('httpModules');[void]$web.AppendChild($modules)}
  $module=$config.CreateElement('add');$module.SetAttribute('name','CRMTypeTestIdentity');$module.SetAttribute('type','CRMTypeTestIdentity, CRMTypePageHost');[void]$modules.AppendChild($module)
 
- if($IncludeManagement){
-  $converter=Join-Path $portal 'App_Data/Tools/LibreOffice/program/soffice.exe'
-  if(Test-Path -LiteralPath $converter){$setting=$config.CreateElement('add');$setting.SetAttribute('key','CRMWorkGuide.ConverterPath');$setting.SetAttribute('value',$converter);[void]$config.configuration.appSettings.AppendChild($setting)}
- }
  $config.Save((Join-Path $stage 'Web.config'))
  $hostType=[Reflection.Assembly]::LoadFrom($assemblyPath).GetType('CRMTypePageHost')
  $hostObject=[Web.Hosting.ApplicationHost]::CreateApplicationHost($hostType,'/',$stage)
  if($MultiBrandOnly){. (Join-Path $PSScriptRoot 'Test-CRM-MultiBrandFlows.ps1')}else{
- if(-not $AccessOnly -and -not $GuideOnly){
  $html=$hostObject.Request($target,$null);CheckHtml $html;Assert ((CountRows $html) -eq (13+$typeExtra)) 'Initial records missing.'
  CheckCounts $html (13+$typeExtra) (7+$typeExtra) 6
  Assert ($html -notmatch 'return confirm\(' -and $html -match '/assets/js/crm-list.js' -and $html -match 'id="pnlSearch"') 'Search/modal markup regression.'
@@ -257,7 +242,7 @@ public class CRMTypeTestIdentity : IHttpModule {
  Assert ($html -match 'مدير النظام فقط' -and $html -notmatch 'id="typeEditor"') 'Nonadministrator reached type editor.'
  'PASS counts independent of filters, count refresh, duplicate/stale protection, retained input, activate/deactivate, modal confirmation/stale/replay rejection and administrator authorization.'
  if($IncludeManagement){. (Join-Path $PSScriptRoot 'Test-CRM-ManagementFlows.ps1')}
- if($IncludeManagement){. (Join-Path $PSScriptRoot 'Test-CRM-CatalogFlows.ps1');. (Join-Path $PSScriptRoot 'Test-CRM-WorkGuideFlows.ps1')}
+ if($IncludeManagement){. (Join-Path $PSScriptRoot 'Test-CRM-CatalogFlows.ps1')}
  if($IncludeManagement){
   $logDirectory=Join-Path $stage 'Modules/CRM_Activity_Logs';[void][IO.Directory]::CreateDirectory($logDirectory)
   Copy-Item -LiteralPath (Join-Path $portal 'Modules/CRM_Activity_Logs/ManageCRMActivityLogs.aspx') -Destination $logDirectory
@@ -277,9 +262,6 @@ public class CRMTypeTestIdentity : IHttpModule {
   . (Join-Path $PSScriptRoot 'Test-CRM-ActivityFlows.ps1')
  }
 
- }
- if($GuideOnly){. (Join-Path $PSScriptRoot 'Test-CRM-WorkGuideFlows.ps1')}
- if($IncludeManagement){. (Join-Path $PSScriptRoot 'Test-CRM-WorkGuideAccessFlows.ps1');. (Join-Path $PSScriptRoot 'Test-CRM-WorkGuideBrandFlows.ps1');. (Join-Path $PSScriptRoot 'Test-CRM-WorkGuideContentFlows.ps1')}
  }
  'All UI test writes were limited to the isolated database.'
  $completed=$true

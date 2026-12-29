@@ -9,7 +9,7 @@ try {
  Backup-CrmLogoDatabase $cn
  $tx=$cn.BeginTransaction()
  try {
-  foreach($file in @('007_Audience_Schema.sql','008_Audience_Procedures.sql')){
+  foreach($file in @('007_Audience_Schema.sql','008_Audience_Procedures.sql','009_Unlimited_Details.sql')){
    foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot $file)),'(?im)^\s*GO\s*$')){
     if(-not $batch.Trim()){continue}
     $cmd=$cn.CreateCommand();$cmd.Transaction=$tx;$cmd.CommandText=$batch

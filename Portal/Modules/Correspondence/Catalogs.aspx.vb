@@ -43,7 +43,7 @@ Public Class CorrespondenceCatalogs
             ERPTable.HeaderRow.Cells(4).Attributes("data-orderable") = "false"
         End If
         Dim total = table.Rows.Count, active = table.AsEnumerable().Count(Function(r) CBool(r("IsActive")))
-        litMetrics.Text = "<div class=""row row-cols-1 row-cols-sm-3 g-3 mb-3"" data-catalog-total=""" & total.ToString() & """>" & FeedbackPresentation.Metric("إجمالي العناصر", total, "bx-collection", "primary") & FeedbackPresentation.Metric("العناصر الفعالة", active, "bx-check-circle", "success") & FeedbackPresentation.Metric("العناصر الموقوفة", total - active, "bx-pause-circle", "secondary") & "</div>"
+        litMetrics.Text = "<div class=""row row-cols-1 row-cols-sm-3 g-3 mb-3"" data-catalog-total=""" & total.ToString() & """>" & Metric("إجمالي العناصر", total, "bx-collection", "primary") & Metric("العناصر الفعالة", active, "bx-check-circle", "success") & Metric("العناصر الموقوفة", total - active, "bx-pause-circle", "secondary") & "</div>"
     End Sub
     Protected Function Token(item As Object) As String
         Dim row = CType(item, DataRowView)
@@ -110,4 +110,8 @@ Public Class CorrespondenceCatalogs
             Notice(CorrespondenceData.ErrorText(ex), True)
         End Try
     End Sub
+    Private Shared Function Metric(title As String,value As Integer,icon As String,color As String,Optional href As String="") As String
+        Dim body="<div class=""card-body p-3""><div class=""row g-2 align-items-center""><div class=""col""><span class=""text-muted small"">" & System.Web.HttpUtility.HtmlEncode(title) & "</span><h3 class=""mb-0 mt-1"">" & value.ToString() & "</h3></div><div class=""col-auto""><div class=""avatar""><span class=""avatar-initial rounded bg-label-" & color & """><i class=""bx " & icon & """ aria-hidden=""true""></i></span></div></div></div></div>"
+        Return "<div class=""col""><" & If(href="","section","a") & If(href="",""," href=""" & System.Web.HttpUtility.HtmlAttributeEncode(href) & """") & " class=""card h-100 text-body"">" & body & "</" & If(href="","section","a") & "></div>"
+    End Function
 End Class

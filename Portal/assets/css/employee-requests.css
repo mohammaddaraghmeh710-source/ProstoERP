@@ -1,0 +1,43 @@
+ .employee-requests{--request-accent:#5366cf;min-height:100vh}.employee-requests .request-topbar{border-bottom:1px solid #e4e6ef}.employee-requests .request-brand img{width:42px;height:42px;object-fit:contain;border-radius:50%}.employee-requests .request-nav{overflow:auto;flex-wrap:nowrap;white-space:nowrap}.employee-requests .request-nav .nav-link{padding:.85rem 1rem}.employee-requests .request-heading{display:flex;align-items:center;gap:1rem}.employee-requests .request-heading>.avatar{width:52px;height:52px}.employee-requests .request-heading h1{font-size:1.4rem}.employee-requests .section-title{font-size:1rem;display:flex;gap:.65rem;align-items:center}.employee-requests .section-title .bx{color:var(--request-accent);font-size:1.4rem}.employee-requests .request-summary{position:sticky;top:1rem}.employee-requests .summary-line{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px solid #eee}.employee-requests .summary-line:last-child{border:0}.employee-requests .summary-line dd{margin:0;text-align:end;overflow-wrap:anywhere}.employee-requests .summary-line dt{font-weight:400;color:#697387}.employee-requests .request-stat{display:flex;align-items:center;justify-content:space-between}.employee-requests .request-stat strong{display:block;font-size:1.5rem;margin-top:.6rem}.employee-requests .attachment-box{border:1px dashed #cbd0df;border-radius:.5rem;padding:1rem}.employee-requests .request-table th{white-space:nowrap}.employee-requests .request-table td{vertical-align:middle}.employee-requests .request-table small{display:block;margin-top:.35rem}.employee-requests .request-timeline{border-inline-start:2px solid #e5e8f0;padding-inline-start:1.25rem;margin-inline-start:.5rem}.employee-requests .request-timeline li{position:relative;padding-bottom:1.3rem;list-style:none}.employee-requests .request-timeline li::before{content:"";position:absolute;inset-inline-start:-1.64rem;top:.3rem;width:.65rem;height:.65rem;border-radius:50%;background:var(--request-accent);box-shadow:0 0 0 4px #edf0ff}.employee-requests input[readonly]{background:#f7f8fb}.employee-requests .request-actions{display:flex;gap:.75rem;flex-wrap:wrap}.employee-requests .request-empty{text-align:center;padding:3rem 1rem}.employee-requests .request-empty .bx{font-size:2.5rem;color:#9aa5be}@media(max-width:767.98px){.employee-requests .request-summary{position:static}.employee-requests .request-table thead{display:none}.employee-requests .request-table tbody,.employee-requests .request-table tr,.employee-requests .request-table td{display:block}.employee-requests .request-table tr{margin:.8rem;border:1px solid #e6e8ee;border-radius:.5rem;padding:.5rem}.employee-requests .request-table td{border:0;padding:.55rem .65rem;display:flex;justify-content:space-between;gap:1rem;text-align:end}.employee-requests .request-table td::before{content:attr(data-label);color:#788195;text-align:start;flex-shrink:0}.employee-requests .request-heading h1{font-size:1.15rem}.employee-requests .request-actions>*{flex:1}.employee-requests .request-topbar .request-brand small{display:none}}
+
+.employee-requests .select2-container{max-width:100%}.employee-requests .select2-selection__rendered{white-space:normal!important;overflow-wrap:anywhere}.employee-requests .select2-container--default .select2-selection--single{min-height:2.5rem;height:auto}.employee-requests .request-attachment{border:1px solid #e5e8f0;border-radius:.5rem;padding:.85rem;display:flex;gap:.75rem;align-items:center;margin-bottom:.65rem}.employee-requests .request-attachment .file-info{min-width:0;flex:1}.employee-requests .request-attachment .file-info span{overflow-wrap:anywhere}.employee-requests #layout-navbar .navbar-nav-right{flex-grow:1}.employee-requests #layout-navbar .erp-brand-logo{width:40px;height:40px;object-fit:contain}.employee-requests #layout-menu .app-brand{width:100%}.employee-requests .menu-sub .menu-icon{font-size:1.1rem}.employee-requests .request-attachment-preview{max-width:100%;max-height:55vh;object-fit:contain}
+
+/* HR administration: keep mobile row labels and actions inside each card. */
+.workflow-admin .branch-tag,
+.workflow-admin .workflow-rule .flex-grow-1,
+.workflow-admin .workflow-step > .d-flex,
+.workflow-admin .workflow-preview .badge {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+}
+@media (max-width: 767.98px) {
+  .workflow-admin .workflow-table,
+  .workflow-admin .workflow-table tbody,
+  .hr-report .request-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .workflow-admin .workflow-table td,
+  .hr-report .request-table td {
+    padding: .6rem;
+    flex-wrap: wrap;
+    gap: .4rem .75rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .workflow-admin .workflow-table td::before,
+  .hr-report .request-table td::before,
+  .workflow-admin .workflow-table td > *,
+  .hr-report .request-table td > * {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .workflow-admin .workflow-table .branch-tag { margin-inline: 0; }
+  .workflow-admin .btn-icon { min-width: 2.5rem; min-height: 2.5rem; }
+}

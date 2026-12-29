@@ -14,7 +14,7 @@
 
             <div class="container-xxl flex-grow-1 container-p-y">
                 <div class="card mb-4 cvv-code-mask" style="min-height: -webkit-fill-available;">
-                    <h5 class="card-header">تعديل بيانات المستخدم</h5>
+                    <h5 class="card-header">تعديل بيانات الموظف</h5>
                     <div class="card-body">
 
                         <h6 class="fw-normal">1. نوع المستخدم</h6>
@@ -28,6 +28,7 @@
                             </div>
                         </div>
 
+<div class="form-check mb-3"><asp:CheckBox ID="cbIsHR" runat="server" Text="موظف موارد بشرية HR" /></div>
                         <h6 class="fw-normal">2. بيانات المستخدم</h6>
 
                         <asp:Panel ID="pnlBasicInfo" runat="server" Visible="true">
@@ -83,7 +84,7 @@
 
                                 <div class="col-md-4">
                                     <label class="form-label">اسم المستخدم</label>
-                                    <asp:TextBox ID="txtUserName" runat="server" CssClass="form-control" />
+                                    <asp:TextBox ID="txtUserName" autocomplete="off" runat="server" CssClass="form-control" />
                                     <asp:RequiredFieldValidator ID="rfvUserName" runat="server"
                                         ControlToValidate="txtUserName"
                                         ErrorMessage="حقل إجباري"
@@ -93,16 +94,9 @@
                                 </div>
 
                                 <div class="col-md-4">
-                                    <label class="form-label">كلمة المرور</label>
-                                    <asp:TextBox ID="txtPassword" runat="server" CssClass="form-control" TextMode="Password" />
-                                    <asp:RequiredFieldValidator ID="rfvPassword" runat="server"
-                                        ControlToValidate="txtPassword"
-                                        ErrorMessage="حقل إجباري"
-                                        ValidationGroup="SaveForm"
-                                        Display="Dynamic"
-                                        ForeColor="Red" />
-                                    <!-- نخزن الباسورد الحقيقية هنا -->
-                                    <asp:HiddenField ID="hdnPassword" runat="server" />
+                                    <label class="form-label">كلمة المرور الجديدة</label>
+                                    <asp:TextBox ID="txtPassword" placeholder="••••••••" aria-describedby="employeePasswordHelp" autocomplete="new-password" runat="server" CssClass="form-control" TextMode="Password" />
+                                    <small id="employeePasswordHelp" class="form-text">اكتب كلمة مرور جديدة فقط إذا أردت تغييرها.</small>
                                 </div>
 
 
@@ -150,7 +144,7 @@
                                     <asp:HiddenField ID="hdnUserImage" runat="server" />
                                     <div class="form-group mb-2">
                                         <label>صورة المستخدم الحالية</label><br />
-                                        <asp:Image ID="imgUser" runat="server" Width="120" CssClass="img-thumbnail" />
+                                        <asp:Image ID="imgUser" data-employee-avatar="1" AlternateText="صورة الموظف" runat="server" Width="120" CssClass="img-thumbnail" />
                                     </div>
 
                                     <div class="form-group">
@@ -265,10 +259,12 @@
 
                         </div>
 
+                        <asp:HiddenField ID="careerData" runat="server" EnableViewState="false" />
+                        <section class="mt-4 border-top pt-3" data-career-fields="1" hidden></section>
                         <div class="pt-4">
                             <asp:Button ID="btnSave" runat="server" Text="حفظ" CssClass="btn btn-primary me-sm-3 me-1"
                                 ValidationGroup="SaveForm" OnClick="btnSave_Click" />
-                            <asp:Button ID="btnCancel" runat="server" Text="إغلاق" CssClass="btn btn-label-secondary"
+                            <asp:Button ID="btnCancel" CausesValidation="false" runat="server" Text="إغلاق" CssClass="btn btn-label-secondary"
                                 OnClick="btnCancel_Click" />
                         </div>
 

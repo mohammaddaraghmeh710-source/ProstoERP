@@ -100,7 +100,7 @@
                 <div>
                     <h4 class="mb-1">تفاصيل الأداة / المادة</h4>
                     <p class="text-muted mb-0">
-                        أدناه تفاصيل الأداة المرتبطة بالـ QR Code، ويمكنك استخدام زر <strong>تقييم</strong> للانتقال مباشرة لصفحة التقييم بعد اختيار نوع التقييم.
+                        أدناه تفاصيل الأداة المرتبطة بالـ QR Code.
                     </p>
                 </div>
 
@@ -144,9 +144,7 @@
                             <!-- Quick actions (desktop aligned) -->
                             <div class="tool-actions d-none d-md-flex gap-2">
                                 <!-- ✅ تم التعديل: فتح مودال اختيار النوع بدل التوجيه المباشر -->
-                                <button type="button" class="btn btn-primary" onclick="openTypeModalForTool();">
-                                    <i class="bx bx-check-shield"></i> تقييم
-                                </button>
+                                
 
                                 <button type="button" class="btn btn-outline-secondary" onclick="showWIP();">
                                     <i class="bx bx-wrench"></i> الصيانة
@@ -233,9 +231,7 @@
                         <!-- Mobile actions -->
                         <div class="tool-actions d-grid gap-2 mt-3 d-md-none">
                             <!-- ✅ تم التعديل: نفس زر التقييم على الموبايل -->
-                            <button type="button" class="btn btn-primary" onclick="openTypeModalForTool();">
-                                <i class="bx bx-check-shield"></i> تقييم
-                            </button>
+                            
 
                             <button type="button" class="btn btn-outline-secondary" onclick="showWIP();">
                                 <i class="bx bx-wrench"></i> الصيانة
@@ -274,47 +270,7 @@
     </div>
 
     <!-- ✅ Evaluation Type Modal -->
-    <div class="modal fade" id="evaluationTypeModal" tabindex="-1" aria-labelledby="evaluationTypeModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-md modal-dialog-centered">
-            <div class="modal-content" style="border-radius: .75rem;">
-                <div class="modal-header">
-                    <h6 id="evaluationTypeModalLabel" class="modal-title">اختيار نوع التقييم</h6>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-
-                <div class="modal-body">
-
-                    <asp:Panel ID="pnlNoChecklistTypes" runat="server" Visible="false">
-                        <div class="alert alert-info mb-0">لا توجد أنواع تقييم مفعّلة.</div>
-                    </asp:Panel>
-
-                    <asp:Repeater ID="rptChecklistTypes" runat="server">
-                        <HeaderTemplate>
-                            <div class="list-group">
-                        </HeaderTemplate>
-
-                        <ItemTemplate>
-                            <button type="button"
-                                class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
-                                onclick="selectEvalTypeForTool('<%# Eval("ID") %>');">
-                                <span><%# Eval("Title_Ar") %></span>
-                                <i class="bx bx-chevron-left"></i>
-                            </button>
-                        </ItemTemplate>
-
-                        <FooterTemplate>
-                            </div>
-                        </FooterTemplate>
-                    </asp:Repeater>
-
-                </div>
-
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إلغاء</button>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 
     <!-- WIP Modal (جاري العمل عليها) -->
     <div class="modal fade" id="wipModal" tabindex="-1" aria-hidden="true">
@@ -337,63 +293,6 @@
         </div>
     </div>
 
-    <script type="text/javascript">
-        function showPageLoader() {
-            var loader = document.getElementById('pageLoader');
-            if (!loader) return;
-
-            setTimeout(function () {
-                loader.classList.remove('d-none');
-            }, 120);
-        }
-
-        function hidePageLoader() {
-            var loader = document.getElementById('pageLoader');
-            if (loader) loader.classList.add('d-none');
-        }
-
-        window.addEventListener('pageshow', function () { hidePageLoader(); });
-        window.addEventListener('popstate', function () { hidePageLoader(); });
-        document.addEventListener('visibilitychange', function () { if (!document.hidden) hidePageLoader(); });
-        document.addEventListener('DOMContentLoaded', function () { hidePageLoader(); });
-
-        function showWIP() {
-            try {
-                var el = document.getElementById('wipModal');
-                if (!el) return;
-                var m = bootstrap.Modal.getOrCreateInstance(el);
-                m.show();
-            } catch (e) { }
-        }
-
-        // ✅ فتح مودال اختيار النوع
-        function openTypeModalForTool() {
-            try {
-                var el = document.getElementById('evaluationTypeModal');
-                if (!el) return;
-                var m = bootstrap.Modal.getOrCreateInstance(el);
-                m.show();
-            } catch (e) { }
-        }
-
-        // ✅ بعد اختيار النوع: توجيه لصفحة تقييم الأداة مع Type
-        function selectEvalTypeForTool(typeId) {
-            var hf = document.getElementById('<%= hidJobTitleItemsID.ClientID %>');
-            var jobTitleItemsId = hf ? hf.value : '';
-
-            if (!jobTitleItemsId) {
-                alert('حدث خطأ: لم يتم تحديد رقم الأداة.');
-                return;
-            }
-
-            showPageLoader();
-
-            var url = '/Modules/Evaluations/Tools_Evaluation.aspx?JobTitle_ItemsID='
-                + encodeURIComponent(jobTitleItemsId)
-                + '&Type=' + encodeURIComponent(typeId);
-
-            window.location.href = url;
-        }
-    </script>
+    <script>function goBack(){history.back();}</script>
 
 </asp:Content>

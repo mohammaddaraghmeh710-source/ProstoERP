@@ -33,7 +33,6 @@ Public Class JobTitle_Viewer_QRCode
             litShiftId.Text = shiftId.ToString()
 
             ' Types
-            BindChecklistTypes()
 
             ' Data
             LoadJobTitleInfo(jobTitleId)
@@ -129,32 +128,6 @@ Public Class JobTitle_Viewer_QRCode
             ShowError("حدث خطأ أثناء تحميل بيانات المحطة التعريفية.")
         End Try
     End Sub
-
-    Private Sub BindChecklistTypes()
-        Try
-            Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
-
-                Dim types = db.Select_Checklist_Types_All().ToList()
-                types = types.Where(Function(t) (t.IsActive = True OrElse t.IsActive Is Nothing)).ToList()
-
-                If types Is Nothing OrElse types.Count = 0 Then
-                    pnlNoChecklistTypes.Visible = True
-                    rptChecklistTypes.DataSource = Nothing
-                    rptChecklistTypes.DataBind()
-                Else
-                    pnlNoChecklistTypes.Visible = False
-                    rptChecklistTypes.DataSource = types
-                    rptChecklistTypes.DataBind()
-                End If
-
-            End Using
-        Catch
-            pnlNoChecklistTypes.Visible = True
-            rptChecklistTypes.DataSource = Nothing
-            rptChecklistTypes.DataBind()
-        End Try
-    End Sub
-
     ' نفس دالة الوردية
     Private Function GetCurrentShiftId() As Integer
         Try

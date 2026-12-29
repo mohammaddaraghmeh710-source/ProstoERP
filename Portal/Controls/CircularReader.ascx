@@ -1,5 +1,5 @@
 ﻿<%@ Control Language="VB" AutoEventWireup="false" CodeBehind="CircularReader.ascx.vb" Inherits="CRM.CircularReader" %>
-<link rel="stylesheet" href="/assets/css/circular-reader.css?v=20261021c" />
+<link rel="stylesheet" href="/assets/css/circular-reader.css?v=20261210scroll" />
 <div id="circularReader" class="modal fade circular-reader" tabindex="-1" aria-labelledby="readerTitle" aria-hidden="true" data-kind="<%= ReaderMode %>" data-csrf="<%= Global.System.Web.HttpUtility.HtmlAttributeEncode(CurrentToken) %>" data-endpoint="/CircularReader.aspx" data-initial-id="<%= InitialID %>">
  <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-lg-down"><div class="modal-content">
   <div class="modal-header border-bottom"><h2 class="modal-title h5 mb-0" id="readerTitle">عرض التعميم</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button></div>
@@ -19,4 +19,4 @@
   </div>
  </div></div>
 </div>
-<script src="/assets/js/pdf.min.js"></script><script src="/assets/js/circular-reader.js?v=20261021b"></script>
+<script src="/assets/js/pdf.min.js"></script><script src="/assets/js/circular-reader.js?v=20261210scroll"></script>

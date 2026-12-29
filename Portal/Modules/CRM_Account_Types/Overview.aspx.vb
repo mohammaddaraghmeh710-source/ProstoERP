@@ -1,4 +1,4 @@
-﻿Imports System.Data
+Imports System.Data
 Imports System.Globalization
 Imports System.Collections.Generic
 Imports System.Linq
@@ -26,11 +26,7 @@ Public Class CRMOverview
         If Not CRMAccessAllowed Then Return
         IsCRMAdministrator = CRMIsAdmin
         Try
-            activity = MyBase.LoadListData()
-            activity.Columns.Add("Actor_Key", GetType(String))
-            For Each row As DataRow In activity.Rows
-                row("Actor_Key") = If(Not IsDBNull(row("Actor_ID")), "staff:" & Convert.ToString(row("Actor_ID")), "customer:" & Convert.ToString(row("Account_ID")))
-            Next
+            activity = CRMData.Query("dbo.CRM_Log_FilterOptions",CRMData.P("@Actor_ID",SqlDbType.Int,CrmUserId()))
             FillLogOptions("filterActor", "Actor_Key", "User_Name", "كل المنفّذين", True)
             FillLogOptions("filterAccount", "Account_ID", "Account_Name", "كل العملاء", False)
         Catch ex As Exception
@@ -51,8 +47,45 @@ Public Class CRMOverview
         Next
     End Sub
 
+    Private Property LogPage As Integer
+        Get
+            Return If(ViewState("LogPage") Is Nothing,1,CInt(ViewState("LogPage")))
+        End Get
+        Set(value As Integer)
+            ViewState("LogPage")=Math.Max(1,value)
+        End Set
+    End Property
+    Protected Sub LogPrevious(sender As Object,e As EventArgs)
+        LogPage-=1
+    End Sub
+    Protected Sub LogNext_Click(sender As Object,e As EventArgs)
+        LogPage+=1
+    End Sub
+    Protected Sub FilterLogs(sender As Object,e As EventArgs)
+        LogPage=1
+        MyBase.Search_Click(sender,e)
+    End Sub
     Protected Overrides Function LoadListData() As DataTable
-        Return If(activity, MyBase.LoadListData())
+        Dim pars As New List(Of System.Data.SqlClient.SqlParameter) From {
+            CRMData.P("@Actor_ID",SqlDbType.Int,CrmUserId()),CRMData.P("@Page",SqlDbType.Int,LogPage),CRMData.P("@PageSize",SqlDbType.Int,100)}
+        For Each pair In {"filterActor=@ActorKey","filterSource=@Source","filterEntity=@Entity","filterAccount=@Account_ID"}
+            Dim parts=pair.Split("="c),value=Field(Of DropDownList)(parts(0)).SelectedValue
+            pars.Add(CRMData.P(parts(1),If(parts(1)="@Account_ID",SqlDbType.Int,SqlDbType.NVarChar),If(value="",Nothing,CType(value,Object))))
+        Next
+        For Each pair In {"filterFrom=@From","filterTo=@To"}
+            Dim parts=pair.Split("="c),value=Field(Of TextBox)(parts(0)).Text,dateValue As DateTime
+            If value<>"" AndAlso Not DateTime.TryParseExact(value,"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,dateValue) Then Throw New InvalidOperationException("التاريخ غير صحيح")
+            pars.Add(CRMData.P(parts(1),SqlDbType.Date,If(value="",Nothing,CType(dateValue,Object))))
+        Next
+        Dim rows=CRMData.Query("dbo.CRM_Select_Logs",pars.ToArray())
+        rows.Columns.Add("Actor_Key",GetType(String))
+        For Each row As DataRow In rows.Rows
+            row("Actor_Key")=If(Not IsDBNull(row("Actor_ID")),"staff:" & Convert.ToString(row("Actor_ID")),"customer:" & Convert.ToString(row("Account_ID")))
+        Next
+        Field(Of LinkButton)("logPrev").Enabled=LogPage>1
+        Field(Of LinkButton)("logNext").Enabled=rows.Rows.Count=100
+        Field(Of Literal)("logPageLabel").Text="دفعة السجلات " & LogPage.ToString() & " · حتى 100 سجل في الدفعة"
+        Return rows
     End Function
 
     Protected Overrides Sub PrepareListData(data As DataTable)
@@ -116,7 +149,7 @@ Public Class CRMOverview
                         Next
                         fields(element.Name.LocalName) = String.Join("، ", names)
                     ElseIf Not element.HasElements AndAlso SnapshotLabels.ContainsKey(element.Name.LocalName) Then
-                        fields(element.Name.LocalName) = If(element.Name.LocalName.StartsWith("Details_", StringComparison.Ordinal), CRMWorkGuideContent.PlainText(element.Value), element.Value)
+                        fields(element.Name.LocalName) = element.Value
                     End If
                 Next
             End Using
@@ -156,7 +189,6 @@ Public Class CRMOverview
             Dim extra = CRMData.Query("dbo.CRM_Overview_Extensions", CRMData.P("@Actor_ID", SqlDbType.Int, SessionManager.GetInstance.Users.UserID)).Rows(0)
             litContractTypes.Text = Convert.ToInt64(extra("Contract_Types")).ToString("N0", CultureInfo.InvariantCulture)
             litPaymentMethods.Text = Convert.ToInt64(extra("Payment_Methods")).ToString("N0", CultureInfo.InvariantCulture)
-            litWorkGuide.Text = Convert.ToInt64(extra("WorkGuide_Items")).ToString("N0", CultureInfo.InvariantCulture)
             Dim row = CRMData.Query("dbo.CRM_Dashboard_Counts", CRMData.P("@Actor_ID", SqlDbType.Int, SessionManager.GetInstance.Users.UserID)).Rows(0)
             litTypes.Text = Convert.ToInt64(row("Account_Types")).ToString("N0", CultureInfo.InvariantCulture)
             litAccounts.Text = Convert.ToInt64(row("Accounts")).ToString("N0", CultureInfo.InvariantCulture)

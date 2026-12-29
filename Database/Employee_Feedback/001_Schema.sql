@@ -2,6 +2,8 @@
 -- Apply.ps1 wraps this entire file in one transaction. No existing data is changed.
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
+IF OBJECT_ID('dbo.SupportRequests','U') IS NOT NULL
+    THROW 51000, 'This feedback schema was replaced by SupportDesk.', 1;
 IF EXISTS (SELECT 1 FROM sys.tables WHERE name LIKE 'Employee[_]Feedback[_]%')
     THROW 51000, 'Employee feedback tables already exist. Review before applying.', 1;
 

@@ -155,7 +155,6 @@ Partial Public Class EditUsers
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents rfvPassword As Global.System.Web.UI.WebControls.RequiredFieldValidator
 
     '''<summary>
     '''hdnPassword control.
@@ -164,7 +163,6 @@ Partial Public Class EditUsers
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents hdnPassword As Global.System.Web.UI.WebControls.HiddenField
 
     '''<summary>
     '''ddlStatus control.
@@ -272,6 +270,7 @@ Partial Public Class EditUsers
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
+    Protected WithEvents careerData As Global.System.Web.UI.WebControls.HiddenField
     Protected WithEvents ddlBrand As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
@@ -453,4 +452,5 @@ Partial Public Class EditUsers
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents LBLPOP As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents cbIsHR As Global.System.Web.UI.WebControls.CheckBox
 End Class

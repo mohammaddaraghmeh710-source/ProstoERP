@@ -46,7 +46,12 @@ Public Class EditNationalities
         Dim userId = SessionManager.GetInstance.Users.UserID
 
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
-            db.Update_Nationalities_ByID(NationalityID, titleAr, titleEn, userId, isActive)
+            Using changes As New AdminRecords(Me,db)
+                If Not changes.Valid(NationalityID,titleAr,titleEn) Then Return
+                db.Update_Nationalities_ByID(NationalityID, titleAr, titleEn, userId, isActive)
+                changes.Record(NationalityID,"edit")
+                changes.Commit()
+            End Using
         End Using
 
         If Not SystemAdministrationUI.Complete(Me) Then LBLPOP_ModalPopupExtender.Show()

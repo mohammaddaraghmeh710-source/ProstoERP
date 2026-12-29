@@ -23,12 +23,13 @@
                         <asp:TextBox ID="txtNameEn" runat="server" CssClass="form-control" dir="ltr" />
                     </div>
                     <div class="col-12">
-                        <asp:CheckBox ID="chkIsActive" runat="server" Text=" فعال" Checked="true" />
+                        <asp:CheckBox ID="chkIsActive" runat="server" Text="فعال" Checked="true" />
                     </div>
                 </div>
-                <hr class="my-4" />
+                <div class="col-12 admin-footer">
                 <asp:LinkButton ID="btnSave" runat="server" CssClass="btn btn-primary" OnClick="btnSave_Click" Text="حفظ" />
-                <a class="btn btn-outline-secondary" href="Manage_Users_Types.aspx">إلغاء</a>
+                <a class="btn btn-label-secondary" data-admin-cancel="1" href="Manage_Users_Types.aspx">إلغاء</a>
+                </div>
             </div>
         </div>
     </div>

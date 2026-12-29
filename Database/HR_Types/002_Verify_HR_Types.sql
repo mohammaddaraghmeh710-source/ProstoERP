@@ -8,6 +8,11 @@ INSERT @Tables VALUES (N'HR_Vacations_Types'), (N'HR_Leaves_Types');
 IF EXISTS (SELECT 1 FROM @Tables WHERE OBJECT_ID(N'dbo.' + Name, N'U') IS NULL)
     THROW 51001, 'A required HR types table is missing.', 1;
 
+IF EXISTS(SELECT 1 FROM @Tables t WHERE NOT EXISTS(SELECT 1 FROM sys.columns c WHERE c.object_id=OBJECT_ID(N'dbo.'+t.Name) AND c.name=N'Sort_Order' AND TYPE_NAME(c.user_type_id)='int' AND c.is_nullable=0))
+ THROW 51003, 'A required nonnullable Sort_Order column is missing.', 1;
+IF EXISTS(SELECT 1 FROM @Tables t WHERE NOT EXISTS(SELECT 1 FROM sys.columns c WHERE c.object_id=OBJECT_ID(N'dbo.'+t.Name) AND c.name=N'Max_Value' AND c.is_nullable=1))
+ THROW 51003, 'Max_Value must allow NULL after migration 004.', 1;
+
 DECLARE @Procedures TABLE (Name sysname NOT NULL);
 INSERT @Procedures
 SELECT p.Prefix + t.Name + p.Suffix

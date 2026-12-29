@@ -71,10 +71,11 @@ data-template="horizontal-menu-template">
         }
     </style>
 <asp:PlaceHolder ID="systemAdminStyles" runat="server">
-<link rel="stylesheet" href="/assets/css/crm.css?v=20261017"/><link rel="stylesheet" href="/assets/css/crm-list.css?v=20261017"/><link rel="stylesheet" href="/assets/css/system-administration.css?v=20261018f"/>
+<link rel="stylesheet" href="/assets/css/crm.css?v=20261017"/><link rel="stylesheet" href="/assets/css/crm-list.css?v=20261017"/><link rel="stylesheet" href="/assets/css/system-administration.css?v=20261222c"/>
 </asp:PlaceHolder>
-    <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
+    <style>.employee-information-menu .menu-sub{max-height:60vh;overflow-y:auto}.employee-information-menu .menu-link div{white-space:normal;overflow-wrap:anywhere}</style><asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
     <link rel="stylesheet" href="/assets/css/erp-theme.css?v=20260906" />
+    <link rel="stylesheet" href="/assets/css/admin-forms.css?v=12" />
 </head>
 
 
@@ -174,7 +175,7 @@ data-template="horizontal-menu-template">
                                     <div class="dropdown-menu dropdown-menu-end py-0">
                                         <div class="dropdown-menu-header border-bottom">
                                             <div class="dropdown-header d-flex align-items-center py-3">
-                                                <h5 class="text-body mb-0 me-auto">ادارة النظام</h5>
+                                                <h5 class="text-body mb-0 me-auto">إدارة النظام</h5>
                                                 <%--<a
                                                     href="javascript:void(0)"
                                                     class="dropdown-shortcuts-add text-body"
@@ -189,22 +190,22 @@ data-template="horizontal-menu-template">
                                                 <span class="dropdown-shortcuts-icon bg-label-secondary rounded-circle mb-2">
                                                     <i class="bx bx-cog fs-4"></i>
                                                 </span>
-                                                <a href="/modules/brands/manageBrands.aspx" class="stretched-link">ادارة النظام</a>
+                                                <a href="/modules/brands/manageBrands.aspx" class="stretched-link">إدارة النظام</a>
                                                 <small class="text-muted mb-0">العلامة التجارية</small>
                                             </div>
                                             <div class="dropdown-shortcuts-item col">
                                                 <span class="dropdown-shortcuts-icon bg-label-secondary rounded-circle mb-2">
                                                     <i class="bx bx-pie-chart-alt-2 fs-4"></i>
                                                 </span>
-                                                <a href="/modules/Branches/ManageBranches.aspx" class="stretched-link">ادارة النظام</a>
-                                                <small class="text-muted mb-0">الافرع</small>
+                                                <a href="/modules/Branches/ManageBranches.aspx" class="stretched-link">إدارة النظام</a>
+                                                <small class="text-muted mb-0">الأفرع</small>
                                             </div>
                                             <div class="dropdown-shortcuts-item col">
                                                 <span class="dropdown-shortcuts-icon bg-label-secondary rounded-circle mb-2">
                                                     <i class="bx bx-cog fs-4"></i>
                                                 </span>
-                                                <a href="/modules/Departments/ManageDepartments.aspx" class="stretched-link">ادارة النظام</a>
-                                                <small class="text-muted mb-0">الاقسام</small>
+                                                <a href="/modules/Departments/ManageDepartments.aspx" class="stretched-link">إدارة النظام</a>
+                                                <small class="text-muted mb-0">الأقسام</small>
                                             </div>
 
                                         </div>
@@ -216,14 +217,14 @@ data-template="horizontal-menu-template">
                                                 <span class="dropdown-shortcuts-icon bg-label-secondary rounded-circle mb-2">
                                                     <i class="bx bx-food-menu fs-4"></i>
                                                 </span>
-                                                <a href="/modules/JobTitles/ManageJobTitles.aspx" class="stretched-link">ادارة النظام</a>
+                                                <a href="/modules/JobTitles/ManageJobTitles.aspx" class="stretched-link">إدارة النظام</a>
                                                 <small class="text-muted mb-0">المحطات التعريفية</small>
                                             </div>
                                             <div class="dropdown-shortcuts-item col">
                                                 <span class="dropdown-shortcuts-icon bg-label-secondary rounded-circle mb-2">
                                                     <i class="bx bx-calendar fs-4"></i>
                                                 </span>
-                                                <a href="/modules/Shift/ManageShift.aspx" class="stretched-link">ادارة النظام</a>
+                                                <a href="/modules/Shift/ManageShift.aspx" class="stretched-link">إدارة النظام</a>
                                                 <small class="text-muted mb-0">فترات العمل</small>
                                             </div>
                                         </div>
@@ -234,7 +235,7 @@ data-template="horizontal-menu-template">
                                                 <span class="dropdown-shortcuts-icon bg-label-secondary rounded-circle mb-2">
                                                     <i class="bx bx-user fs-4"></i>
                                                 </span>
-                                                <a href="/modules/Users/ManageUsers.aspx" class="stretched-link">ادارة النظام</a>
+                                                <a href="/modules/Users/ManageUsers.aspx" class="stretched-link">إدارة النظام</a>
                                                 <small class="text-muted mb-0">الموظفين</small>
                                             </div>
                                         </div>
@@ -329,30 +330,49 @@ data-template="horizontal-menu-template">
                     <!-- Content wrapper -->
                     <div class="content-wrapper">
                         <!-- Menu -->
-                       
+
                             <aside id="layout-menu" class="layout-menu-horizontal menu-horizontal menu bg-menu-theme flex-grow-0">
 
 
   <div class="container-xxl d-flex h-100" id="divmenu" runat="server">
     <ul class="menu-inner">
+<li class="menu-item"><a class="menu-link" href="/Modules/Employees/Dashboard.aspx"><i class="menu-icon tf-icons bx bx-home"></i><div>الصفحة الرئيسية</div></a></li>
+<% If CRM.SessionManager.GetInstance.Users.UserType <> 1 Then %>
+<li class="menu-item"><a class="menu-link" href="/Modules/Employees/Academy.aspx"><i class="menu-icon tf-icons bx bx-book-reader" aria-hidden="true"></i><div>الأكاديمية التعليمية</div></a></li> 
+<% If CRM.SessionManager.GetInstance.Users.UserType = 2 Then %>
+<li class="menu-item"><a class="menu-link" href="/Modules/Academy/Tracking.aspx"><i class="menu-icon tf-icons bx bx-line-chart" aria-hidden="true"></i><div>متابعة الموظفين</div></a></li>
+<% End If %>
+<li class="menu-item"><a href="javascript:void(0)" class="menu-link menu-toggle"><i class="menu-icon tf-icons bx bx-calendar" aria-hidden="true"></i><div>الإجازات والمغادرات</div></a><ul class="menu-sub"><li class="menu-item "><a class="menu-link" href="/Modules/Employees/Requests/VacationRequest.aspx"><i class="menu-icon tf-icons bx bx-calendar-plus" aria-hidden="true"></i><div>طلب إجازة</div></a></li><li class="menu-item "><a class="menu-link" href="/Modules/Employees/Requests/LeaveRequest.aspx"><i class="menu-icon tf-icons bx bx-time-five" aria-hidden="true"></i><div>طلب مغادرة</div></a></li><li class="menu-item "><a class="menu-link" href="/Modules/Employees/Requests/VacationRequests.aspx"><i class="menu-icon tf-icons bx bx-calendar-check" aria-hidden="true"></i><div>متابعة الإجازات</div></a></li><li class="menu-item "><a class="menu-link" href="/Modules/Employees/Requests/LeaveRequests.aspx"><i class="menu-icon tf-icons bx bx-list-ul" aria-hidden="true"></i><div>متابعة المغادرات</div></a></li><li class="menu-item"><a class="menu-link" href="/Modules/Employees/Requests/PendingRequests.aspx"><i class="menu-icon tf-icons bx bx-task"></i><div>طلبات بحاجة إلى إجراء</div></a></li></ul></li>
+<% End If %>
 <% If CRM.SessionManager.GetInstance.Users.UserType = 1 Then %>
 
 
       <!-- Dashboards -->
-      <li class="menu-item active">
-        <a href="/modules/Brands_Dashboards/Brands_Dashboards.aspx" class="menu-link">
-          <i class="menu-icon tf-icons bx bx-home"></i>
-          <div data-i18n="الصفحة الرئيسية">الصفحة الرئيسية</div>
-        </a>
-      </li>
+
 
       <!-- Administrator -->
       <li class="menu-item">
+        <a href="javascript:void(0)" class="menu-link menu-toggle"><i class="menu-icon tf-icons bx bx-book-reader" aria-hidden="true"></i><div>الأكاديمية التعليمية</div></a>
+        <ul class="menu-sub">
+          <li class="menu-item"><a class="menu-link" href="/Modules/Academy/Learning.aspx?view=settings"><i class="menu-icon tf-icons bx bx-cog"></i><div>إعدادات الأكاديمية التعليمية</div></a></li>
+          <li class="menu-item"><a class="menu-link" href="/Modules/Academy/Learning.aspx?view=levels"><i class="menu-icon tf-icons bx bx-layer"></i><div>تعريف المستويات</div></a></li>
+          <li class="menu-item"><a class="menu-link" href="/Modules/Academy/Learning.aspx?view=paths"><i class="menu-icon tf-icons bx bx-book-open"></i><div>المسارات التعليمية</div></a></li>
+          <li class="menu-item"><a class="menu-link" href="/Modules/Academy/Learning.aspx?view=stages"><i class="menu-icon tf-icons bx bx-list-ol"></i><div>مراحل المسار التعليمي</div></a></li>
+          <li class="menu-item"><a class="menu-link" href="/Modules/Academy/Learning.aspx?view=materials"><i class="menu-icon tf-icons bx bx-video"></i><div>المواد التعليمية</div></a></li>
+          <li class="menu-item"><a class="menu-link" href="/Modules/Academy/Learning.aspx?view=questions"><i class="menu-icon tf-icons bx bx-help-circle"></i><div>بنك الأسئلة</div></a></li>
+          <li class="menu-item"><a class="menu-link" href="/Modules/Academy/Enrollment.aspx"><i class="menu-icon tf-icons bx bx-user-check"></i><div>ربط الموظفين بالمسارات</div></a></li>
+          <li class="menu-item"><a class="menu-link" href="/Modules/Academy/Tracking.aspx"><i class="menu-icon tf-icons bx bx-line-chart"></i><div>متابعة الموظفين</div></a></li>
+        </ul>
+      </li>
+      <li class="menu-item">
         <a href="javascript:void(0)" class="menu-link menu-toggle">
           <i class="menu-icon tf-icons bx bx-cog"></i>
-          <div data-i18n="ادارة النظام">ادارة النظام</div>
+          <div data-i18n="إدارة النظام">إدارة النظام</div>
         </a>
         <ul class="menu-sub">
+          <li class="menu-item"><a href="/Modules/Correspondence/Permissions.aspx" class="menu-link"><i class="menu-icon tf-icons bx bx-shield"></i><div>صلاحيات المراسلات</div></a></li>
+          <li class="menu-item"><a href="/Modules/SupportDesk/Index.aspx?view=catalog" class="menu-link"><i class="menu-icon tf-icons bx bx-category" aria-hidden="true"></i><div>أنواع الشكاوى والاقتراحات ومواضيعها</div></a></li>
+          <li class="menu-item"><a href="/Modules/SystemGuides/Manage.aspx" class="menu-link"><i class="menu-icon tf-icons bx bx-book-open" aria-hidden="true"></i><div>دليل العمل</div></a></li>
 
 
 
@@ -363,17 +383,19 @@ data-template="horizontal-menu-template">
             </a>
           </li>
 
+          <li class="menu-item"><a class="menu-link" href="/Modules/Academy/Structure.aspx?view=region"><i class="menu-icon tf-icons fa-solid fa-map" aria-hidden="true"></i><div>إدارة المناطق</div></a></li>
+          <li class="menu-item"><a class="menu-link" href="/Modules/Academy/Structure.aspx?view=branchTypes"><i class="menu-icon tf-icons fa-solid fa-store" aria-hidden="true"></i><div>أنواع الأفرع</div></a></li>
           <li class="menu-item">
             <a href="/Modules/Branches/ManageBranches.aspx" class="menu-link">
               <i class="menu-icon tf-icons bx bx-git-branch"></i>
-              <div data-i18n="الافرع">الافرع</div>
+              <div data-i18n="الأفرع">الأفرع</div>
             </a>
           </li>
 
           <li class="menu-item">
             <a href="/Modules/Departments/ManageDepartments.aspx" class="menu-link">
               <i class="menu-icon tf-icons bx bx-building-house"></i>
-              <div data-i18n="الاقسام">الاقسام</div>
+              <div data-i18n="الأقسام">الأقسام</div>
             </a>
           </li>
 
@@ -387,21 +409,14 @@ data-template="horizontal-menu-template">
           <li class="menu-item">
             <a href="/Modules/JobTitle_Items_Types/ManageJobTitle_Items_types.aspx" class="menu-link">
               <i class="menu-icon tf-icons bx bx-category"></i>
-              <div data-i18n="انواع الادوات">انواع الادوات</div>
+              <div data-i18n="أنواع الأدوات">أنواع الأدوات</div>
             </a>
           </li>
 
           <li class="menu-item">
             <a href="/Modules/JobTitle_Items/Manage_JobTitle_Items.aspx" class="menu-link">
               <i class="menu-icon tf-icons bx bx-wrench"></i>
-              <div data-i18n="الاداوات">الاداوات</div>
-            </a>
-          </li>
-
-          <li class="menu-item">
-            <a href="/Modules/Maintenance_Companies/ManageMaintenance_Companies.aspx" class="menu-link">
-              <i class="menu-icon tf-icons bx bx-buildings"></i>
-              <div data-i18n="شركات الصيانة">شركات الصيانة</div>
+              <div data-i18n="الأدوات">الأدوات</div>
             </a>
           </li>
 
@@ -409,20 +424,6 @@ data-template="horizontal-menu-template">
             <a href="/Modules/Shift/ManageShift.aspx" class="menu-link">
               <i class="menu-icon tf-icons bx bx-time-five"></i>
               <div data-i18n="فترات العمل">فترات العمل </div>
-            </a>
-          </li>
-
-          <li class="menu-item">
-            <a href="/Modules/HR_Vacations_Types/Manage_HR_Vacations_Types.aspx" class="menu-link">
-              <i class="menu-icon tf-icons bx bx-calendar"></i>
-              <div data-i18n="أنواع الإجازات">أنواع الإجازات</div>
-            </a>
-          </li>
-
-          <li class="menu-item">
-            <a href="/Modules/HR_Leaves_Types/Manage_HR_Leaves_Types.aspx" class="menu-link">
-              <i class="menu-icon tf-icons bx bx-time-five"></i>
-              <div data-i18n="أنواع المغادرات">أنواع المغادرات</div>
             </a>
           </li>
 
@@ -441,9 +442,15 @@ data-template="horizontal-menu-template">
           </li>
 
              <li class="menu-item">
+            <a href="/Modules/Splash/Manage.aspx" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-image-alt"></i>
+              <div>الشاشات الترحيبية</div>
+            </a>
+          </li>
+          <li class="menu-item">
             <a href="/Modules/News/Manage_News.aspx" class="menu-link">
               <i class="menu-icon tf-icons bx bx-user"></i>
-              <div data-i18n="الاخبار">الاخبار </div>
+              <div data-i18n="الأخبار">الأخبار </div>
             </a>
           </li>
 
@@ -455,146 +462,62 @@ data-template="horizontal-menu-template">
             </a>
           </li>
 
+          <li class="menu-item"><a href="/Modules/HR/HRData.aspx" class="menu-link"><i class="menu-icon tf-icons bx bx-data"></i><div>بيانات HR</div></a></li>
           <li class="menu-item">
             <a href="/Modules/Attendance_Integration/ManageAttendanceIntegration.aspx" class="menu-link">
               <i class="menu-icon tf-icons bx bx-time-five"></i>
               <div data-i18n="إعدادات API">إعدادات API</div>
             </a>
           </li>
+          <li class="menu-item"><a class="menu-link" href="/Modules/Academy/Structure.aspx?view=family"><i class="menu-icon tf-icons fa-solid fa-layer-group" aria-hidden="true"></i><div>العائلات الوظيفية</div></a></li>
+          <li class="menu-item"><a class="menu-link" href="/Modules/Academy/Structure.aspx?view=job"><i class="menu-icon tf-icons fa-solid fa-briefcase" aria-hidden="true"></i><div>المسميات الوظيفية</div></a></li>
+          <li class="menu-item"><a class="menu-link" href="/Modules/Academy/Structure.aspx?view=grade"><i class="menu-icon tf-icons fa-solid fa-stairs" aria-hidden="true"></i><div>الدرجات الوظيفية</div></a></li>
           <li class="menu-item">
             <a href="/Modules/Users/ManageUsers.aspx" class="menu-link">
               <i class="menu-icon tf-icons bx bx-user"></i>
-              <div data-i18n="الموظفين">الموظفين </div>
+              <div data-i18n="الموظفون">الموظفون </div>
             </a>
           </li>
 
         </ul>
       </li>
-        
 
+
+      <li class="menu-item"><a class="menu-link menu-toggle" href="javascript:void(0)"><i class="menu-icon tf-icons bx bx-git-branch" aria-hidden="true"></i><div>نظام الإجازات والمغادرات</div></a><ul class="menu-sub"><li class="menu-item"><a class="menu-link" href="/Modules/HR_Vacations_Types/Manage_HR_Vacations_Types.aspx"><i class="menu-icon tf-icons bx bx-calendar" aria-hidden="true"></i><div>أنواع الإجازات</div></a></li><li class="menu-item"><a class="menu-link" href="/Modules/HR_Leaves_Types/Manage_HR_Leaves_Types.aspx"><i class="menu-icon tf-icons bx bx-time-five" aria-hidden="true"></i><div>أنواع المغادرات</div></a></li><li class="menu-item"><a class="menu-link" href="/Modules/HR_Workflows/ManageVacationWorkflows.aspx"><i class="menu-icon tf-icons bx bx-git-branch" aria-hidden="true"></i><div>سير عمل الإجازات</div></a></li><li class="menu-item"><a class="menu-link" href="/Modules/HR_Workflows/ManageLeaveWorkflows.aspx"><i class="menu-icon tf-icons bx bx-git-branch" aria-hidden="true"></i><div>سير عمل المغادرات</div></a></li><li class="menu-item"><a class="menu-link" href="/Modules/HR_Workflows/VacationReport.aspx"><i class="menu-icon tf-icons bx bx-file"></i><div>تقرير الإجازات</div></a></li><li class="menu-item"><a class="menu-link" href="/Modules/HR_Workflows/LeaveReport.aspx"><i class="menu-icon tf-icons bx bx-file"></i><div>تقرير المغادرات</div></a></li><li class="menu-item"><a class="menu-link" href="/Modules/Employees/Requests/PendingRequests.aspx"><i class="menu-icon tf-icons bx bx-task"></i><div>طلبات بحاجة إلى إجراء</div></a></li></ul></li>
       <% End If %>
 <% If CanUseCRM() Then %>
 <li class="menu-item"><a href="/Modules/CRM_Account_Types/Overview.aspx" class="menu-link"><i class="menu-icon tf-icons bx bx-buildings"></i><div data-i18n="ادارة العملاء">ادارة العملاء</div></a></li>
 <% End If %>
-      <li class="menu-item"><a href="/Modules/Employees/HRProfile.aspx" class="menu-link"><i class="menu-icon tf-icons bx bx-id-card"></i><div>بيانات HR</div></a></li>
+
       <li class="menu-item"><a class="menu-link" href='<%= If(CRM.SessionManager.GetInstance.Users.UserType=1,"/Modules/Circulars/Manage.aspx","/Modules/Circulars/Index.aspx") %>'><i class="menu-icon tf-icons bx bx-broadcast"></i><div>التعاميم</div></a></li>
-      <li class="menu-item"><a class="menu-link" href='<%= If(CRM.SessionManager.GetInstance.Users.UserType=1,"/Modules/Information_Pages/Manage.aspx","/Modules/Information_Pages/Index.aspx") %>'><i class="menu-icon tf-icons bx bx-file"></i><div>الصفحات المعلوماتية</div></a></li>
+      <% If CRM.SessionManager.GetInstance.Users.UserType <> 1 Then %>
+      <li class="menu-item"><a href="/Modules/SystemGuides/Library.aspx" class="menu-link"><i class="menu-icon tf-icons bx bx-book-open" aria-hidden="true"></i><div>دليل العمل</div></a></li>
+      <% End If %>
+      <asp:Literal ID="litEmployeeInformationNavigation" runat="server" />
       <li class="menu-item"><a href='<%= If(CRM.SessionManager.GetInstance.Users IsNot Nothing AndAlso CRM.SessionManager.GetInstance.Users.UserType = 1, "/Modules/Correspondence/Dashboard.aspx", "/Modules/Correspondence/ManageCorrespondence.aspx") %>' class="menu-link"><i class="menu-icon tf-icons bx bx-message-rounded-dots"></i><div>المراسلات</div><asp:UpdatePanel ID="upCorrespondenceCount" runat="server" UpdateMode="Conditional" RenderMode="Inline"><ContentTemplate><span class="badge rounded-pill bg-primary ms-2" data-correspondence-count aria-label="المحادثات غير المقروءة"><asp:Literal ID="litCorrespondenceCount" runat="server" Text="0" /></span><asp:Timer ID="tmCorrespondenceCount" runat="server" Interval="30000" OnTick="CorrespondenceCount_Tick" /></ContentTemplate></asp:UpdatePanel></a></li>
-<li class="menu-item"><a href='<%= If(CRM.SessionManager.GetInstance.Users.UserType=1,"/Modules/Employee_Feedback/Dashboard.aspx","/Modules/Employee_Feedback/ManageEmployeeFeedback.aspx") %>' class="menu-link"><i class="menu-icon tf-icons bx bx-message-square-detail"></i><div>الشكاوى والاقتراحات</div><asp:UpdatePanel ID="upFeedbackCount" runat="server" UpdateMode="Conditional" RenderMode="Inline"><ContentTemplate><span class="badge rounded-pill bg-primary ms-2" aria-label="الطلبات غير المقروءة"><asp:Literal ID="litFeedbackCount" runat="server" Text="0" /></span></ContentTemplate></asp:UpdatePanel></a></li>
+<li class="menu-item"><a href='/Modules/SupportDesk/Index.aspx' class="menu-link"><i class="menu-icon tf-icons bx bx-message-square-detail"></i><div>الشكاوى والاقتراحات</div><asp:UpdatePanel ID="upFeedbackCount" runat="server" UpdateMode="Conditional" RenderMode="Inline"><ContentTemplate><span class="badge rounded-pill bg-primary ms-2" aria-label="الطلبات غير المقروءة"><asp:Literal ID="litFeedbackCount" runat="server" Text="0" /></span></ContentTemplate></asp:UpdatePanel></a></li>
 <% If CRM.SessionManager.GetInstance.Users.UserType = 1 Then %>
       <!-- Checklist -->
 
       <!-- Checklist -->
-      <li class="menu-item ">
-        <a href="/Modules/Checklist/ManageChecklist.aspx" class="menu-link">
-          <i class="menu-icon tf-icons bx bx-clipboard"></i>
-          <div data-i18n="قائمة التقييم">قائمة التقييم</div>
-        </a>
-      </li>
+
 
       <!-- Checklist Employees -->
-      <li class="menu-item ">
-        <a href="/Modules/Checklist_employees/ManageChecklist_Employees.aspx" class="menu-link">
-          <i class="menu-icon tf-icons bx bx-user-check"></i>
-          <div data-i18n="قائمة تقييم الموظفين">قائمة تقييم الموظفين </div>
-        </a>
-      </li>
 
-       
+
+
 
          <!-- Manage LMS -->
-      <li class="menu-item">
-        <a href="javascript:void(0)" class="menu-link menu-toggle">
-          <i class="menu-icon tf-icons bx bx-cog"></i>
-          <div data-i18n="ادارة نظام التدريب">ادارة نظام التدريب </div>
-        </a>
-        <ul class="menu-sub">
 
-          <li class="menu-item">
-            <a href="/Modules/LMS_Training_Level_Types/Manage_LMS_Training_Level_Types.aspx" class="menu-link">
-              <i class="menu-icon tf-icons bx bx-user"></i>
-              <div data-i18n="انواع المستويات">انواع المستويات </div>
-            </a>
-          </li>
-             <li class="menu-item">
-            <a href="/Modules/LMS_Training_Levels/Manage_LMS_Training_Levels.aspx" class="menu-link">
-              <i class="menu-icon tf-icons bx bx-user"></i>
-              <div data-i18n=" المستويات"> المستويات </div>
-            </a>
-          </li>
-             <li class="menu-item">
-            <a href="/Modules/LMS_TR_Training_Videos/Manage_LMS_TR_Training_Videos.aspx" class="menu-link">
-              <i class="menu-icon tf-icons bx bx-user"></i>
-              <div data-i18n=" فيديوهات التدريب">فيديوهات التدريب </div>
-            </a>
-          </li>
-
-
-        </ul>
-      </li>
 
 
 
             <!-- LMS Levels Types  -->
-      <li class="menu-item ">
-        <a href="/Modules/LMS/LMS_TR_Level_Types.aspx" class="menu-link">
-          <i class="menu-icon tf-icons bx bx-user-check"></i>
-          <div data-i18n="انواع التدريب">انواع التدريب </div>
-        </a>
-      </li>
+
 
 
       <!-- Evaluation Menu -->
-      <li class="menu-item" runat="server" visible="false">
-        <a href="javascript:void(0)" class="menu-link menu-toggle">
-          <i class="menu-icon tf-icons bx bx-layout"></i>
-          <div data-i18n="صفحات نظام التقييم">صفحات نظام التقييم</div>
-        </a>
 
-        <ul class="menu-sub">
-
-          <!-- لوحة العلامات التجارية -->
-          <li class="menu-item">
-            <a href="/modules/Brands_Dashboards/Brands_Dashboards.aspx" class="menu-link">
-              <i class="menu-icon tf-icons bx bx-store"></i>
-              <div data-i18n="لوحة العلامات التجارية">لوحة العلامات التجارية</div>
-            </a>
-          </li>
-
-          <!-- لوحة الفروع -->
-          <li class="menu-item">
-            <a href="/modules/Branches_Dashboards/Branches_Dashboards.aspx?BrandID=26" class="menu-link">
-              <i class="menu-icon tf-icons bx bx-network-chart"></i>
-              <div data-i18n="لوحة الفروع">لوحة الفروع</div>
-            </a>
-          </li>
-
-          <!-- لوحة المفتش -->
-          <li class="menu-item">
-            <a href="/Modules/Branch_Shift_Manager/Branch_Shift_Manager_Dashboard.aspx?BranchID=14&ShiftID=12" class="menu-link">
-              <i class="menu-icon tf-icons bx bx-search-alt-2"></i>
-              <div data-i18n="لوحة المفتش">لوحة المفتش</div>
-            </a>
-          </li>
-
-          <!-- لوحة القسم -->
-          <li class="menu-item">
-            <a href="/Modules/Departments_Dashboards/Department_Dashboard.aspx?DepartmentID=33&amp;ShiftID=11" class="menu-link">
-              <i class="menu-icon tf-icons bx bx-grid-alt"></i>
-              <div data-i18n="لوحة القسم">لوحة القسم</div>
-            </a>
-          </li>
-
-          <!-- صفحة الموظف -->
-          <li class="menu-item">
-            <a href="/modules/Employees/MyProfile.aspx?EmployeeID=3" class="menu-link">
-              <i class="menu-icon tf-icons bx bx-id-card"></i>
-              <div data-i18n="صفحة الموظف">صفحة الموظف</div>
-            </a>
-          </li>
-
-        </ul>
-      </li>
 
       <!-- Companies -->
       <li class="menu-item" runat="server" visible="false">
@@ -613,7 +536,7 @@ data-template="horizontal-menu-template">
           <li class="menu-item">
             <a href="layouts-without-menu.html" class="menu-link">
               <i class="menu-icon tf-icons bx bx-git-branch"></i>
-              <div data-i18n="الافرع">الافرع</div>
+              <div data-i18n="الأفرع">الأفرع</div>
             </a>
           </li>
           <li class="menu-item">
@@ -670,12 +593,6 @@ data-template="horizontal-menu-template">
             <a href="#" class="menu-link">
               <i class="menu-icon tf-icons bx bx-user"></i>
               <div data-i18n="الموظفين">الموظفين</div>
-            </a>
-          </li>
-          <li class="menu-item">
-            <a href="#" class="menu-link ">
-              <i class="menu-icon tf-icons bx bx-sitemap"></i>
-              <div data-i18n="الهيكل التنظيمي">الهيكل التنظيمي</div>
             </a>
           </li>
           <li class="menu-item">
@@ -833,7 +750,7 @@ data-template="horizontal-menu-template">
   </div>
 </aside>
 
-                       
+
                         <!-- / Menu -->
 
 
@@ -842,6 +759,9 @@ data-template="horizontal-menu-template">
 <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
                         </asp:ContentPlaceHolder>
 </div>
+<% If CRM.SessionManager.GetInstance.Users IsNot Nothing AndAlso CRM.SessionManager.GetInstance.Users.UserType=1 Then %>
+<script src="/assets/js/admin-forms.js?v=18"></script>
+<% End If %>
 <uc:SystemAdminWorkspace ID="systemAdministrationWorkspace" runat="server" />
                         <!--/ Content -->
 
@@ -853,17 +773,17 @@ data-template="horizontal-menu-template">
                         <!-- Footer -->
                         <footer class="content-footer footer bg-footer-theme">
                             <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
-                                جميع الحقوق محفوظة 
-                        
+                                جميع الحقوق محفوظة
+
                                     ©
-                 
+
                                 <script>
                                     document.write(new Date().getFullYear());
                                 </script>
-                                   مايوركا للمأكولات الشامية 
-                 
-                              
-                               
+                                   مايوركا للمأكولات الشامية
+
+
+
                                 <div>بروستو · شيش</div>
                             </div>
                         </footer>
@@ -930,7 +850,7 @@ data-template="horizontal-menu-template">
 
 
     <!-- Flat Picker -->
-    
+
     <script src="/assets/vendor/libs/flatpickr/flatpickr.js"></script>
 
     <!-- Row Group JS -->
@@ -962,6 +882,6 @@ data-template="horizontal-menu-template">
 
 
 <!-- KeepComplaintNavigation -->
-<script>document.addEventListener('DOMContentLoaded',function(){if(!/^\/modules\/employee_feedback(?:_|\/)/i.test(location.pathname))return;document.querySelectorAll('#layout-menu .menu-item.active').forEach(function(item){item.classList.remove('active');});var link=document.querySelector('#layout-menu a[href*="/Modules/Employee_Feedback/"]');if(link)link.closest('.menu-item').classList.add('active');});</script>
+<script>document.addEventListener('DOMContentLoaded',function(){if(!/^\/modules\/supportdesk\//i.test(location.pathname))return;document.querySelectorAll('#layout-menu .menu-item.active').forEach(function(item){item.classList.remove('active');});var catalog=new URLSearchParams(location.search).get("view")==="catalog";var link=document.querySelector(catalog?'#layout-menu a[href="/Modules/SupportDesk/Index.aspx?view=catalog"]':'#layout-menu a[href="/Modules/SupportDesk/Index.aspx"]');if(link){link.closest(".menu-item").classList.add("active");var group=link.closest(".menu-sub");if(group)group.parentElement.classList.add("active");}});</script>
 </body>
 </html>

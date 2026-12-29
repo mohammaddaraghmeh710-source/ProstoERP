@@ -15,16 +15,21 @@ Public Class CircularNotifications
     If SessionManager.GetInstance.Users Is Nothing Then Throw New HttpException(401,"سجّل الدخول مجددًا.")
     rows=CircularsData.Query("dbo.Circular_Notifications",CircularsData.P("@Actor",SqlDbType.Int,SessionManager.GetInstance.Users.UserID)).Tables(0)
    End If
-   Dim feedback As New DataTable()
-   Dim procedure=If(customer,"dbo.Customer_FeedbackNotifications","dbo.Feedback_WorkspaceNotifications")
-   If FeedbackInstalled(procedure) Then
-    If customer Then
-     feedback=CustomerPortalData.CustomerQuery(procedure)
-    Else
-     feedback=CRMData.Query(procedure,CRMData.P("@Actor",SqlDbType.Int,SessionManager.GetInstance.Users.UserID))
-    End If
+   Dim feedback = SupportDeskData.Notices(SupportDeskData.Current())
+   Dim correspondence As New DataTable(),unreadCorrespondence As Integer=0
+   If Not customer AndAlso FeedbackInstalled("dbo.Correspondence_PortalNotices") Then correspondence=CorrespondenceData.Query("dbo.Correspondence_PortalNotices",CorrespondenceData.P("@Actor",SqlDbType.Int,SessionManager.GetInstance.Users.UserID))
+   If Not customer Then
+    Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext()
+     unreadCorrespondence=CInt(db.Select_Correspondence_UnreadCount(SessionManager.GetInstance.Users.UserID).First().UnreadThreads)
+    End Using
    End If
-   Response.Write((New JavaScriptSerializer()).Serialize(New With {.customer=customer,.rows=ContentManagementData.Records(rows),.feedback=ContentManagementData.Records(feedback)}))
+   Dim hr As New DataTable()
+   If Not customer Then hr=HRRequestData.Notices(SessionManager.GetInstance.Users.UserID)
+   Dim guideNotes As New DataTable()
+   If SystemGuideNotes.IsAdmin() AndAlso FeedbackInstalled("dbo.SystemGuide_NoteList") Then
+    guideNotes=InformationPagesData.Query("dbo.SystemGuide_NoteList",InformationPagesData.P("@Actor",SqlDbType.Int,SessionManager.GetInstance.Users.UserID))
+   End If
+   Response.Write((New JavaScriptSerializer()).Serialize(New With {.guideNotes=ContentManagementData.Records(guideNotes),.hr=ContentManagementData.Records(hr),.customer=customer,.rows=ContentManagementData.Records(rows),.feedback=ContentManagementData.Records(feedback),.correspondence=ContentManagementData.Records(correspondence),.unreadCorrespondence=unreadCorrespondence}))
   Catch ex As Exception
    Dim http=TryCast(ex,HttpException),sql=TryCast(ex,SqlException)
    Response.StatusCode=If(http IsNot Nothing,http.GetHttpCode(),If(sql IsNot Nothing AndAlso sql.Number=51911,401,If(sql IsNot Nothing AndAlso (sql.Number=51500 OrElse sql.Number=51801),403,500))) : Response.TrySkipIisCustomErrors=True

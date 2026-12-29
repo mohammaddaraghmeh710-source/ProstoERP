@@ -12,7 +12,7 @@ Public Class ContentManagementAjax
         Response.Cache.SetCacheability(HttpCacheability.NoCache) : Response.Cache.SetNoStore()
         Response.ContentType = "application/json; charset=utf-8"
         Response.AddHeader("X-Content-Type-Options", "nosniff")
-        Dim staged As String = Nothing
+        Dim staged As New List(Of String)
         Try
             If SessionManager.GetInstance.Users Is Nothing Then Throw New HttpException(401, "يلزم تسجيل الدخول.")
             If Request.HttpMethod <> "POST" Then Throw New HttpException(405, "طلب غير مسموح.")
@@ -20,46 +20,47 @@ Public Class ContentManagementAjax
             If String.IsNullOrEmpty(token) OrElse Request.Headers("X-Content-CSRF") <> token Then Throw New HttpException(403, "انتهت صلاحية النموذج؛ أعد فتح الصفحة.")
             Dim actor = SessionManager.GetInstance.Users.UserID, kind = Request.QueryString("kind"), action = Request.QueryString("action")
             ContentManagementData.RequireAdmin(actor)
-            If Not {"pages", "news"}.Contains(kind) OrElse Not {"list", "editor", "save", "delete"}.Contains(action) Then Throw New HttpException(400, "طلب غير صحيح.")
-            If Request.ContentLength > 11534336 Then Throw New ArgumentException("الملف أكبر من الحجم المسموح.")
-            Dim serializer As New JavaScriptSerializer With {.MaxJsonLength = 1000000}
+            Dim commonAction = {"list", "editor", "save", "delete"}.Contains(action)
+            Dim newsAction = kind = "news" AndAlso {"history", "preview", "restore"}.Contains(action)
+            If Not {"pages", "news"}.Contains(kind) OrElse Not (commonAction OrElse newsAction) Then Throw New HttpException(400, "طلب غير صحيح.")
+            Dim serializer As New JavaScriptSerializer With {.MaxJsonLength = Integer.MaxValue}
             ' Only this explicit JSON payload can contain HTML; all fields are validated/sanitized before writes.
             Dim raw = Request.Unvalidated.Form("payload")
-            If raw Is Nothing OrElse raw.Length > 300000 Then Throw New ArgumentException("بيانات النموذج غير صحيحة.")
+            If raw Is Nothing OrElse (action <> "save" AndAlso raw.Length > 300000) Then Throw New ArgumentException("بيانات النموذج غير صحيحة.")
             Dim data = serializer.Deserialize(Of Collections.Generic.Dictionary(Of String, Object))(raw), result As Object
             Select Case action
                 Case "list"
                     result = ContentManagementData.Listing(actor, kind)
                 Case "editor"
                     result = ContentManagementData.Editor(actor, kind, ContentManagementData.Number(data, "id"))
+                Case "history"
+                    result = ContentManagementData.NewsHistory(actor, ContentManagementData.Number(data, "id", 1))
+                Case "preview"
+                    result = ContentManagementData.NewsVersionPreview(actor, ContentManagementData.Number(data, "id", 1), ContentManagementData.Number(data, "version", 1))
+                Case "restore"
+                    result = New With {.id = ContentManagementData.WriteNews(actor, data, "restore", Nothing)}
                 Case "save"
                     If Not {"0", "1"}.Contains(ContentManagementData.Text(data, "active", 1, True)) Then Throw New ArgumentException("اختر حالة صحيحة.")
                     Dim id As Integer
                     If kind = "pages" Then
                         id = ContentManagementData.SavePage(actor, data)
                     Else
-                        staged = StageImage(Request.Files("image"))
-                        id = ContentManagementData.WriteNews(actor, data, False, staged)
+                        Dim image = StageImage(Request.Files("image"), staged)
+                        id = ContentManagementData.WriteNews(actor, data, "save", image)
                     End If
-                    staged = Nothing
+                    staged.Clear()
                     result = New With {.id = id}
                 Case Else
                     If kind = "pages" Then
                         InformationPagesData.Query("dbo.Delete_Information_Page", InformationPagesData.P("@Actor", SqlDbType.Int, actor), InformationPagesData.P("@ID", SqlDbType.Int, ContentManagementData.Number(data, "id", 1)), InformationPagesData.P("@ExpectedVersion", SqlDbType.Int, ContentManagementData.Number(data, "version", 1)))
                     Else
-                        ContentManagementData.WriteNews(actor, data, True, Nothing)
+                        ContentManagementData.WriteNews(actor, data, "delete", Nothing)
                     End If
                     result = New With {.deleted = True}
             End Select
             Response.Write(serializer.Serialize(result))
         Catch ex As Exception
-            If staged IsNot Nothing Then
-                Try
-                    File.Delete(Server.MapPath("~" & staged))
-                Catch cleanup As Exception
-                    System.Diagnostics.Trace.TraceError("Staged news image cleanup: {0}", cleanup.GetType().Name)
-                End Try
-            End If
+            FileManagerStorage.RemoveUncommitted(staged)
             Dim sql = TryCast(ex, System.Data.SqlClient.SqlException), http = TryCast(ex, HttpException)
             Response.StatusCode = If(http IsNot Nothing, http.GetHttpCode(), If(TypeOf ex Is ArgumentException, 422, If(sql IsNot Nothing AndAlso {51600, 51604, 51950, 51951, 51952}.Contains(sql.Number), 409, 500)))
             Response.TrySkipIisCustomErrors = True
@@ -69,7 +70,7 @@ Public Class ContentManagementAjax
         End Try
         Context.ApplicationInstance.CompleteRequest()
     End Sub
-    Private Function StageImage(upload As HttpPostedFile) As String
+    Private Function StageImage(upload As HttpPostedFile, staged As List(Of String)) As String
         If upload Is Nothing OrElse (upload.ContentLength = 0 AndAlso String.IsNullOrEmpty(upload.FileName)) Then Return Nothing
         If upload.ContentLength < 12 OrElse upload.ContentLength > 10485760 Then Throw New ArgumentException("ارفع صورة صحيحة حتى 10 ميجابايت.")
         Dim extension = Path.GetExtension(upload.FileName).ToLowerInvariant(), bytes As Byte()
@@ -101,17 +102,11 @@ Public Class ContentManagementAjax
             End Try
             extension = ".png"
         End If
-        Dim url = "/FileManager/News/" & Guid.NewGuid().ToString("N") & extension, target = Server.MapPath("~" & url)
-        Directory.CreateDirectory(Path.GetDirectoryName(target))
-        Try
-            Using output As New FileStream(target, FileMode.CreateNew, FileAccess.Write, FileShare.None)
-                output.Write(bytes, 0, bytes.Length)
-            End Using
-        Catch
-            If File.Exists(target) Then File.Delete(target)
-            Throw
-        End Try
-        Return url
+        Dim relativePath = FileManagerStorage.CreatePath(FileManagerStorage.News, extension)
+        Using source As New MemoryStream(bytes, False)
+            FileManagerStorage.Save(FileManagerStorage.News, relativePath, source, staged)
+        End Using
+        Return "/" & relativePath
     End Function
     Protected Overrides Sub Render(writer As HtmlTextWriter)
     End Sub

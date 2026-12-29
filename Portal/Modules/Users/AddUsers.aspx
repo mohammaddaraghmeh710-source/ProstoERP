@@ -15,7 +15,7 @@
 
             <div class="container-xxl flex-grow-1 container-p-y">
                 <div class="card mb-4 cvv-code-mask" style="min-height: -webkit-fill-available;">
-                    <h5 class="card-header">إضافة مستخدم جديد</h5>
+                    <h5 class="card-header">إضافة موظف</h5>
                     <div class="card-body">
 
                         <!-- نوع المستخدم -->
@@ -37,6 +37,7 @@
                             </div>
                         </div>
 
+<div class="form-check mb-3"><asp:CheckBox ID="cbIsHR" runat="server" Text="موظف موارد بشرية HR" /></div>
                         <!-- بيانات المستخدم الأساسية (تظهر بعد اختيار نوع المستخدم) -->
                         <h6 class="fw-normal">2. بيانات المستخدم</h6>
 
@@ -96,7 +97,7 @@
 
                                 <div class="col-md-4">
                                     <label class="form-label">اسم المستخدم</label>
-                                    <asp:TextBox ID="txtUserName" runat="server" CssClass="form-control" />
+                                    <asp:TextBox ID="txtUserName" autocomplete="off" runat="server" CssClass="form-control" />
                                     <asp:RequiredFieldValidator ID="rfvUserName" runat="server"
                                         ControlToValidate="txtUserName"
                                         ErrorMessage="حقل إجباري"
@@ -108,7 +109,7 @@
 
                                 <div class="col-md-4">
                                     <label class="form-label">كلمة المرور</label>
-                                    <asp:TextBox ID="txtPassword" runat="server" CssClass="form-control" TextMode="Password" />
+                                    <asp:TextBox ID="txtPassword" autocomplete="new-password" runat="server" CssClass="form-control" TextMode="Password" />
                                     <asp:RequiredFieldValidator ID="rfvPassword" runat="server"
                                         ControlToValidate="txtPassword"
                                         ErrorMessage="حقل إجباري"
@@ -267,10 +268,12 @@
                         </div>
 
                         <!-- الأزرار -->
+                        <asp:HiddenField ID="careerData" runat="server" EnableViewState="false" />
+                        <section class="mt-4 border-top pt-3" data-career-fields="1" hidden></section>
                         <div class="pt-4">
                             <asp:Button ID="btnSave" runat="server" CssClass="btn btn-primary me-sm-3 me-1"
                                 Text="حفظ" ValidationGroup="SaveForm" OnClick="btnSave_Click" />
-                            <asp:Button ID="btnCancel" runat="server" CssClass="btn btn-label-secondary"
+                            <asp:Button ID="btnCancel" CausesValidation="false" runat="server" CssClass="btn btn-label-secondary"
                                 Text="إغلاق" OnClick="btnCancel_Click" />
                         </div>
 

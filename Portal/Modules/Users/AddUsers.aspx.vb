@@ -4,6 +4,12 @@ Imports AjaxControlToolkit
 Public Class AddUsers
     Inherits PageBase
 
+    Protected Sub Career_PreRender(sender As Object,e As EventArgs) Handles Me.PreRender
+        If SessionManager.GetInstance.Users IsNot Nothing AndAlso SessionManager.GetInstance.Users.UserType=1 Then
+            careerData.Value=StaffCareer.FormData(Me,0)
+        End If
+    End Sub
+
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As EventArgs) Handles Me.Load
         If SessionManager.GetInstance.Users Is Nothing Then
             SystemAdministrationUI.Redirect(Me, "/login.aspx")
@@ -28,7 +34,7 @@ Public Class AddUsers
     Private Sub FillUserTypes()
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
             Dim data = db.Select_Users_Types_All() _
-                     .Where(Function(x) x.IsDeleted = 0 AndAlso x.ID <> 7) _
+                     .Where(Function(x) x.IsDeleted = 0 AndAlso (x.IsActive = True) AndAlso x.ID <> 7) _
                      .ToList()
             ddlUserType.DataSource = data
             ddlUserType.DataTextField = "Title_Ar"
@@ -54,7 +60,7 @@ Public Class AddUsers
     Private Sub FillGenders()
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
             Dim data = db.Select_Genders_All() _
-                     .Where(Function(x) x.IsDeleted = 0) _
+                     .Where(Function(x) x.IsDeleted = 0 AndAlso (x.IsActive = True)) _
                      .ToList()
             ddlGender.DataSource = data
             ddlGender.DataTextField = "Title_Ar"
@@ -67,7 +73,7 @@ Public Class AddUsers
     Private Sub FillNationalities()
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
             Dim data = db.Select_Nationalities_All() _
-                     .Where(Function(x) x.IsDeleted = 0) _
+                     .Where(Function(x) x.IsDeleted = 0 AndAlso (x.IsActive = True)) _
                      .ToList()
             ddlNationality.DataSource = data
             ddlNationality.DataTextField = "Title_Ar"
@@ -80,7 +86,7 @@ Public Class AddUsers
     Private Sub FillBrands()
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
             Dim data = db.Select_Brands_All() _
-                     .Where(Function(x) x.IsDeleted = 0) _
+                     .Where(Function(x) x.IsDeleted = 0 AndAlso (x.IsActive = True)) _
                      .ToList()
             ddlBrand.DataSource = data
             ddlBrand.DataTextField = "Title_Ar"
@@ -98,7 +104,7 @@ Public Class AddUsers
 
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
             Dim data = db.Select_Branches_ByBrandID(brandId.Value) _
-                     .Where(Function(x) x.IsDeleted = 0) _
+                     .Where(Function(x) x.IsDeleted = 0 AndAlso (x.IsActive = True)) _
                      .ToList()
             ddlBranch.DataSource = data
             ddlBranch.DataTextField = "Title_Ar"
@@ -116,7 +122,7 @@ Public Class AddUsers
 
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
             Dim data = db.Select_Departments_ByBranchID(branchId.Value) _
-                     .Where(Function(x) x.IsDeleted = 0) _
+                     .Where(Function(x) x.IsDeleted = 0 AndAlso (x.IsActive = True)) _
                      .ToList()
             ddlDepartment.DataSource = data
             ddlDepartment.DataTextField = "Title_Ar"
@@ -134,7 +140,7 @@ Public Class AddUsers
 
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
             Dim data = db.Select_JobTitles_ByDepartmentID(departmentId.Value) _
-                     .Where(Function(x) x.IsDeleted = 0) _
+                     .Where(Function(x) x.IsDeleted = 0 AndAlso (x.IsActive = True)) _
                      .ToList()
             ddlJobTitle.DataSource = data
             ddlJobTitle.DataTextField = "Title_Ar"
@@ -147,7 +153,7 @@ Public Class AddUsers
     Private Sub FillShifts()
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
             Dim data = db.Select_Shift_All() _
-                     .Where(Function(x) x.IsDeleted = 0) _
+                     .Where(Function(x) x.IsDeleted = 0 AndAlso (x.IsActive = True)) _
                      .ToList()
             ddlShift.DataSource = data
             ddlShift.DataTextField = "Title_Ar"
@@ -261,6 +267,14 @@ Public Class AddUsers
                 rfvBrand.Enabled = True
                 rfvBranch.Enabled = True
 
+            Case 6
+                pnlBrand.Visible=True
+                pnlBranch.Visible=True
+                pnlDepartment.Visible=True
+                pnlShift.Visible=True
+                rfvBrand.Enabled=True
+                rfvBranch.Enabled=True
+                rfvDepartment.Enabled=True
         End Select
     End Sub
 
@@ -327,18 +341,18 @@ Public Class AddUsers
         Dim genderId As Integer? = If(String.IsNullOrEmpty(ddlGender.SelectedValue), CType(Nothing, Integer?), CInt(ddlGender.SelectedValue))
         Dim nationalityId As Integer? = If(String.IsNullOrEmpty(ddlNationality.SelectedValue), CType(Nothing, Integer?), CInt(ddlNationality.SelectedValue))
 
-        Dim brandId As Integer? = If(String.IsNullOrEmpty(ddlBrand.SelectedValue), CType(Nothing, Integer?), CInt(ddlBrand.SelectedValue))
-        Dim branchId As Integer? = If(String.IsNullOrEmpty(ddlBranch.SelectedValue), CType(Nothing, Integer?), CInt(ddlBranch.SelectedValue))
-        Dim deptId As Integer? = If(String.IsNullOrEmpty(ddlDepartment.SelectedValue), CType(Nothing, Integer?), CInt(ddlDepartment.SelectedValue))
-        Dim jobId As Integer? = If(String.IsNullOrEmpty(ddlJobTitle.SelectedValue), CType(Nothing, Integer?), CInt(ddlJobTitle.SelectedValue))
-        Dim shiftId As Integer? = If(String.IsNullOrEmpty(ddlShift.SelectedValue), CType(Nothing, Integer?), CInt(ddlShift.SelectedValue))
+        Dim brandId As Integer? = If(Not pnlBrand.Visible OrElse String.IsNullOrEmpty(ddlBrand.SelectedValue), CType(Nothing, Integer?), CInt(ddlBrand.SelectedValue))
+        Dim branchId As Integer? = If(Not pnlBranch.Visible OrElse String.IsNullOrEmpty(ddlBranch.SelectedValue), CType(Nothing, Integer?), CInt(ddlBranch.SelectedValue))
+        Dim deptId As Integer? = If(Not pnlDepartment.Visible OrElse String.IsNullOrEmpty(ddlDepartment.SelectedValue), CType(Nothing, Integer?), CInt(ddlDepartment.SelectedValue))
+        Dim jobId As Integer? = If(Not pnlJobTitle.Visible OrElse String.IsNullOrEmpty(ddlJobTitle.SelectedValue), CType(Nothing, Integer?), CInt(ddlJobTitle.SelectedValue))
+        Dim shiftId As Integer? = If(Not pnlShift.Visible OrElse String.IsNullOrEmpty(ddlShift.SelectedValue), CType(Nothing, Integer?), CInt(ddlShift.SelectedValue))
 
         Dim fullNameAr = txtFullNameAr.Text
         Dim fullNameEn = txtFullNameEn.Text
         Dim phone = txtPhone.Text
         Dim mobile = txtMobile.Text
         Dim email = txtEmail.Text
-        Dim userName = txtUserName.Text
+        Dim userName = txtUserName.Text.Trim()
 
         Dim encryptor As New Echo.Encrptor.TripleDesEncryptor()
         Dim encryptedPassword As String = encryptor.Encrypt(txtPassword.Text)
@@ -356,7 +370,13 @@ Public Class AddUsers
         End If
 
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
-            db.Insert_UsersMembers(typeId,
+            db.Connection.Open()
+            Using tx = DirectCast(db.Connection, System.Data.SqlClient.SqlConnection).BeginTransaction()
+                db.Transaction = tx
+                Dim changes As New AdminRecords(Me,db)
+                If Not changes.Employee(0,userName,empNo,CInt(typeId),brandId,branchId,deptId,jobId,shiftId,genderId,nationalityId) Then Return
+
+            Dim added = db.Insert_UsersMembers(typeId,
                                    empNo,
                                    fullNameAr,
                                    fullNameEn,
@@ -375,7 +395,12 @@ Public Class AddUsers
                                    password,
                                    statusId,
                                    Nothing,
-                                   SessionManager.GetInstance.Users.UserID)
+                                   SessionManager.GetInstance.Users.UserID).Single()
+                If Not StaffCareer.Save(Me,db,CInt(added.NewID.Value)) Then Return
+                HRWorkflowData.SetIsHR(DirectCast(db.Connection, System.Data.SqlClient.SqlConnection), tx, SessionManager.GetInstance.Users.UserID, CInt(added.NewID.Value), cbIsHR.Checked)
+                changes.Record(CInt(added.NewID.Value),"create")
+                tx.Commit()
+            End Using
         End Using
 
         If Not SystemAdministrationUI.Complete(Me) Then LBLPOP_ModalPopupExtender.Show()

@@ -131,12 +131,18 @@ Public Class ManageDepartments
 
                     Case "DeleteItem"
                         Dim ID As Integer = CType(e.CommandArgument, Integer)
-                        db.Update_Departments_IsDelete_ByID(ID, True)
+                        Using changes As New AdminRecords(Me,db)
+                            If Not changes.CanDelete(ID) Then Return
+                            db.Update_Departments_IsDelete_ByID(ID, True)
+                            changes.Record(ID,"delete")
+                            changes.Commit()
+                            ScriptManager.RegisterStartupScript(Me,Me.GetType(),"deleted","SystemAdministration.notice('تم حذف السجل بنجاح.');",True)
+                        End Using
                         FillData()
                 End Select
 
             Catch ex As Exception
-                ' add log if needed
+                AdminRecords.Warn(Me,"تعذّر إكمال الإجراء. راجع ارتباطات السجل وأعد المحاولة.")
             End Try
         End Using
     End Sub

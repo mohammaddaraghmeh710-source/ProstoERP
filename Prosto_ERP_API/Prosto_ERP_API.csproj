@@ -213,11 +213,11 @@
     <Compile Include="Controllers\EmailNotificationController.cs" />
     <Compile Include="Authentication\IntegrationBasicAuthenticationAttribute.cs" />
     <Compile Include="Controllers\CircularsController.cs" />
-    <Compile Include="Controllers\FeedbackController.cs" />
+    <Compile Include="Controllers\RetiredFeedbackController.cs" />
+    <Compile Include="Mobile\MobileRequestSupport.cs" />
+    <Compile Include="Mobile\MobileFileManagerStorage.cs" />
     <Compile Include="Controllers\CorrespondenceController.cs" />
     <Compile Include="Mobile\CorrespondenceFiles.cs" />
-    <Compile Include="Mobile\FeedbackFiles.cs" />
-    <Compile Include="Controllers\CustomerFeedbackController.cs" />
     <Compile Include="Controllers\CustomerPortalController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\ValuesController.cs" />

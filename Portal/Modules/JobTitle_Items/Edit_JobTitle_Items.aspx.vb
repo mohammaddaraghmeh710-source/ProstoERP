@@ -5,8 +5,6 @@ Imports AjaxControlToolkit
 Public Class Edit_JobTitle_Items
     Inherits PageBase
 
-    Private WorkingMethodVideo_path As String = Nothing
-    Private EvaluationMethodVideo_path As String = Nothing
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As EventArgs) Handles Me.Load
 
@@ -61,13 +59,14 @@ Public Class Edit_JobTitle_Items
             ' Keep the current historical supplier available for unchanged edits.
             FillSuppliers(row.Supplier_Account_ID)
             ddlSupplier.Attributes("data-current-account") = Convert.ToString(row.Supplier_Account_ID)
+            ddlSupplier.Attributes("data-current-maintenance")=Convert.ToString(row.MaintenanceCompanyID)
             If row.Supplier_Account_ID IsNot Nothing Then
                 ddlSupplier.SelectedValue = row.Supplier_Account_ID.ToString()
             Else
                 ddlSupplier.SelectedValue = ""
             End If
 
-            If row.MaintenanceCompanyID IsNot Nothing Then
+            If row.MaintenanceCompanyID IsNot Nothing AndAlso ddlMaintenanceCompany.Items.FindByValue(row.MaintenanceCompanyID.ToString()) IsNot Nothing Then
                 ddlMaintenanceCompany.SelectedValue = row.MaintenanceCompanyID.ToString()
             Else
                 ddlMaintenanceCompany.SelectedValue = ""
@@ -79,22 +78,12 @@ Public Class Edit_JobTitle_Items
                 ddlItemType.SelectedValue = ""
             End If
 
-            ' سياسات
-            txtPolicies_Ar.Text = If(row.Policies_Ar, "")
-            txtPolicies_En.Text = If(row.Policies_En, "")
 
             ' الحالة
             ddlIsActive.SelectedValue = If(Convert.ToBoolean(row.IsActive), "1", "0")
 
             ' فيديوهات حالية (حفظها في Hidden للاحتفاظ بها إن لم يتم رفع جديد)
-            hdnWorkingVideoAr.Value = If(row.Working_Method_Video_Ar, "")
-            hdnWorkingVideoEn.Value = If(row.Working_Method_Video_En, "")
-            hdnEvalVideoAr.Value = If(row.Evaluation_Method_Video_Ar, "")
-            hdnEvalVideoEn.Value = If(row.Evaluation_Method_Video_En, "")
 
-            ' عرض اسم الفيديو الحالي (اختياري)
-            litWorkingCurrent.Text = If(String.IsNullOrEmpty(hdnWorkingVideoAr.Value), "<span class='text-muted'>لا يوجد فيديو حالي</span>", "<span class='text-success'>يوجد فيديو حالي</span>")
-            litEvalCurrent.Text = If(String.IsNullOrEmpty(hdnEvalVideoAr.Value), "<span class='text-muted'>لا يوجد فيديو حالي</span>", "<span class='text-success'>يوجد فيديو حالي</span>")
 
             '================ الهيكل التنظيمي =================
             Dim jobTitleId As Integer = CInt(row.JobTitle_ID)
@@ -326,14 +315,14 @@ Public Class Edit_JobTitle_Items
     End Function
 
     Private Sub FillMaintenanceCompanies()
-        Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
-            Dim data = db.Select_Maintenance_Companies_All().ToList()
-            ddlMaintenanceCompany.DataSource = data
-            ddlMaintenanceCompany.DataTextField = "Title_Ar"
-            ddlMaintenanceCompany.DataValueField = "ID"
-            ddlMaintenanceCompany.DataBind()
-        End Using
-        ddlMaintenanceCompany.Items.Insert(0, New ListItem("اختر شركة الصيانة", ""))
+        ddlMaintenanceCompany.Items.Clear()
+        For Each row As System.Data.DataRow In CRMData.Query("dbo.CRM_Maintenance_Options",CRMData.P("@Actor_ID",System.Data.SqlDbType.Int,SessionManager.GetInstance.Users.UserID),CRMData.P("@Include_Unavailable",System.Data.SqlDbType.Bit,True)).Rows
+            Dim item As New ListItem(Convert.ToString(row("Name_AR")),Convert.ToString(row("ID")))
+            item.Attributes("data-brand-ids")=Convert.ToString(row("Brand_IDs"))
+            item.Attributes("data-available")=If(CBool(row("Is_Available")),"1","0")
+            ddlMaintenanceCompany.Items.Add(item)
+        Next
+        ddlMaintenanceCompany.Items.Insert(0,New ListItem("اختر عميل الصيانة",""))
     End Sub
 
     Private Sub FillItemTypes()
@@ -383,50 +372,28 @@ Public Class Edit_JobTitle_Items
         Dim nameAr As String = txtTitleAr.Text
         Dim nameEn As String = txtTitleEn.Text
 
-        '================= الفيديوهات =================
         ' لو تم رفع جديد: نأخذ الجديد، وإلا نحتفظ بالقديم من Hidden
-
-        Dim wm = SaveWorkingMethodVideoFromSession()
-        If wm IsNot Nothing AndAlso wm.Count > 0 Then
-            For Each f In wm
-                WorkingMethodVideo_path = f.Key
-                Exit For
-            Next
-        Else
-            WorkingMethodVideo_path = hdnWorkingVideoAr.Value
-        End If
-
-        Dim ev = SaveEvaluationMethodVideoFromSession()
-        If ev IsNot Nothing AndAlso ev.Count > 0 Then
-            For Each f In ev
-                EvaluationMethodVideo_path = f.Key
-                Exit For
-            Next
-        Else
-            EvaluationMethodVideo_path = hdnEvalVideoAr.Value
-        End If
 
         Dim isActive As Boolean = (ddlIsActive.SelectedValue = "1")
 
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
-            db.Update_JobTitle_Items_ByID(
-                id,
-                jobTitleId,
-                nameAr,
-                nameEn,
-                toolNumber,
-                supplierAccountId,
-                maintenanceId,
-                itemTypeId,
-                txtPolicies_Ar.Text,
-                txtPolicies_En.Text,
-                WorkingMethodVideo_path,
-                WorkingMethodVideo_path,
-                EvaluationMethodVideo_path,
-                EvaluationMethodVideo_path,
-                SessionManager.GetInstance.Users.UserID,
-                isActive
-            )
+            Using changes As New AdminRecords(Me,db)
+                If Not changes.Valid(ID,NameAr,NameEn,jobTitleId,toolNumber) Then Return
+                db.Update_JobTitle_Items_ByID(
+                    id,
+                    jobTitleId,
+                    nameAr,
+                    nameEn,
+                    toolNumber,
+                    supplierAccountId,
+                    maintenanceId,
+                    itemTypeId,
+                    SessionManager.GetInstance.Users.UserID,
+                    isActive
+                )
+                changes.Record(ID,"edit")
+                changes.Commit()
+            End Using
         End Using
 
         If Not SystemAdministrationUI.Complete(Me) Then LBLPOP_ModalPopupExtender.Show()
@@ -442,24 +409,19 @@ Public Class Edit_JobTitle_Items
 
     '================= Ajax Upload =================
 
-    Protected Sub WorkingMethodVideo_UploadComplete(sender As Object, e As AjaxFileUploadEventArgs)
-        Try
-            SaveWorkingMethodVideoOnSession(e.FileName, SystemAdministrationUI.UploadExtension(e.FileName,False), e.GetContents())
-        Catch
-        End Try
-    End Sub
 
-    Protected Sub WorkingMethodVideo_UploadStart(sender As Object, e As AjaxFileUploadStartEventArgs)
-    End Sub
 
-    Protected Sub EvaluationMethodVideo_UploadComplete(sender As Object, e As AjaxFileUploadEventArgs)
-        Try
-            SaveEvaluationMethodVideoOnSession(e.FileName, SystemAdministrationUI.UploadExtension(e.FileName,False), e.GetContents())
-        Catch
-        End Try
+    Protected Sub MaintenanceMetadata(sender As Object,e As EventArgs) Handles Me.PreRender
+        If SessionManager.GetInstance.Users Is Nothing Then Return
+        Dim lookup=CRMData.Query("dbo.CRM_Maintenance_Options",CRMData.P("@Actor_ID",System.Data.SqlDbType.Int,SessionManager.GetInstance.Users.UserID),CRMData.P("@Include_Unavailable",System.Data.SqlDbType.Bit,True))
+        For Each item As ListItem In ddlMaintenanceCompany.Items
+            For Each row As System.Data.DataRow In lookup.Rows
+                If item.Value<>Convert.ToString(row("ID")) Then Continue For
+                item.Attributes("data-brand-ids")=Convert.ToString(row("Brand_IDs"))
+                item.Attributes("data-available")=If(CBool(row("Is_Available")),"1","0")
+            Next
+        Next
+        ddlMaintenanceCompany.Attributes("data-current-account")=ddlSupplier.Attributes("data-current-maintenance")
+        ddlMaintenanceCompany.Attributes("data-current-brand")=ddlSupplier.Attributes("data-current-brand")
     End Sub
-
-    Protected Sub EvaluationMethodVideo_UploadStart(sender As Object, e As AjaxFileUploadStartEventArgs)
-    End Sub
-
 End Class

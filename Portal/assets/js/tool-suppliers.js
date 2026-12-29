@@ -9,8 +9,9 @@
 
     function initialize() {
         var brand = document.querySelector('select[data-tool-brand]');
-        var supplier = document.querySelector('select[data-tool-suppliers]');
-        if (!brand || !supplier) return;
+        var suppliers = document.querySelectorAll('select[data-tool-suppliers],select[data-tool-maintenance]');
+        suppliers.forEach(function(supplier){
+        if (!brand) return;
         // Keep all server-rendered options registered for ASP.NET event validation.
         if (!supplier._toolSupplierOptions) {
             supplier._toolSupplierOptions = Array.from(supplier.options).map(function (option) { return option.cloneNode(true); });
@@ -19,11 +20,11 @@
             brand._toolSupplierChangeBound = true;
             jQuery(brand).on('change.toolSupplier', function (event) {
                 // Select2 emits a jQuery change rather than a native DOM event.
-                var current = document.querySelector('select[data-tool-suppliers]');
-                if (!event.originalEvent && current) filter(brand, current);
+                if (!event.originalEvent) document.querySelectorAll('select[data-tool-suppliers],select[data-tool-maintenance]').forEach(function(current){filter(brand,current);});
             });
         }
         filter(brand, supplier);
+        });
     }
 
     function filter(brand, supplier) {
@@ -53,11 +54,11 @@
         if (window.jQuery && jQuery.fn.select2) {
             jQuery(supplier).select2({
                 width: '100%', dir: 'rtl', dropdownParent: jQuery(supplier).parent(), minimumResultsForSearch: 0,
+                language: { searchPlaceholder: supplier.hasAttribute('data-tool-maintenance') ? 'بحث باسم عميل الصيانة...' : 'بحث باسم المورد...', noResults: function () { return 'لا يوجد عميل مطابق للعلامة التجارية'; } },
                 matcher: function (params, data) {
                     if (!params.term || normalize(data.text).indexOf(normalize(params.term)) >= 0) return data;
                     return null;
-                },
-                language: { noResults: function () { return 'لا يوجد مورد مطابق للعلامة التجارية'; } }
+                }
             });
         }
     }
@@ -65,8 +66,7 @@
     // Capture before the existing organization cascade's asynchronous postback.
     document.addEventListener('change', function (event) {
         if (!event.target.matches('select[data-tool-brand]')) return;
-        var supplier = document.querySelector('select[data-tool-suppliers]');
-        if (supplier) filter(event.target, supplier);
+        document.querySelectorAll('select[data-tool-suppliers],select[data-tool-maintenance]').forEach(function(supplier){filter(event.target,supplier);});
     }, true);
 
     function setup() {

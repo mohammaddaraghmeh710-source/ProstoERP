@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory)][string]$TestConnection,[switch]$MultiBrandOnly,[switch]$FeedbackOnly)
+param([Parameter(Mandatory)][string]$TestConnection,[switch]$MultiBrandOnly,[switch]$FeedbackOnly)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Web
 $builder=[Data.SqlClient.SqlConnectionStringBuilder]::new($TestConnection)
@@ -19,7 +19,7 @@ try {
  [void][IO.Directory]::CreateDirectory((Join-Path $stage 'bin'));[void][IO.Directory]::CreateDirectory((Join-Path $stage 'CustomerPortal'));[void][IO.Directory]::CreateDirectory($output)
  Copy-Item -Path (Join-Path $portal 'bin/*.dll') -Destination (Join-Path $stage 'bin') -Force
  foreach($file in @('Login.aspx','Customer.Master')){Copy-Item -LiteralPath (Join-Path $portal $file) -Destination $stage}
- foreach($file in @('Circulars.aspx','CircularFile.aspx','Dashboard.aspx','InformationPage.aspx','NewsDetail.aspx','Logo.aspx','Feedback.aspx','FeedbackDetail.aspx','FeedbackFile.aspx')){Copy-Item -LiteralPath (Join-Path $portal ('CustomerPortal/'+$file)) -Destination (Join-Path $stage 'CustomerPortal')}
+ foreach($file in @('News.aspx','Circulars.aspx','CircularFile.aspx','Dashboard.aspx','InformationPage.aspx','NewsDetail.aspx','Logo.aspx','Feedback.aspx','FeedbackDetail.aspx','FeedbackFile.aspx')){Copy-Item -LiteralPath (Join-Path $portal ('CustomerPortal/'+$file)) -Destination (Join-Path $stage 'CustomerPortal')}
  $config=[xml](Get-Content (Join-Path $portal 'Web.config'));($config.configuration.connectionStrings.add|Where-Object name -eq 'Prosto_ERP_ConnectionConnection').connectionString=$TestConnection;$config.Save((Join-Path $stage 'Web.config'))
  $assembly=Join-Path $stage 'bin/CustomerPortalPageTests.dll'
  Copy-Item -LiteralPath (Join-Path $portal 'Site.Master') -Destination $stage
@@ -38,7 +38,7 @@ try {
  Copy-Item -LiteralPath (Join-Path $portal 'CircularReader.aspx') -Destination $stage
  Copy-Item -LiteralPath (Join-Path $portal 'Modules/ContentManagementAjax.aspx') -Destination (Join-Path $stage 'Modules')
  [void][IO.Directory]::CreateDirectory((Join-Path $stage 'Controls'));Copy-Item -LiteralPath (Join-Path $portal 'Controls/ContentManagement.ascx') -Destination (Join-Path $stage 'Controls')
- foreach($control in @('CircularManagement.ascx','CircularNotifications.ascx','CircularReader.ascx','SystemAdminWorkspace.ascx')){Copy-Item -LiteralPath (Join-Path $portal ('Controls/'+$control)) -Destination (Join-Path $stage 'Controls')}
+ foreach($control in @('FeedbackWizardSteps.ascx','PortalNews.ascx','CircularManagement.ascx','CircularNotifications.ascx','CircularReader.ascx','SystemAdminWorkspace.ascx')){Copy-Item -LiteralPath (Join-Path $portal ('Controls/'+$control)) -Destination (Join-Path $stage 'Controls')}
  $web=$config.configuration.'system.web';$modules=$web.httpModules
  if($null -eq $modules){$modules=$config.CreateElement('httpModules');[void]$web.AppendChild($modules)}
  $module=$config.CreateElement('add');$module.SetAttribute('name','NewsPortalTestIdentity');$module.SetAttribute('type','NewsPortalTestIdentity, CustomerPortalPageTests');[void]$modules.AppendChild($module);$config.Save((Join-Path $stage 'Web.config'))
@@ -50,10 +50,18 @@ try {
  [void](Page '/CustomerPortal/Dashboard.aspx');Assert ($hostObject.Status -eq 302 -and $hostObject.Location -like '*Login.aspx?kind=customer') 'Dashboard requires customer login'
  [void](Login);Assert ($hostObject.Status -eq 302 -and $hostObject.Location -like '*CustomerPortal/Dashboard.aspx') 'Real customer login redirects to dashboard'
  $html=Page '/CustomerPortal/Dashboard.aspx?accountID=2';[IO.File]::WriteAllText((Join-Path $output 'dashboard.html'),$html,[Text.UTF8Encoding]::new($true));Assert ($hostObject.Status -eq 200 -and $html.Contains('عميل الاختبار') -and $html.Contains('جهة العميل الأول') -and -not $html.Contains('جهة عميل آخر')) ('Dashboard renders own profile and contacts; forged accountID is ignored (HTTP '+$hostObject.Status+')')
- Assert ($html -match 'page-profile.css' -and $html -match 'profile-banner.png' -and $html -match '/CustomerPortal/WorkGuide.aspx' -and $html -notmatch 'href="/CustomerPortal/Guide.aspx|PasswordHash|SecurityStamp') 'Profile Template and customer work-guide navigation render without sensitive fields'
+ Assert ($html -match 'page-profile.css' -and $html -match 'profile-banner.png' -and $html -notmatch '/CustomerPortal/WorkGuide.aspx' -and $html -notmatch 'href="/CustomerPortal/Guide.aspx|PasswordHash|SecurityStamp') 'Profile Template and customer navigation render without sensitive fields'
  [IO.File]::WriteAllText((Join-Path $output 'dashboard.html'),$html,[Text.UTF8Encoding]::new($true))
  [void](Page '/CustomerPortal/Logo.aspx?id=2');Assert ($hostObject.Status -eq 302 -and $hostObject.Location -like '*customer-default.svg') 'Own-logo endpoint uses default and ignores other customer IDs'
- if($FeedbackOnly){. (Join-Path $PSScriptRoot '../Employee_Feedback/Test-WorkspacePages.ps1');return}
+ if($FeedbackOnly){
+  $employeeDirectory=Join-Path $stage 'Modules/Employees';[void][IO.Directory]::CreateDirectory($employeeDirectory)
+  foreach($file in @('Dashboard.aspx','News.aspx','NewsDetail.aspx')){Copy-Item -LiteralPath (Join-Path $portal ('Modules/Employees/'+$file)) -Destination $employeeDirectory}
+  foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot '../AssessmentTraining_Retirement/002_EmployeePortal.sql')),'(?im)^\s*GO\s*$')){if($batch.Trim()){Sql $batch}}
+  foreach($batch in [regex]::Split([IO.File]::ReadAllText((Join-Path $PSScriptRoot '../Circulars/005_ReadState.sql')),'(?im)^\s*GO\s*$')){if($batch.Trim()){Sql $batch}}
+  . (Join-Path $PSScriptRoot '../Employee_Feedback/Test-WorkspacePages.ps1')
+  . (Join-Path $PSScriptRoot 'Test-PortalPresentation.ps1')
+  return
+ }
  if($MultiBrandOnly){. (Join-Path $PSScriptRoot 'Test-DashboardEditing.ps1');. (Join-Path $PSScriptRoot 'Test-MultiBrandContent.ps1');. (Join-Path $PSScriptRoot '../Circulars/Test-TableReaders.ps1');return}
  . (Join-Path $PSScriptRoot 'Test-DashboardEditing.ps1')
  . (Join-Path $PSScriptRoot 'Test-News.ps1')

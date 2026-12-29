@@ -24,18 +24,25 @@ Public Class AddCorrespondence
             Return SessionManager.GetInstance.Users.UserType
         End Get
     End Property
+    Protected Function Permitted(mask As Integer) As Boolean
+        Return (CorrespondenceData.Flags(ActorID) And mask) = mask
+    End Function
     Protected Overrides Sub OnInit(e As EventArgs)
         MyBase.OnInit(e)
+        If SessionManager.GetInstance.Users IsNot Nothing AndAlso Not Permitted(1) Then Throw New HttpException(403,"غير مسموح بإنشاء مراسلة.")
         ViewStateUserKey = Session.SessionID
     End Sub
     Protected Sub Page_Load(sender As Object, e As EventArgs) Handles Me.Load
         If SessionManager.GetInstance.Users Is Nothing Then Response.Redirect("/login.aspx")
-        If Not {1, 2, 3, 4}.Contains(ActorType) Then Response.Redirect("/Modules/Correspondence/ManageCorrespondence.aspx")
+        If Not Permitted(1) Then Throw New HttpException(403,"غير مسموح بإنشاء مراسلة.")
         EnsureUploadDraft()
         pnlAdmin.Visible = ActorType = 1
-        pnlTask.Visible = ActorType <> 4
-        btnSelectAll.Visible = ActorType <> 4
-        lstRecipients.SelectionMode = If(ActorType = 4, ListSelectionMode.Single, ListSelectionMode.Multiple)
+        pnlTask.Visible = Permitted(2)
+        ddlPriority.Enabled = Permitted(8)
+        If Not Permitted(4) Then txtDue.Enabled = False
+        If RelatedID > 0 AndAlso Not Permitted(131) Then Throw New HttpException(403, "نقل التكليف غير مسموح.")
+        btnSelectAll.Visible = Permitted(32)
+        lstRecipients.SelectionMode = If(Not Permitted(32), ListSelectionMode.Single, ListSelectionMode.Multiple)
         If Not IsPostBack Then
             Try
                 CorrespondenceData.FillCatalog(ddlPriority, ActorID, "P")
@@ -45,7 +52,7 @@ Public Class AddCorrespondence
                 ddlShift.Items.Add(New ListItem("جميع الورديات", "0"))
                 If ActorType = 1 Then
                     Using db As New Prosto_ERP_DataClassesDataContext()
-                        For Each item In db.Select_Brands_All()
+                        For Each item In db.Select_Brands_All().Where(Function(b) b.IsActive.GetValueOrDefault() AndAlso Not b.IsDeleted.GetValueOrDefault())
                             ddlBrand.Items.Add(New ListItem(item.Title_Ar, item.ID.ToString()))
                         Next
                         For Each item In db.Select_Shift_All()
@@ -56,7 +63,7 @@ Public Class AddCorrespondence
                 If RelatedID > 0 Then
                     Dim source = CorrespondenceData.ThreadQuery("dbo.Correspondence_Detail", ActorID, RelatedID).Rows(0)
                     If CInt(source("CreatedBy")) <> ActorID OrElse Convert.ToString(source("ClosureKind")) <> "transfer" Then Throw New ArgumentException("التكليف السابق غير متاح لنقل المسؤولية.")
-                    ddlKind.SelectedValue = "2" : ddlKind.Enabled = False : txtDue.Enabled = True
+                    ddlKind.SelectedValue = "2" : ddlKind.Enabled = False : txtDue.Enabled = Permitted(4)
                     txtTitle.Text = Convert.ToString(source("Title"))
                     litRelated.Text = "<div class=""alert alert-secondary"">تكليف جديد مرتبط بالمراسلة رقم " & RelatedID.ToString() & "؛ اختر المسؤول البديل.</div>"
                 End If
@@ -75,11 +82,20 @@ Public Class AddCorrespondence
         lstRecipients.Items.Clear()
         Using db As New Prosto_ERP_DataClassesDataContext()
             For Each person In db.Select_Correspondence_Recipients(ActorID, SelectedNumber(ddlBrand), SelectedNumber(ddlBranch), SelectedNumber(ddlShift))
-                Dim role = If(person.Type = 2, "مدير فرع", If(person.Type = 3, "مدير وردية", "موظف"))
+                Dim role As String
+                Select Case person.Type
+                    Case 1 : role = "مدير نظام"
+                    Case 2 : role = "مدير فرع"
+                    Case 3 : role = "مدير وردية"
+                    Case 5 : role = "مراقب جودة"
+                    Case 6 : role = "مدير قسم"
+                    Case 7 : role = "حساب خارجي"
+                    Case Else : role = "موظف"
+                End Select
                 lstRecipients.Items.Add(New ListItem(person.FullName_Ar & " — " & role, person.ID.ToString()))
             Next
         End Using
-        lblRecipientsHint.Text = If(ActorType = 1 AndAlso SelectedNumber(ddlBrand) = 0, "اختر العلامة التجارية أولاً لعرض الموظفين.", If(lstRecipients.Items.Count = 0, "لا يوجد مستلمون متاحون وفق هذه الخيارات.", If(ActorType = 4, "اختر مدير الفرع أو مدير الوردية.", "عند اختيار أكثر من مستلم تُنشأ محادثة مستقلة لكل شخص.")))
+        lblRecipientsHint.Text = If(ActorType = 1 AndAlso SelectedNumber(ddlBrand) = 0, "اختر العلامة التجارية أولاً لعرض الموظفين.", If(lstRecipients.Items.Count = 0, "لا يوجد مستلمون متاحون وفق هذه الخيارات.", If(Not Permitted(32), "اختر مستلمًا واحدًا من القائمة المتاحة.", "عند اختيار أكثر من مستلم تُنشأ محادثة مستقلة لكل شخص.")))
     End Sub
     Protected Sub Brand_Changed(sender As Object, e As EventArgs)
         Try
@@ -105,7 +121,7 @@ Public Class AddCorrespondence
         End Try
     End Sub
     Protected Sub SelectAll_Click(sender As Object, e As EventArgs)
-        If ActorType = 4 Then Return
+        If Not Permitted(32) Then Return
         For Each item As ListItem In lstRecipients.Items
             item.Selected = True
         Next
@@ -116,11 +132,11 @@ Public Class AddCorrespondence
         Try
             Dim recipients = lstRecipients.Items.Cast(Of ListItem)().Where(Function(i) i.Selected).Select(Function(i) Integer.Parse(i.Value)).ToList()
             If recipients.Count = 0 Then Throw New ArgumentException("يرجى تحديد المستلم.")
-            If ActorType = 4 AndAlso recipients.Count <> 1 Then Throw New ArgumentException("يرجى اختيار مستلم واحد.")
+            If Not Permitted(32) AndAlso recipients.Count <> 1 Then Throw New ArgumentException("يرجى اختيار مستلم واحد.")
             If String.IsNullOrWhiteSpace(txtTitle.Text) OrElse txtTitle.Text.Length > 200 Then Throw New ArgumentException("يرجى إدخال عنوان لا يتجاوز 200 حرف.")
             If txtBrief.Text.Length > 2000 OrElse txtBody.Text.Length > 4000 Then Throw New ArgumentException("الحد الأقصى للملخص 2000 حرف وللرسالة 4000 حرف.")
             Dim due As DateTime? = Nothing
-            If ActorType <> 4 AndAlso ddlKind.SelectedValue = "2" AndAlso Not String.IsNullOrWhiteSpace(txtDue.Text) Then
+            If Permitted(6) AndAlso ddlKind.SelectedValue = "2" AndAlso Not String.IsNullOrWhiteSpace(txtDue.Text) Then
                 Dim dateValue As DateTime
                 If Not DateTime.TryParse(txtDue.Text, CultureInfo.InvariantCulture, DateTimeStyles.None, dateValue) Then Throw New ArgumentException("يرجى تحديد موعد صحيح.")
                 due = TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(dateValue, DateTimeKind.Unspecified), TimeZoneInfo.FindSystemTimeZoneById("Jordan Standard Time"))
@@ -131,7 +147,7 @@ Public Class AddCorrespondence
                 CorrespondenceData.P("@Recipients", SqlDbType.Xml, New XElement("items", recipients.Select(Function(id) New XElement("item", New XAttribute("id", id)))).ToString()),
                 CorrespondenceData.P("@Title", SqlDbType.NVarChar, txtTitle.Text.Trim(), 200), CorrespondenceData.P("@Brief", SqlDbType.NVarChar, txtBrief.Text.Trim(), 2000),
                 CorrespondenceData.P("@Body", SqlDbType.NVarChar, txtBody.Text.Trim(), 4000),
-                CorrespondenceData.P("@RequiresCompletion", SqlDbType.Bit, ActorType <> 4 AndAlso ddlKind.SelectedValue = "2"),
+                CorrespondenceData.P("@RequiresCompletion", SqlDbType.Bit, Permitted(2) AndAlso ddlKind.SelectedValue = "2"),
                 CorrespondenceData.P("@DueDate", SqlDbType.DateTime, due), CorrespondenceData.P("@Files", SqlDbType.Xml, attachments.ToString()),
                 CorrespondenceData.P("@Priority", SqlDbType.Int, SelectedNumber(ddlPriority)),
                 CorrespondenceData.P("@RelatedThreadID", SqlDbType.Int, If(RelatedID = 0, CType(Nothing, Object), RelatedID)))
@@ -158,7 +174,7 @@ Public Class AddCorrespondence
         End Get
     End Property
     Protected Sub Kind_Changed(sender As Object, e As EventArgs)
-        txtDue.Enabled = ddlKind.SelectedValue = "2"
+        txtDue.Enabled = Permitted(4) AndAlso ddlKind.SelectedValue = "2"
         If Not txtDue.Enabled Then txtDue.Text = ""
     End Sub
     Private ReadOnly Property UploadKey As String
@@ -173,9 +189,11 @@ Public Class AddCorrespondence
         If Not Guid.TryParse(Request.QueryString("draft"), token) Then Response.Redirect(Request.RawUrl & If(Request.QueryString.Count=0,"?","&") & "draft=" & Guid.NewGuid().ToString("N"))
     End Sub
     Protected Sub AttachmentUpload_UploadStart(sender As Object, e As AjaxControlToolkit.AjaxFileUploadStartEventArgs)
+        If Not Permitted(16) Then Throw New HttpException(403, "رفع المرفقات غير مسموح.")
         If SessionManager.GetInstance.Users Is Nothing Then Throw New HttpException(401,"انتهت الجلسة")
     End Sub
     Protected Sub AttachmentUpload_UploadComplete(sender As Object, e As AjaxControlToolkit.AjaxFileUploadEventArgs)
+        If Not Permitted(16) Then Throw New HttpException(403, "رفع المرفقات غير مسموح.")
         If SessionManager.GetInstance.Users Is Nothing Then Throw New HttpException(401,"انتهت الجلسة")
         Dim extension = IO.Path.GetExtension(e.FileName).ToLowerInvariant()
         If Not {".pdf",".doc",".docx",".xls",".xlsx",".jpg",".jpeg",".png",".gif"}.Contains(extension) Then Throw New ArgumentException("نوع الملف غير مسموح.")
@@ -195,6 +213,7 @@ Public Class AddCorrespondence
         lblQueued.Text=If(items Is Nothing OrElse items.Count=0, "", "المرفقات المحفوظة: " & items.Count.ToString())
     End Sub
     Protected Overrides Sub OnPreRender(e As EventArgs)
+        If SessionManager.GetInstance.Users IsNot Nothing Then uploadArea.Visible = Permitted(16)
         ShowQueuedUploads()
         MyBase.OnPreRender(e)
     End Sub

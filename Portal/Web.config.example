@@ -168,7 +168,19 @@
       <dependentAssembly><assemblyIdentity name="Newtonsoft.Json" publicKeyToken="30ad4fe6b2a6aeed" culture="neutral"/><bindingRedirect oldVersion="0.0.0.0-13.0.0.0" newVersion="13.0.0.0"/></dependentAssembly>
     </assemblyBinding>
   </runtime>
-  <location path="CustomerPortal/Feedback.aspx">
+  <location path="CustomerPortal/Support.aspx">
+    <system.web>
+      <httpRuntime maxRequestLength="52224" executionTimeout="120" />
+    </system.web>
+    <system.webServer>
+      <security>
+        <requestFiltering>
+          <requestLimits maxAllowedContentLength="53477376" />
+        </requestFiltering>
+      </security>
+    </system.webServer>
+  </location>
+  <location path="Modules/SupportDesk/Index.aspx">
     <system.web>
       <httpRuntime maxRequestLength="52224" executionTimeout="120" />
     </system.web>

@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="Manage_JobTitle_Items.aspx.vb" Inherits="CRM.Manage_JobTitle_Items" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-    <script defer src="/assets/js/tool-suppliers.js?v=20261021ba"></script>
+    <script defer src="/assets/js/tool-suppliers.js?v=20261024maintenance"></script>
     <style>
         .form-label-sm { font-size: .8rem; margin-bottom: .15rem; }
         .dataTables_filter{
@@ -146,8 +146,8 @@
                                         </div>
 
                                         <div class="col-12 col-md-4">
-                                            <label class="form-label form-label-sm">شركة الصيانة</label>
-                                            <asp:DropDownList ID="ddlMaintenanceCompany" runat="server"
+                                            <label class="form-label form-label-sm">عميل الصيانة</label>
+                                            <asp:DropDownList ID="ddlMaintenanceCompany" runat="server" data-tool-maintenance="true" data-allow-all-brands="true" data-include-unavailable="true"
                                                 CssClass="form-select form-select-sm"></asp:DropDownList>
                                         </div>
                                     </div>
@@ -209,8 +209,6 @@
                  <i class="bx bx-qr"></i>
             </asp:LinkButton>
         </td>
-
-
 
         <!-- Edit -->
         <td data-title="تعديل">
@@ -295,7 +293,5 @@
      document.addEventListener("DOMContentLoaded",applyAdvancedStateProsto);
      if(window.Sys&&Sys.WebForms)Sys.WebForms.PageRequestManager.getInstance().add_endRequest(applyAdvancedStateProsto);
  </script>
-
-
 
 </ContentTemplate></asp:UpdatePanel></asp:Content>

@@ -46,8 +46,6 @@ Public Class PageBase
     Public Sub ClearFileSession()
         Session("FileList") = Nothing
         Session("InspectionMethodVideo") = Nothing
-        Session("EvaluationMethodVideoList") = Nothing
-        Session("WorkingMethodVideoList") = Nothing
         Session("FileEnglishList") = Nothing
 
     End Sub
@@ -133,74 +131,7 @@ Public Class PageBase
         End Try
     End Sub
 
-    Public Function SaveWorkingMethodVideoFromSession() As Dictionary(Of String, String)
 
-        Dim files = New Dictionary(Of String, String)
-
-        If Not IsNothing(Session("WorkingMethodVideoList")) Then
-            Dim WorkingMethodVideoList = DirectCast(Session("WorkingMethodVideoList"), List(Of FileAttribute))
-
-            For Each item In WorkingMethodVideoList
-                Dim fileNewName = Guid.NewGuid().ToString() + item.Type
-                Dim picPath = Server.MapPath(Uploader.BlogFilePath) + fileNewName
-                Using fileStream As FileStream = File.Create(picPath, item.FileByte.Length)
-                    fileStream.Write(item.FileByte, 0, item.FileByte.Length)
-
-                    Dim headerImage = Uploader.BlogFilePath + fileNewName
-
-                    files.Add(headerImage, IO.Path.GetFileNameWithoutExtension(item.NameFile))
-                End Using
-
-            Next
-        End If
-        Return files
-    End Function
-    Public Sub SaveWorkingMethodVideoOnSession(fileNmae As String, fileType As String, contentsByte As Byte())
-        'Try
-        If IsNothing(Session("WorkingMethodVideoList")) Then
-            Session("WorkingMethodVideoList") = New List(Of FileAttribute)
-        End If
-        Dim WorkingMethodVideoList = DirectCast(Session("WorkingMethodVideoList"), List(Of FileAttribute))
-        WorkingMethodVideoList.Add(New FileAttribute With {.Type = fileType, .FileByte = contentsByte, .NameFile = fileNmae})
-        'Catch ex As Exception
-        '    Dim UploaderError As String = ex.Message
-        'End Try
-    End Sub
-    Public Function SaveEvaluationMethodVideoFromSession() As Dictionary(Of String, String)
-
-        Dim files = New Dictionary(Of String, String)
-
-        If Not IsNothing(Session("EvaluationMethodVideoList")) Then
-            Dim EvaluationMethodVideoList = DirectCast(Session("EvaluationMethodVideoList"), List(Of FileAttribute))
-
-            For Each item In EvaluationMethodVideoList
-                Dim fileNewName = Guid.NewGuid().ToString() + item.Type
-                Dim picPath = Server.MapPath(Uploader.BlogFilePath) + fileNewName
-                Using fileStream As FileStream = File.Create(picPath, item.FileByte.Length)
-                    fileStream.Write(item.FileByte, 0, item.FileByte.Length)
-
-                    Dim headerImage = Uploader.BlogFilePath + fileNewName
-
-                    files.Add(headerImage, IO.Path.GetFileNameWithoutExtension(item.NameFile))
-                End Using
-
-            Next
-        End If
-        Return files
-    End Function
-    Public Sub SaveEvaluationMethodVideoOnSession(fileNmae As String, fileType As String, contentsByte As Byte())
-        'Try
-        If IsNothing(Session("EvaluationMethodVideoList")) Then
-            Session("EvaluationMethodVideoList") = New List(Of FileAttribute)
-        End If
-        Dim EvaluationMethodVideoList = DirectCast(Session("EvaluationMethodVideoList"), List(Of FileAttribute))
-        EvaluationMethodVideoList.Add(New FileAttribute With {.Type = fileType, .FileByte = contentsByte, .NameFile = fileNmae})
-        'Catch ex As Exception
-        '    Dim UploaderError As String = ex.Message
-        'End Try
-
-
-    End Sub
 
 
 

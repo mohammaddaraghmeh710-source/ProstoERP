@@ -1,0 +1,9 @@
+CKEditor 5 v49.1.0
+Copyright (c) 2003-2026 CKSource Holding sp. z o.o.
+Used under the GNU General Public License version 2 or later.
+License text: COPYING.GPL.txt
+Upstream corresponding source: https://github.com/ckeditor/ckeditor5/tree/v49.1.0
+Upstream release: https://github.com/ckeditor/ckeditor5/releases/tag/v49.1.0
+The unmodified browser bundle and styles are from npm ckeditor5@49.1.0.
+The guide integration is provided as unminified JavaScript in Modules/SystemGuides/guide-editor.js.
+The Emoji 16 English definitions come from the CKEditor distribution and are based on emojibase-data (MIT).

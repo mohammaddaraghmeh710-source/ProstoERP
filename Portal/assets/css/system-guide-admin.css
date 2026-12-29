@@ -1,0 +1,201 @@
+.guide-admin {
+    font-family: "ERP Almarai", Tahoma, Arial, sans-serif;
+    --guide-ink: #242129;
+    --guide-muted: #625b65;
+    --guide-accent: #5a8dee;
+    --guide-tint: #eaf1fd;
+    --guide-line: #e5dfe3;
+    --guide-surface: #fff;
+}
+.guide-admin :is(.type-page-header, .card-header, .type-record-name, .form-label, .form-control, .form-select, .btn, .list-group-item, .nav-link, #ERPTable, .modal-title),
+#guideNotesModal :is(.modal-title, .btn, .form-label, .form-control) {
+    font-family: "ERP Almarai", Tahoma, Arial, sans-serif !important;
+}
+.guide-note-trigger { position: relative; z-index: 2; }
+.guide-note-trigger .badge { margin-inline-start: .25rem; }
+.dark-style .guide-admin {
+    --guide-ink: #f5edf2;
+    --guide-muted: #c8bac5;
+    --guide-accent: #a8c5ff;
+    --guide-tint: #283752;
+    --guide-line: #514550;
+    --guide-surface: #2a252e;
+}
+.guide-admin .type-page-header {
+    padding: .65rem .9rem;
+    margin-bottom: .65rem;
+    border: 1px solid var(--guide-line);
+    border-inline-start: 4px solid var(--guide-accent);
+    border-radius: 1rem;
+    background: var(--guide-surface);
+}
+.guide-admin .type-page-header h1 {
+    color: var(--guide-ink);
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    font-weight: 750;
+}
+.guide-admin .card {
+    color: var(--guide-ink);
+    background: var(--guide-surface);
+    border: 1px solid var(--guide-line) !important;
+    border-radius: 1rem;
+    box-shadow: none;
+}
+.guide-admin .card-header {
+    border-block-end: 1px solid var(--guide-line);
+}
+.guide-admin .card h2,
+.guide-admin .card h2 a { color: var(--guide-ink); }
+.guide-admin .card .text-muted { color: var(--guide-muted) !important; }
+.guide-admin .type-stat-card:hover,
+.guide-admin .type-stat-card:focus-within {
+    border-color: var(--guide-accent) !important;
+    background: var(--guide-tint);
+}
+.guide-admin .btn { border-radius: .65rem; }
+.erp-ui .crm-types.guide-admin .btn-primary {
+    background: #5a8dee;
+    border-color: #5a8dee;
+    color: #fff;
+    box-shadow: none;
+}
+.erp-ui .crm-types.guide-admin .btn-primary:hover,
+.erp-ui .crm-types.guide-admin .btn-primary:active { background: #517fd6; border-color: #517fd6; }
+.guide-admin .btn-label-primary,
+.guide-admin .bg-label-primary {
+    background: var(--guide-tint) !important;
+    color: var(--guide-accent) !important;
+}
+.guide-admin .type-row-action {
+    min-width: 2rem;
+    min-height: 2rem;
+    border: 1px solid var(--guide-line);
+    background: var(--guide-surface);
+}
+.guide-admin .type-row-action:hover { background: var(--guide-tint); }
+.guide-admin .form-control,
+.guide-admin .form-select {
+    border-color: var(--guide-line);
+    border-radius: .65rem;
+}
+.guide-admin :is(.form-control, .form-select):focus {
+    border-color: var(--guide-accent);
+    box-shadow: 0 0 0 3px var(--guide-tint);
+}
+.guide-admin :is(a, button, input, select):focus-visible {
+    outline: 2px solid var(--guide-accent);
+    outline-offset: 2px;
+}
+.guide-admin .list-group-item.active {
+    color: var(--guide-ink);
+    background: var(--guide-tint);
+    border-color: var(--guide-line);
+    box-shadow: inset -3px 0 var(--guide-accent);
+}
+.guide-admin table.table:not(.ck-content table) thead th {
+    color: var(--guide-ink);
+    background: var(--guide-tint);
+}
+.guide-admin :is(.offcanvas-header, .modal-header) {
+    background: var(--guide-tint);
+    color: var(--guide-ink);
+}
+.guide-admin .modal-content { border-radius: 1rem; }
+.guide-admin .guide-section .card-body { line-height: 1.85; }
+.erp-ui .crm-types.guide-admin .btn-primary {
+    --bs-btn-bg: #5a8dee;
+    --bs-btn-border-color: #5a8dee;
+    --bs-btn-hover-bg: #517fd6;
+    --bs-btn-hover-border-color: #517fd6;
+    --bs-btn-active-bg: #517fd6;
+    --bs-btn-active-border-color: #517fd6;
+    background-color: var(--bs-btn-bg) !important;
+    border-color: var(--bs-btn-border-color) !important;
+}
+.erp-ui .crm-types.guide-admin .btn-primary:hover,
+.erp-ui .crm-types.guide-admin .btn-primary:active {
+    background-color: var(--bs-btn-hover-bg) !important;
+    border-color: var(--bs-btn-hover-border-color) !important;
+}
+.guide-admin .btn-label-primary { border-color: var(--guide-line) !important; }
+
+.guide-admin .card:has(#ERPTable) > .card-header { border-block-end: 0; padding-block-end: .45rem; }
+.guide-admin .type-table-toolbar { padding-block: .4rem; }
+.guide-admin .type-table-toolbar > div { width: auto; flex: 0 1 auto; }
+.guide-admin .type-table-toolbar > div + div { margin-top: 0; }
+.guide-admin .type-table-toolbar .type-toolbar-actions { justify-content: flex-start; }
+.guide-admin #ERPTable { border-top: 0 !important; }
+.guide-admin [data-guide-position] { color: var(--guide-accent); }
+.guide-admin .guide-action-icon::before {
+    font-family: boxicons !important;
+    display: inline-block;
+    margin-inline-end: .4em;
+    vertical-align: middle;
+}
+.guide-admin .guide-add::before { content: "\ee23"; }
+.guide-admin .guide-back::before { content: "\ec17"; }
+.guide-admin a.guide-back::before { transform: scaleX(-1); }
+
+.guide-admin .guide-input-action { position: relative; display: inline-flex; align-items: center; }
+.guide-admin .guide-input-action:has(> input)::before {
+    position: absolute;
+    inset-inline-start: .7rem;
+    margin: 0;
+    color: var(--guide-accent);
+    pointer-events: none;
+}
+.guide-admin .guide-input-action:has(> .btn-primary)::before { color: white; }
+.guide-admin .guide-input-action > input { padding-inline-start: 2rem; }
+
+.guide-edit-dialog {
+    inline-size: min(58rem, 96vw);
+    max-inline-size: none;
+    block-size: min(52rem, 94dvh);
+    padding: .5rem;
+    border: 1px solid var(--guide-line);
+    border-radius: 1rem;
+    background: var(--guide-surface);
+}
+.guide-edit-dialog::backdrop { background: rgb(24 33 47 / .55); }
+.guide-edit-dialog[open] { display: flex; flex-direction: column; align-items: start; gap: .4rem; }
+.guide-edit-dialog iframe { inline-size: 100%; flex: 1; min-block-size: 0; border: 0; }
+.guide-admin .guide-input-action:has(> input)::before { z-index: 1; }
+
+.guide-embedded-editor :is(.layout-navbar, .layout-menu, .content-footer) { display: none !important; }
+.guide-embedded-editor .guide-admin > .type-page-header { display: none; }
+.guide-embedded-editor .guide-admin :has(> #guideLevelEditor) { width: 100%; }
+.guide-embedded-editor .guide-admin .row:has(#guideLevelEditor) > :not(:has(#guideLevelEditor)) { display: none; }
+.guide-embedded-editor .guide-admin :has(#guideLevelEditor) > .d-flex { display: none !important; }
+
+.guide-admin .guide-input-action:not(:has(> input)) { display: none; }
+.guide-admin .type-table-toolbar #pnlTableActions { padding: 0 !important; }
+@media (min-width: 768px) {
+    .guide-admin .type-table-toolbar .type-toolbar-actions {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: .5rem;
+    }
+    .guide-admin .type-table-toolbar .dataTables_filter { width: auto !important; }
+}
+
+.guide-wizard-actions > .btn {
+    min-inline-size: 0;
+    padding-inline: .75rem;
+    white-space: nowrap;
+}
+
+.guide-admin :is(#categoryEditor.guide-content-editor, #sectionEditor) {
+    width: min(1080px, 100vw);
+    max-width: 100vw;
+}
+
+[data-guide-content-mode] legend,
+[data-guide-content-mode] label,
+[data-guide-initial-content] legend {
+    font-family: inherit;
+}
+
+[data-guide-initial-content] {
+    min-inline-size: 0;
+}

@@ -56,6 +56,9 @@ Public Class Edit_Users_Types
                     Dim userID = SessionManager.GetInstance.Users.UserID
                     db.Update_Users_Types_ByID(id, txtNameAR.Text, txtNameEn.Text, order, userID)
                     db.Update_Users_Types_IsActive_ByID(id, chkIsActive.Checked, userID)
+                    Using changes As New AdminRecords(Me,db)
+                        changes.Record(id,"edit")
+                    End Using
                     transaction.Commit()
                 End Using
             End Using

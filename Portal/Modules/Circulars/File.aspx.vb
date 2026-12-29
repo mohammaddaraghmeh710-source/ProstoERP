@@ -24,9 +24,7 @@ Public Class CircularsFile
             Response.ClearContent():Response.ContentType="application/pdf" : Response.AddHeader("X-Circular-Version",CInt(row("Version")).ToString(Global.System.Globalization.CultureInfo.InvariantCulture))
             Response.AddHeader("X-Content-Type-Options","nosniff")
             Response.AddHeader("Content-Disposition",If(action="download","attachment","inline") & "; filename=circular-" & id.ToString() & ".pdf; filename*=UTF-8''" & Uri.EscapeDataString(CStr(row("FileName"))))
-            Dim bytes=DirectCast(row("FileBytes"),Byte())
-            Response.AddHeader("Content-Length",bytes.Length.ToString())
-            Response.BinaryWrite(bytes)
+            CircularsData.WritePdf(Response, row)
         Catch ex As Exception
             Response.ClearContent():Response.TrySkipIisCustomErrors=True:Response.ContentType="text/plain; charset=utf-8"
             Dim http=TryCast(ex,HttpException),sql=TryCast(ex,SqlException)

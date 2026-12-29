@@ -6,8 +6,6 @@ Imports System.Linq
 Public Class EditBranches
     Inherits PageBase
 
-    Private WorkingMethodVideo_path As String = Nothing
-    Private EvaluationMethodVideo_path As String = Nothing
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         If SessionManager.GetInstance.Users Is Nothing Then
@@ -20,14 +18,22 @@ Public Class EditBranches
         If Not Page.IsPostBack Then
             FillBrands()
             FillData()
+            AdminRecords.FillBranchTypes(ddlBranchType,ddlBrand.SelectedValue,CInt(Request.QueryString("ID")))
+            AdminRecords.FillRegions(ddlBrand.SelectedValue,ddlRegion,CInt(Request.QueryString("ID")))
             ' تأكد أنها مفعّلة فقط للتأكيد (عادةً هي Enabled افتراضياً)
             cbIsActive.Disabled = False
         End If
     End Sub
 
+    Protected Sub BrandChanged(sender As Object, e As EventArgs)
+        AdminRecords.FillBranchTypes(ddlBranchType,ddlBrand.SelectedValue)
+        AdminRecords.FillRegions(ddlBrand.SelectedValue,ddlRegion)
+        ddlRegion.Focus()
+    End Sub
+
     Private Sub FillBrands()
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
-            Dim data = db.Select_Brands_All().ToList()
+            Dim data = db.Select_Brands_All().Where(Function(b) b.IsActive.GetValueOrDefault() AndAlso Not b.IsDeleted.GetValueOrDefault()).OrderBy(Function(b) b.Title_Ar).ToList()
             ddlBrand.DataSource = data
             ddlBrand.DataTextField = "Title_Ar"
             ddlBrand.DataValueField = "ID"
@@ -48,6 +54,9 @@ Public Class EditBranches
                     Dim brandIdStr As String = item.BrandID.Value.ToString()
                     If ddlBrand.Items.FindByValue(brandIdStr) IsNot Nothing Then
                         ddlBrand.SelectedValue = brandIdStr
+                    Else
+                        ddlBrand.SelectedIndex = 0
+                        AdminRecords.Warn(Me, "العلامة المرتبطة بهذا الفرع غير متاحة. اختر علامة تجارية فعّالة قبل الحفظ.")
                     End If
                 End If
 
@@ -55,13 +64,8 @@ Public Class EditBranches
                 txtTitleAr.Text = item.Title_Ar
                 txtTitleEn.Text = item.Title_En
 
-                ' السياسات
-                txtPolicies_Ar.Text = item.Policies_Ar
-                txtPolicies_En.Text = item.Policies_En
 
                 ' الملفات الحالية
-                hfWorkingMethodVideoPath.Value = item.Working_Method_Video_Ar
-                hfEvaluationMethodVideoPath.Value = item.Evaluation_Method_Video_Ar
 
                 ' حالة التفعيل
                 cbIsActive.Checked = If(item.IsActive, True, False)
@@ -75,32 +79,28 @@ Public Class EditBranches
         End If
 
         Dim ID As Integer = CInt(Request.QueryString("ID"))
-        Dim BrandID As Integer = CInt(ddlBrand.SelectedValue)
+        Dim BrandID As Integer
+        If Not Integer.TryParse(ddlBrand.SelectedValue, BrandID) OrElse BrandID <= 0 Then
+            AdminRecords.Warn(Me, "اختر علامة تجارية فعّالة.")
+            Return
+        End If
+        Dim branchTypeId As Integer
+        If Not Integer.TryParse(ddlBranchType.SelectedValue,branchTypeId) Then
+            AdminRecords.Warn(Me,"اختر نوع الفرع.")
+            Return
+        End If
+        Dim regionId As Integer
+        If Not Integer.TryParse(ddlRegion.SelectedValue,regionId) Then
+            AdminRecords.Warn(Me,"اختر المنطقة أولًا.")
+            Return
+        End If
         Dim NameAr As String = txtTitleAr.Text
         Dim NameEn As String = txtTitleEn.Text
         Dim ChActive As Boolean = cbIsActive.Checked
 
         ' نبدأ من القيم القديمة المخزنة
-        WorkingMethodVideo_path = hfWorkingMethodVideoPath.Value
-        EvaluationMethodVideo_path = hfEvaluationMethodVideoPath.Value
 
-        ' لو تم رفع فيديو جديد لطريقة العمل
-        Dim WorkingMethodVideo = SaveWorkingMethodVideoFromSession()
-        If WorkingMethodVideo IsNot Nothing AndAlso WorkingMethodVideo.Count > 0 Then
-            For Each f In WorkingMethodVideo
-                WorkingMethodVideo_path = f.Key
-                Exit For
-            Next
-        End If
 
-        ' لو تم رفع فيديو جديد لطريقة التقييم
-        Dim EvaluationMethodVideo = SaveEvaluationMethodVideoFromSession()
-        If EvaluationMethodVideo IsNot Nothing AndAlso EvaluationMethodVideo.Count > 0 Then
-            For Each f In EvaluationMethodVideo
-                EvaluationMethodVideo_path = f.Key
-                Exit For
-            Next
-        End If
 
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
             ' Update_Branches_ByID(
@@ -111,29 +111,23 @@ Public Class EditBranches
             '   @ModifyUser,
             '   @ModifyDate,
             '   @IsActive,
-            '   @Policies_Ar,
-            '   @Policies_En,
-            '   @Working_Method_Video_Ar,
-            '   @Working_Method_Video_En,
-            '   @Evaluation_Method_Video_Ar,
-            '   @Evaluation_Method_Video_En
             ' )
 
-            db.Update_Branches_ByID(
-                ID,
-                BrandID,
-                NameAr,
-                NameEn,
-                SessionManager.GetInstance.Users.UserID,
-                Date.Now,
-                ChActive,
-                txtPolicies_Ar.Text,
-                txtPolicies_En.Text,
-                WorkingMethodVideo_path,
-                WorkingMethodVideo_path,
-                EvaluationMethodVideo_path,
-                EvaluationMethodVideo_path
-            )
+            Using changes As New AdminRecords(Me,db)
+                If Not changes.Valid(ID,NameAr,NameEn,BrandID) OrElse Not changes.ValidRegion(BrandID,regionId) OrElse Not changes.ValidBranchType(branchTypeId,BrandID) Then Return
+                db.Update_Branches_ByID(
+                    ID,
+                    BrandID,
+                    NameAr,
+                    NameEn,
+                    SessionManager.GetInstance.Users.UserID,
+                    Date.Now,
+                    ChActive)
+                changes.SetRegion(ID,regionId)
+                changes.SetBranchType(ID,branchTypeId)
+                changes.Record(ID,"edit")
+                changes.Commit()
+            End Using
         End Using
 
         If Not SystemAdministrationUI.Complete(Me) Then LBLPOP_ModalPopupExtender.Show()
@@ -147,26 +141,8 @@ Public Class EditBranches
         SystemAdministrationUI.Redirect(Me, "/Modules/Branches/ManageBranches.aspx", True)
     End Sub
 
-    ' فيديو طريقة العمل
-    Protected Sub WorkingMethodVideo_UploadComplete(sender As Object, e As AjaxFileUploadEventArgs)
-        Try
-            SaveWorkingMethodVideoOnSession(e.FileName, SystemAdministrationUI.UploadExtension(e.FileName,False), e.GetContents())
-        Catch
-        End Try
-    End Sub
 
-    Protected Sub WorkingMethodVideo_UploadStart(sender As Object, e As AjaxFileUploadStartEventArgs)
-    End Sub
 
-    ' فيديو طريقة التقييم
-    Protected Sub EvaluationMethodVideo_UploadComplete(sender As Object, e As AjaxFileUploadEventArgs)
-        Try
-            SaveEvaluationMethodVideoOnSession(e.FileName, SystemAdministrationUI.UploadExtension(e.FileName,False), e.GetContents())
-        Catch
-        End Try
-    End Sub
 
-    Protected Sub EvaluationMethodVideo_UploadStart(sender As Object, e As AjaxFileUploadStartEventArgs)
-    End Sub
 
 End Class

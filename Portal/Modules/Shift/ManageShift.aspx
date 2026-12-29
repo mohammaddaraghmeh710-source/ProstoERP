@@ -33,9 +33,9 @@
                             <thead>
                                 <tr>
                                     <th>الاسم بالعربية</th>
-                                    <th>الاسم بالانجليزية</th>
+                                    <th>الاسم بالإنجليزية</th>
                                     <th>تاريخ الإنشاء</th>
-                                    <th>تفعيل</th>
+                                    <th>الحالة</th>
                                     <th>تعديل</th>
                                     <th>حذف</th>
                                 </tr>
@@ -50,9 +50,9 @@
 
                                         <tr data-admin-name='<%#: CRM.SystemAdministrationUI.SearchName(Container.DataItem) %>' data-admin-id='<%#: Eval("ID") %>' data-admin-active='<%# CRM.SystemAdministrationUI.State(Container.DataItem) %>'>
                                             <td data-title="الاسم بالعربية"><%#: Eval("Title_Ar") %></td>
-                                            <td data-title="الاسم بالانجليزية"><%#: Eval("Title_En") %></td>
+                                            <td data-title="الاسم بالإنجليزية"><%#: Eval("Title_En") %></td>
                                             <td data-title="تاريخ الإنشاء"><%#: Eval("AddedDate", "{0:yyyy/MM/dd HH:mm}") %></td>
-                                            <td data-title="تفعيل">
+                                            <td data-title="الحالة">
                                                 <%# If(Eval("IsActive"), "مفعل", "غير مفعل") %>
                                             </td>
                                             <td data-title="تعديل">

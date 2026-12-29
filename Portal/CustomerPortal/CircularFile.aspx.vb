@@ -18,10 +18,9 @@ Public Class CustomerCircularFile
     expectedVersion = parsedVersion
    End If
    Dim row=CustomerPortalData.CustomerQuery("dbo.Customer_CircularFile",CustomerPortalData.P("@ID",SqlDbType.Int,id),CustomerPortalData.P("@Action",SqlDbType.VarChar,action,16),CustomerPortalData.P("@EventID",SqlDbType.UniqueIdentifier,eventID),CustomerPortalData.P("@ExpectedVersion",SqlDbType.Int,expectedVersion)).Rows(0)
-   Dim bytes=DirectCast(row("FileBytes"),Byte())
-   Response.ContentType="application/pdf" : Response.AddHeader("X-Circular-Version",CInt(row("Version")).ToString(Global.System.Globalization.CultureInfo.InvariantCulture)) : Response.AddHeader("Content-Length",bytes.Length.ToString())
+   Response.ContentType="application/pdf" : Response.AddHeader("X-Circular-Version",CInt(row("Version")).ToString(Global.System.Globalization.CultureInfo.InvariantCulture))
    Response.AddHeader("Content-Disposition",If(action="download","attachment","inline") & "; filename=circular-" & id.ToString() & ".pdf; filename*=UTF-8''" & Uri.EscapeDataString(CStr(row("FileName"))))
-   Response.BinaryWrite(bytes)
+   CircularsData.WritePdf(Response, row)
   Catch ex As Exception
    Dim http=TryCast(ex,HttpException),sql=TryCast(ex,System.Data.SqlClient.SqlException)
    Response.ClearContent() : Response.ContentType="text/plain; charset=utf-8" : Response.TrySkipIisCustomErrors=True

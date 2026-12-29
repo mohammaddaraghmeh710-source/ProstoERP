@@ -12,6 +12,13 @@
   var root = document.getElementById('brandNewsSection'); if (!root || root.dataset.brandFilterReady) return;
   root.dataset.brandFilterReady = '1';
   var select = root.querySelector('[data-news-brand-filter]'), carousel = root.querySelector('.carousel'), empty = root.querySelector('[data-news-filter-empty]');
+  var list = root.querySelector('[data-news-list]');
+  if (select && list) {
+   var rows = Array.from(list.querySelectorAll('[data-brand-id]'));
+   options(select, rows, 'العلامة التجارية للأخبار');
+   function filterNews(){var count=0;rows.forEach(function(row){row.hidden=!!select.value&&row.dataset.brandId!==select.value;if(!row.hidden)count++;});if(empty)empty.hidden=!rows.length||count>0;}
+   select.addEventListener('change',filterNews);filterNews();return;
+  }
   if (!select || !carousel) return;
   var body = carousel.querySelector('.carousel-inner'), entries = Array.from(body.children), indicatorBox = carousel.querySelector('.carousel-indicators'), indicators = indicatorBox ? Array.from(indicatorBox.children) : [];
   options(select, entries, 'العلامة التجارية للأخبار');

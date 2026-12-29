@@ -22,6 +22,9 @@ Public Class Add_Users_Types
                     If Not chkIsActive.Checked Then
                         db.Update_Users_Types_IsActive_ByID(Decimal.ToInt32(result.NewID.Value), False, SessionManager.GetInstance.Users.UserID)
                     End If
+                    Using changes As New AdminRecords(Me,db)
+                        changes.Record(Decimal.ToInt32(result.NewID.Value),"create")
+                    End Using
                     transaction.Commit()
                 End Using
             End Using

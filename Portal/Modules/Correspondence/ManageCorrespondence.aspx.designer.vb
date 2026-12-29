@@ -2,6 +2,7 @@
     Protected WithEvents lnkNew As Global.System.Web.UI.WebControls.HyperLink
     Protected WithEvents pnlNavigation As Global.System.Web.UI.WebControls.Panel
     Protected WithEvents hfThread As Global.System.Web.UI.WebControls.HiddenField
+    Protected WithEvents hfNotice As Global.System.Web.UI.WebControls.HiddenField
     Protected WithEvents hfNavigation As Global.System.Web.UI.WebControls.HiddenField
     Protected WithEvents hfDraftText As Global.System.Web.UI.WebControls.HiddenField
     Protected WithEvents hfVisible As Global.System.Web.UI.WebControls.HiddenField
@@ -75,6 +76,7 @@
     Protected WithEvents hfSendSucceeded As Global.System.Web.UI.WebControls.HiddenField
     Protected WithEvents pnlCompose As Global.System.Web.UI.WebControls.Panel
     Protected WithEvents lblQueued As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents uploadArea As Global.System.Web.UI.HtmlControls.HtmlGenericControl
     Protected WithEvents AttachmentUpload As Global.AjaxControlToolkit.AjaxFileUpload
     Protected WithEvents btnClearUploads As Global.System.Web.UI.WebControls.LinkButton
     Protected WithEvents txtReply As Global.System.Web.UI.WebControls.TextBox

@@ -7,9 +7,7 @@ Public Class Add_JobTitle_Items
     Inherits PageBase
 
     '================= Session Keys =================
-    Private Const SK_DRAFT As String = "JTItems_CRMAccount_DraftList_v1"
-    Private Const SK_WM As String = "JTItems_WorkingVideoTemp"
-    Private Const SK_EV As String = "JTItems_EvalVideoTemp"
+    Private Const SK_DRAFT As String = "JTItems_CRMAccount_DraftList_v2"
 
     '================= Draft Model =================
     <Serializable()>
@@ -25,28 +23,13 @@ Public Class Add_JobTitle_Items
         Public Property TitleAr As String
         Public Property TitleEn As String
 
-        Public Property PoliciesAr As String
-        Public Property PoliciesEn As String
 
-        Public Property WorkingMethodVideoPath As String
-        Public Property EvaluationMethodVideoPath As String
 
         ' For UI text
         Public Property ItemTypeText As String
         Public Property SupplierText As String
         Public Property MaintenanceText As String
 
-        Public ReadOnly Property WorkingVideoLabel As String
-            Get
-                Return If(String.IsNullOrWhiteSpace(WorkingMethodVideoPath), "لا يوجد", "مرفق")
-            End Get
-        End Property
-
-        Public ReadOnly Property EvalVideoLabel As String
-            Get
-                Return If(String.IsNullOrWhiteSpace(EvaluationMethodVideoPath), "لا يوجد", "مرفق")
-            End Get
-        End Property
     End Class
 
     '================= Page Load =================
@@ -101,12 +84,8 @@ Public Class Add_JobTitle_Items
         ddlMaintenanceCompany.SelectedIndex = 0
         txtTitleAr.Text = ""
         txtTitleEn.Text = ""
-        txtPolicies_Ar.Text = ""
-        txtPolicies_En.Text = ""
 
         ' clear temp uploaded files markers
-        Session(SK_WM) = Nothing
-        Session(SK_EV) = Nothing
     End Sub
 
     Private Function SafeInt(value As String) As Integer?
@@ -257,14 +236,14 @@ Public Class Add_JobTitle_Items
     End Function
 
     Private Sub FillMaintenanceCompanies()
-        Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
-            Dim data = db.Select_Maintenance_Companies_All().ToList()
-            ddlMaintenanceCompany.DataSource = data
-            ddlMaintenanceCompany.DataTextField = "Title_Ar"
-            ddlMaintenanceCompany.DataValueField = "ID"
-            ddlMaintenanceCompany.DataBind()
-        End Using
-        ddlMaintenanceCompany.Items.Insert(0, New ListItem("اختر شركة الصيانة", ""))
+        ddlMaintenanceCompany.Items.Clear()
+        For Each row As System.Data.DataRow In CRMData.Query("dbo.CRM_Maintenance_Options",CRMData.P("@Actor_ID",System.Data.SqlDbType.Int,SessionManager.GetInstance.Users.UserID),CRMData.P("@Include_Unavailable",System.Data.SqlDbType.Bit,True)).Rows
+            Dim item As New ListItem(Convert.ToString(row("Name_AR")),Convert.ToString(row("ID")))
+            item.Attributes("data-brand-ids")=Convert.ToString(row("Brand_IDs"))
+            item.Attributes("data-available")=If(CBool(row("Is_Available")),"1","0")
+            ddlMaintenanceCompany.Items.Add(item)
+        Next
+        ddlMaintenanceCompany.Items.Insert(0,New ListItem("اختر عميل الصيانة",""))
     End Sub
 
     Private Sub FillItemTypes()
@@ -308,9 +287,7 @@ Public Class Add_JobTitle_Items
             .SupplierAccountId = SafeInt(ddlSupplier.SelectedValue),
             .MaintenanceId = SafeInt(ddlMaintenanceCompany.SelectedValue),
             .TitleAr = txtTitleAr.Text.Trim(),
-            .TitleEn = txtTitleEn.Text.Trim(),
-            .PoliciesAr = txtPolicies_Ar.Text,
-            .PoliciesEn = txtPolicies_En.Text
+            .TitleEn = txtTitleEn.Text.Trim()
         }
 
         ' نصوص للعرض (من الدروب داون)
@@ -318,9 +295,6 @@ Public Class Add_JobTitle_Items
         draft.SupplierText = ddlSupplier.SelectedItem.Text
         draft.MaintenanceText = ddlMaintenanceCompany.SelectedItem.Text
 
-        ' خذ مسارات الفيديوهات من Session المؤقتة (التي تحفظ عند UploadComplete)
-        draft.WorkingMethodVideoPath = TryCast(Session(SK_WM), String)
-        draft.EvaluationMethodVideoPath = TryCast(Session(SK_EV), String)
 
         ' احفظ في Session list
         Dim list = GetDraftList()
@@ -350,14 +324,6 @@ Public Class Add_JobTitle_Items
             If target IsNot Nothing Then
                 ' حذف ملفات مؤقتة إن وجدت
                 Try
-                    If Not String.IsNullOrWhiteSpace(target.WorkingMethodVideoPath) Then
-                        Dim p = Server.MapPath(target.WorkingMethodVideoPath)
-                        If File.Exists(p) Then File.Delete(p)
-                    End If
-                    If Not String.IsNullOrWhiteSpace(target.EvaluationMethodVideoPath) Then
-                        Dim p = Server.MapPath(target.EvaluationMethodVideoPath)
-                        If File.Exists(p) Then File.Delete(p)
-                    End If
                 Catch
                 End Try
 
@@ -375,14 +341,6 @@ Public Class Add_JobTitle_Items
         Dim list = GetDraftList()
         For Each it In list
             Try
-                If Not String.IsNullOrWhiteSpace(it.WorkingMethodVideoPath) Then
-                    Dim p = Server.MapPath(it.WorkingMethodVideoPath)
-                    If File.Exists(p) Then File.Delete(p)
-                End If
-                If Not String.IsNullOrWhiteSpace(it.EvaluationMethodVideoPath) Then
-                    Dim p = Server.MapPath(it.EvaluationMethodVideoPath)
-                    If File.Exists(p) Then File.Delete(p)
-                End If
             Catch
             End Try
         Next
@@ -423,86 +381,19 @@ Public Class Add_JobTitle_Items
 
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
             db.Connection.Open()
-            Using transaction = db.Connection.BeginTransaction()
+            Using transaction = db.Connection.BeginTransaction(System.Data.IsolationLevel.Serializable)
                 db.Transaction = transaction
-            For Each it In list
-                db.Insert_JobTitle_Items(
-                    jobTitleId,
-                    it.TitleAr,
-                    it.TitleEn,
-                    it.ToolNumber,
-                    it.SupplierAccountId,
-                    it.MaintenanceId,
-                    it.ItemTypeId,
-                    it.PoliciesAr,
-                    it.PoliciesEn,
-                    it.WorkingMethodVideoPath,
-                    it.WorkingMethodVideoPath,
-                    it.EvaluationMethodVideoPath,
-                    it.EvaluationMethodVideoPath,
-                    SessionManager.GetInstance.Users.UserID
-                )
-            Next
-                transaction.Commit()
-            End Using
-        End Using
-
-        ' بعد الحفظ: صفّر السيشن
-        Session(SK_DRAFT) = New List(Of DraftJobTitleItem)()
-        BindDraft()
-        upDraft.Update()
-
-        If Not SystemAdministrationUI.Complete(Me) Then LBLPOP_ModalPopupExtender.Show()
-    End Sub
-
-
-    Protected Sub btnSaveAllForAllJobTitle_Click(sender As Object, e As EventArgs)
-        lblMsg.Text = ""
-
-        Page.Validate("Org")
-        If Not Page.IsValid Then
-            lblMsg.Text = "يرجى اختيار الهيكل التنظيمي أولاً."
-            Exit Sub
-        End If
-
-        Dim list = GetDraftList()
-        If list Is Nothing OrElse list.Count = 0 Then
-            lblMsg.Text = "لا توجد أدوات في القائمة للحفظ."
-            Exit Sub
-        End If
-
-        Dim jobTitleId = CInt(ddlJobTitle.SelectedValue)
-
-        ' أمان
-        If list.Any(Function(x) x.JobTitleId <> jobTitleId) Then
-            lblMsg.Text = "خطأ: يوجد أدوات مرتبطة بمحطة تعريفية مختلف داخل القائمة."
-            Exit Sub
-        End If
-
-        Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
-            Dim targets = (From job In db.Select_JobTitles_All().ToList()
-                           Join department In db.Select_Departments_All().ToList() On job.DepartmentID Equals department.ID
-                           Join branch In db.Select_Branches_All().ToList() On department.BranchID Equals branch.ID
-                           Where job.IsDeleted = 0 AndAlso department.IsDeleted = 0 AndAlso branch.IsDeleted = 0 AndAlso
-                                 job.Title_Ar = ddlJobTitle.SelectedItem.Text
-                           Select New With {.ID = job.ID, .BrandID = branch.BrandID}).ToList()
-            If targets.Count = 0 OrElse targets.Any(Function(target) list.Any(Function(item) Not SupplierMatchesBrand(item.SupplierAccountId, target.BrandID))) Then
-                lblMsg.Text = "لا يمكن النسخ إلى جميع المحطات: يجب ربط كل مورد بجميع العلامات التجارية المستهدفة أولاً. لم يتم حفظ أي أداة."
-                Return
-            End If
-
-            db.Connection.Open()
-            Using transaction = db.Connection.BeginTransaction()
-                db.Transaction = transaction
-                For Each target In targets
-                    For Each item In list
-                        db.Insert_JobTitle_Items(target.ID, item.TitleAr, item.TitleEn, item.ToolNumber,
-                            item.SupplierAccountId, item.MaintenanceId, item.ItemTypeId, item.PoliciesAr, item.PoliciesEn,
-                            item.WorkingMethodVideoPath, item.WorkingMethodVideoPath,
-                            item.EvaluationMethodVideoPath, item.EvaluationMethodVideoPath,
-                            SessionManager.GetInstance.Users.UserID)
+                Dim ids = AdminScope.Resolve(Me,db,SafeInt(ddlBrand.SelectedValue),jobTitleId,SafeInt(ddlDepartment.SelectedValue))
+                If ids Is Nothing Then Return
+                Using changes As New AdminRecords(Me,db)
+                    For Each target In ids
+                        For Each it In list
+                            If Not changes.Valid(0,it.TitleAr,it.TitleEn,target,it.ToolNumber) Then Return
+                            db.Insert_JobTitle_Items(target,it.TitleAr,it.TitleEn,it.ToolNumber,it.SupplierAccountId,it.MaintenanceId,it.ItemTypeId,SessionManager.GetInstance.Users.UserID)
+                            changes.Added(it.TitleAr,target)
+                        Next
                     Next
-                Next
+                End Using
                 transaction.Commit()
             End Using
         End Using
@@ -514,6 +405,9 @@ Public Class Add_JobTitle_Items
 
         If Not SystemAdministrationUI.Complete(Me) Then LBLPOP_ModalPopupExtender.Show()
     End Sub
+
+
+
 
     Protected Sub btnClosePopup_Click(sender As Object, e As EventArgs)
         SystemAdministrationUI.Redirect(Me, "/Modules/JobTitle_Items/Manage_JobTitle_Items.aspx")
@@ -541,27 +435,18 @@ Public Class Add_JobTitle_Items
         Return relPath.Replace("~", "") ' نخزن مسار يبدأ بـ /...
     End Function
 
-    Protected Sub WorkingMethodVideo_UploadComplete(sender As Object, e As AjaxFileUploadEventArgs)
-        Try
-            Dim rel = SaveTempFile(e.FileName, e.GetContents())
-            Session(SK_WM) = rel
-        Catch
-        End Try
+
+
+
+    Protected Sub MaintenanceMetadata(sender As Object,e As EventArgs) Handles Me.PreRender
+        If SessionManager.GetInstance.Users Is Nothing Then Return
+        Dim lookup=CRMData.Query("dbo.CRM_Maintenance_Options",CRMData.P("@Actor_ID",System.Data.SqlDbType.Int,SessionManager.GetInstance.Users.UserID),CRMData.P("@Include_Unavailable",System.Data.SqlDbType.Bit,True))
+        For Each item As ListItem In ddlMaintenanceCompany.Items
+            For Each row As System.Data.DataRow In lookup.Rows
+                If item.Value<>Convert.ToString(row("ID")) Then Continue For
+                item.Attributes("data-brand-ids")=Convert.ToString(row("Brand_IDs"))
+                item.Attributes("data-available")=If(CBool(row("Is_Available")),"1","0")
+            Next
+        Next
     End Sub
-
-    Protected Sub WorkingMethodVideo_UploadStart(sender As Object, e As AjaxFileUploadStartEventArgs)
-    End Sub
-
-    Protected Sub EvaluationMethodVideo_UploadComplete(sender As Object, e As AjaxFileUploadEventArgs)
-        Try
-            Dim rel = SaveTempFile(e.FileName, e.GetContents())
-            Session(SK_EV) = rel
-        Catch
-        End Try
-    End Sub
-
-    Protected Sub EvaluationMethodVideo_UploadStart(sender As Object, e As AjaxFileUploadStartEventArgs)
-    End Sub
-
-
 End Class

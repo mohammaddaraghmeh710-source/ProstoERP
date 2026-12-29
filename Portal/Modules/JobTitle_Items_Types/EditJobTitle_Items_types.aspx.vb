@@ -47,7 +47,12 @@ Public Class EditJobTitle_Items_types
         Dim userId = SessionManager.GetInstance.Users.UserID
 
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
-            db.Update_JobTitle_Items_Types_ByID(TypeID, titleAr, titleEn, userId, isActive)
+            Using changes As New AdminRecords(Me,db)
+                If Not changes.Valid(TypeID,titleAr,titleEn) Then Return
+                db.Update_JobTitle_Items_Types_ByID(TypeID, titleAr, titleEn, userId, isActive)
+                changes.Record(TypeID,"edit")
+                changes.Commit()
+            End Using
         End Using
 
         If Not SystemAdministrationUI.Complete(Me) Then LBLPOP_ModalPopupExtender.Show()

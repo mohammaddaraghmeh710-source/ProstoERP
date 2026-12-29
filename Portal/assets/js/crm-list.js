@@ -11,10 +11,18 @@
     var table = document.getElementById('ERPTable');
     if (!table || jQuery.fn.dataTable.isDataTable(table)) return;
     if (document.getElementById('systemAdminConfiguration') && table.dataset.adminPrepared !== '1') return;
-    jQuery(table).DataTable({responsive:false, autoWidth:false, searching:true, order:[], pageLength:10,
+    jQuery(table).DataTable({responsive:false, autoWidth:false, columnDefs:table.dataset.numberVisibleRows==='1'&&table.querySelector('.admin-serial')?[{targets:[0,-1],orderable:false,searchable:false}]:[], searching:true, order:[], pageLength:10,
       lengthMenu:[[10,25,50,-1],[10,25,50,'الكل']],
       dom:'<"row mx-2 align-items-center type-table-toolbar"<"col-md-2"<"me-3"l>><"col-md-10"<"dt-action-buttons type-toolbar-actions"f>>>t<"type-table-pagination"ip>',
-      language:{search:'',searchPlaceholder:'بحث سريع...',lengthMenu:'_MENU_',info:'عرض _START_ إلى _END_ من أصل _TOTAL_ عنصر',infoFiltered:'(من إجمالي _MAX_ عنصر)',infoEmpty:'لا توجد عناصر',emptyTable:'لا توجد عناصر مطابقة. جرّب تغيير الفلاتر أو إضافة عنصر جديد.',zeroRecords:'لا توجد نتائج مطابقة.',paginate:{first:'الأول',last:'الأخير',next:'التالي',previous:'السابق'}},
+      language:{search:'',searchPlaceholder:table.dataset.searchPlaceholder || 'بحث سريع...',lengthMenu:'_MENU_',info:'عرض _START_ إلى _END_ من أصل _TOTAL_ عنصر',infoFiltered:'(من إجمالي _MAX_ عنصر)',infoEmpty:'لا توجد عناصر',emptyTable:'لا توجد عناصر مطابقة. جرّب تغيير الفلاتر أو إضافة عنصر جديد.',zeroRecords:'لا توجد نتائج مطابقة.',paginate:{first:'الأول',last:'الأخير',next:'التالي',previous:'السابق'}},
+      drawCallback:function () {
+        if (table.dataset.numberVisibleRows !== '1') return;
+        var api = this.api();
+        var start = api.page.info().start;
+        api.rows({ page: 'current' }).nodes().each(function (row, index) {
+          var cell=row.querySelector('[data-row-number]');if(cell)cell.textContent = start + index + 1;
+        });
+      },
       initComplete:function () {
         var controls=document.getElementById('pnlTableActions');
         var actions=document.querySelector('#ERPTable_wrapper .type-toolbar-actions');
@@ -22,7 +30,7 @@
         var length=document.querySelector('#ERPTable_wrapper .dataTables_length select');
         if (length) length.setAttribute('aria-label','عدد العناصر المعروضة');
         var search=document.querySelector('#ERPTable_wrapper .dataTables_filter input');
-        if(search){search.setAttribute('aria-label','بحث سريع في الجدول');search.addEventListener('keydown',function(event){if(event.key==='Enter')event.preventDefault();});}
+        if(search){search.setAttribute('aria-label',table.dataset.searchPlaceholder || 'بحث سريع في الجدول');search.addEventListener('keydown',function(event){if(event.key==='Enter')event.preventDefault();});}
         tooltips();
       }
     });

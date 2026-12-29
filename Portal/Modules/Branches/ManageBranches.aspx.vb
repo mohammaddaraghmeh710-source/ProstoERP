@@ -26,6 +26,8 @@
             Dim brands = db.Select_Brands_All().ToList()
 
 
+            Dim regions = AdminRecords.BranchRegions(db)
+            Dim types = db.ExecuteQuery(Of AdminRecords.RegionOption)("SELECT t.ID,t.NameAr,l.BranchID FROM dbo.BranchTypeLinks l JOIN dbo.BranchTypes t ON t.ID=l.TypeID").ToDictionary(Function(x) x.BranchID)
             Dim data =
             (From b In branches.ToList()
              Join br In brands On b.BrandID Equals br.ID
@@ -35,6 +37,8 @@
                  .Title_Ar = b.Title_Ar,
                  .Title_En = b.Title_En,
                  .AddedDate = b.AddedDate,
+                 .BranchTypeName = If(types.ContainsKey(b.ID),types(b.ID).NameAr,"غير محدد"),
+                 .RegionName = If(regions.ContainsKey(b.ID),regions(b.ID).NameAr,"غير محددة"),
                  .BrandTitle_Ar = br.Title_Ar
              }).ToList()
 
@@ -59,11 +63,18 @@
 
                     Case "DeleteItem"
                         Dim ID As Integer = CType(e.CommandArgument, Integer)
-                        db.Update_Branches_IsDelete_ByID(ID, True)
+                        Using changes As New AdminRecords(Me,db)
+                            If Not changes.CanDelete(ID) Then Return
+                            db.Update_Branches_IsDelete_ByID(ID, True)
+                            changes.Record(ID,"delete")
+                            changes.Commit()
+                            ScriptManager.RegisterStartupScript(Me,Me.GetType(),"deleted","SystemAdministration.notice('تم حذف السجل بنجاح.');",True)
+                        End Using
                         FillData()
 
                 End Select
             Catch ex As Exception
+                AdminRecords.Warn(Me,"تعذّر إكمال الإجراء. راجع ارتباطات السجل وأعد المحاولة.")
             End Try
         End Using
     End Sub

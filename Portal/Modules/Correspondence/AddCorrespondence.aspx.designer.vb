@@ -15,6 +15,7 @@
     Protected WithEvents litRelated As Global.System.Web.UI.WebControls.Literal
     Protected WithEvents txtDue As Global.System.Web.UI.WebControls.TextBox
     Protected WithEvents txtBody As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents uploadArea As Global.System.Web.UI.HtmlControls.HtmlGenericControl
     Protected WithEvents AttachmentUpload As Global.AjaxControlToolkit.AjaxFileUpload
     Protected WithEvents lblQueued As Global.System.Web.UI.WebControls.Label
     Protected WithEvents btnClearUploads As Global.System.Web.UI.WebControls.LinkButton

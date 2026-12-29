@@ -8,8 +8,6 @@ BEGIN
  CREATE UNIQUE INDEX UX_Customer_Username ON dbo.Customer_Logins(NormalizedUsername);
  CREATE TABLE dbo.Customer_Portal_Activity(ID bigint IDENTITY PRIMARY KEY,AccountID int NULL REFERENCES dbo.CRM_Accounts(ID),ActorID int NULL,
  Action varchar(30) NOT NULL,FeedbackTypeTitle nvarchar(200) NULL,Entity nvarchar(80) NULL,RecordID int NULL,Before_Data xml NULL,After_Data xml NULL,Note nvarchar(1000) NULL,CreatedUtc datetime2 NOT NULL DEFAULT SYSUTCDATETIME());
- CREATE TABLE dbo.Customer_Portal_Feedback(RequestID int PRIMARY KEY REFERENCES dbo.Employee_Feedback_Requests(ID),AccountID int NOT NULL REFERENCES dbo.CRM_Accounts(ID),OperationID uniqueidentifier NOT NULL,
- CONSTRAINT UX_Customer_Feedback_Operation UNIQUE(AccountID,OperationID));
 END;
 IF COL_LENGTH('dbo.Customer_Portal_Activity','Entity') IS NULL ALTER TABLE dbo.Customer_Portal_Activity ADD Entity nvarchar(80) NULL,RecordID int NULL,Before_Data xml NULL,After_Data xml NULL;
 IF COL_LENGTH('dbo.Customer_Portal_Activity','FeedbackTypeTitle') IS NULL

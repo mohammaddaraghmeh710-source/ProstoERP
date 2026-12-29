@@ -26,8 +26,9 @@
                             <h5 class="card-title mb-0">المستخدمون</h5>
                         </div>
                         <div class="dt-action-buttons text-end pt-3 pt-md-0">
-                            <div class="dt-buttons">
+                            <div class="dt-buttons d-flex flex-wrap gap-2">
                                 <a class="btn btn-outline-primary" href="/Modules/Employees/AttendanceHistory.aspx">حركات دوام الموظفين</a>
+                                <a class="btn btn-outline-primary" href="/Modules/Academy/Placement.aspx">تحديد وظائف الموظفين</a>
                                 <asp:LinkButton ID="btnAddNewItem" runat="server" CssClass="dt-button create-new btn btn-primary" OnClick="btnAddNewItem_Click">
                                     <span><i class="bx bx-plus me-sm-2"></i><span class="d-none d-sm-inline-block">إضافة مستخدم جديد</span></span>
                                 </asp:LinkButton>
@@ -38,25 +39,23 @@
                     <div class="card-body">
 
                         <!-- Filters -->
-                        <div class="mb-3"><asp:CheckBox ID="chkPendingDevices" runat="server" AutoPostBack="true" OnCheckedChanged="DeviceFilterChanged" Text=" موظفون لديهم طلبات أجهزة بانتظار الموافقة" /></div>
-                        <div class="row g-3 mb-4">
+                        <div class="row g-3 mb-4" data-admin-filter="true">
+                            <div class="col-12"><div class="form-check mb-0"><asp:CheckBox ID="chkPendingDevices" runat="server" AutoPostBack="true" OnCheckedChanged="DeviceFilterChanged" Text="موظفون لديهم طلبات أجهزة بانتظار الموافقة" /></div></div>
                             <div class="col-md-4">
                                 <label class="form-label">نوع المستخدم</label>
-                                <asp:DropDownList ID="ddlUserType" runat="server" CssClass="form-select"></asp:DropDownList>
+                                <asp:DropDownList ID="ddlUserType" runat="server" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="DeviceFilterChanged"></asp:DropDownList>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label">حالة المستخدم</label>
-                                <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-select"></asp:DropDownList>
+                                <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="DeviceFilterChanged"></asp:DropDownList>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label">بحث بالاسم / اسم المستخدم</label>
                                 <div class="input-group">
                                     <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" placeholder="اكتب جزء من الاسم أو اسم المستخدم"></asp:TextBox>
-                                    <button type="button" class="btn btn-secondary" onclick="__doPostBack('<%= btnSearch.UniqueID %>','')">
-                                        بحث
-                                    </button>
                                 </div>
                             </div>
+                            <div class="col-12 col-md-auto d-flex align-items-end"><asp:Button ID="btnSearch" runat="server" Text="بحث" CssClass="btn btn-primary" CausesValidation="false" UseSubmitBehavior="false" OnClick="btnSearch_Click" /></div>
                         </div>
 
                         <table id="ERPTable"
@@ -83,7 +82,7 @@
                                         <tr data-admin-name='<%#: CRM.SystemAdministrationUI.SearchName(Container.DataItem) %>' data-admin-id='<%#: Eval("ID") %>' data-admin-active='<%# CRM.SystemAdministrationUI.State(Container.DataItem) %>'>
                                             <td data-title="المستخدم">
                                                 <div class="d-flex align-items-center">
-                                                    <img src='<%#: Eval("UserImageUrl") %>'
+                                                    <img data-employee-avatar alt="" src='<%#: Eval("UserImageUrl") %>'
                                                          class="rounded-circle"
                                                          style="width:40px;height:40px;object-fit:cover;" />
                                                     <div class="ms-2">
@@ -106,6 +105,7 @@
                                                 <asp:LinkButton CssClass="btn btn-icon btn-label-success" ID="lnkQRCode" CommandName="QRCode" CommandArgument='<%#: Eval("ID") %>' runat="server" ToolTip="طباعة QRCode">    <i class="bx bx-qr"></i> </asp:LinkButton>
                                             </td>
                                             <td data-title="تعديل">
+                                                <a class="btn btn-icon btn-label-primary" href='/Modules/Academy/Tracking.aspx?employee=<%#: Eval("ID") %>' aria-label="الملف التعليمي" title="الملف التعليمي"><i class="bx bx-book-reader" aria-hidden="true"></i></a>
                                                 <asp:LinkButton CssClass="btn btn-icon btn-label-secondary" ID="btnEdit" CommandName="Edit" CommandArgument='<%#: Eval("ID") %>' runat="server" ToolTip="تعديل">
                                                     <i class="bx bx-edit-alt"></i>
                                                 </asp:LinkButton>
@@ -131,7 +131,6 @@
                             </tbody>
                         </table>
 
-                        <asp:Button ID="btnSearch" runat="server" Text="بحث" CssClass="d-none" OnClick="btnSearch_Click" />
 
                     </div>
 

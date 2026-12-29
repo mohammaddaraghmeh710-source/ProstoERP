@@ -1,0 +1,7 @@
+# Assessment/training retirement and employee portal
+
+Run `Test.ps1` for a transaction-only validation, then `Apply.ps1` after deploying the rebuilt Portal, API and shared library together. The apply runner is local-only, creates a full COPY_ONLY/CHECKSUM backup, runs RESTORE VERIFYONLY, records the backup path under workspace `tmp/assessment-training-retirement`, and atomically deploys the employee readers and removes the reviewed objects. Unknown SQL consumers or incoming foreign keys abort and roll back.
+
+The explicit reviewed list removes 29 assessment/checklist/training/quiz/progress tables and 150 dedicated/dependent procedures/views. Employee accounts, organization, job items, CRM, news, complaints, correspondence, attendance and HR integration remain. Existing nullable assessment-media columns/parameters on shared catalogs are compatibility slots only: values are erased and SQL constraints reject new nonempty values; the retired widgets are not rendered. Working-method/tool media is independent and retained. Shared FileManager media is retained for recovery and is not recursively deleted.
+
+Recovery requires restoring the verified full backup and matching pre-retirement application/library deployment. Do not reapply obsolete feature SQL or old compiled assemblies after retirement. HR remains a read-only API consumer; the employee home contains profile metadata and brand-authorized news only. Customer and employee news reuse `Controls/PortalNews.ascx`; their authorization and detail routes stay separate.

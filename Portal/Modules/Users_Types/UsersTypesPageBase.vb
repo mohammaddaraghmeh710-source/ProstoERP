@@ -1,4 +1,4 @@
-Imports System.Data.SqlClient
+﻿Imports System.Data.SqlClient
 Imports System.Globalization
 Imports System.Linq
 Imports System.Web.UI.WebControls
@@ -42,8 +42,6 @@ Public Class UsersTypesPageBase
         ' Include historical assignments to keep their type names available.
         Return db.ExecuteQuery(Of Integer)(
             "SELECT CASE WHEN EXISTS (SELECT 1 FROM dbo.UsersMembers WHERE [Type] = {0}) " &
-            "OR EXISTS (SELECT 1 FROM dbo.Checklist_Employee WHERE Users_TypesID = {0}) " &
-            "OR EXISTS (SELECT 1 FROM dbo.TR_Training_Level_UserTypes WHERE UserType = {0}) " &
             "THEN 1 ELSE 0 END", id).Single() = 1
     End Function
 

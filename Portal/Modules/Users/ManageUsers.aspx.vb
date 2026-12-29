@@ -6,6 +6,8 @@ Public Class ManageUsers
     Protected Overrides Sub OnInit(e As EventArgs)
         ViewStateUserKey = Session.SessionID
         MyBase.OnInit(e)
+        chkPendingDevices.InputAttributes("class")="form-check-input"
+        chkPendingDevices.LabelAttributes("class")="form-check-label"
     End Sub
 
     Private Function DeviceQuery(procedure As String, ParamArray args() As System.Data.SqlClient.SqlParameter) As System.Data.DataSet
@@ -247,11 +249,17 @@ Public Class ManageUsers
                         Response.Redirect("/Modules/Users/EditUsers.aspx?ID=" & ID.ToString())
                     Case "DeleteItem"
                         Dim ID As Integer = CInt(e.CommandArgument)
-                        db.Update_UsersMembers_IsDeleted_ByID(ID, True, SessionManager.GetInstance.Users.UserID)
+                        Using changes As New AdminRecords(Me,db)
+                            If Not changes.CanDelete(ID) Then Return
+                            db.Update_UsersMembers_IsDeleted_ByID(ID, True, SessionManager.GetInstance.Users.UserID)
+                            changes.Record(ID,"delete")
+                            changes.Commit()
+                            ScriptManager.RegisterStartupScript(Me,Me.GetType(),"deleted","SystemAdministration.notice('تم حذف السجل بنجاح.');",True)
+                        End Using
                         FillData()
                 End Select
             Catch ex As Exception
-                ' log لو حبيت
+                AdminRecords.Warn(Me,"تعذّر إكمال الإجراء. راجع ارتباطات الموظف.")
             End Try
         End Using
     End Sub

@@ -45,59 +45,6 @@ Public Class Tools_Viewer_QRCode
         Public Property OrgStructure_En As String
     End Class
 
-    Protected Sub Page_Load(ByVal sender As Object, ByVal e As EventArgs) Handles Me.Load
-
-        ' (اختياري) لو بدك تكون الصفحة عامة من QR بدون Login خليها كما هي بدون فحص Session
-        ' إذا بدك تمنع الوصول لغير المسجلين فعّل التالي:
-        'If SessionManager.GetInstance.Users Is Nothing Then
-        '    Response.Redirect("/login.aspx")
-        'End If
-
-        If Not IsPostBack Then
-
-            Dim id As Integer = 0
-            If Not Integer.TryParse(Request.QueryString("JobTitle_ItemsID"), id) OrElse id <= 0 Then
-                ShowError("المعرف غير صحيح أو غير موجود.")
-                Return
-            End If
-
-            ' ✅ حفظ JobTitle_ItemsID في HiddenField لاستخدامه عند اختيار نوع التقييم
-            hidJobTitleItemsID.Value = id.ToString()
-
-            ' ✅ Bind أنواع التقييم من جدول Checklist_Types عبر الإجراء Select_Checklist_Types_All
-            BindChecklistTypes()
-
-            LoadToolData_FromSP(id)
-        End If
-    End Sub
-
-    Private Sub BindChecklistTypes()
-        Try
-            Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
-
-                Dim types = db.Select_Checklist_Types_All().ToList()
-
-                ' عرض فقط المفعّل (إن رغبت)
-                types = types.Where(Function(t) (t.IsActive = True OrElse t.IsActive Is Nothing)).ToList()
-
-                If types Is Nothing OrElse types.Count = 0 Then
-                    pnlNoChecklistTypes.Visible = True
-                    rptChecklistTypes.DataSource = Nothing
-                    rptChecklistTypes.DataBind()
-                Else
-                    pnlNoChecklistTypes.Visible = False
-                    rptChecklistTypes.DataSource = types
-                    rptChecklistTypes.DataBind()
-                End If
-
-            End Using
-        Catch ex As Exception
-            pnlNoChecklistTypes.Visible = True
-            rptChecklistTypes.DataSource = Nothing
-            rptChecklistTypes.DataBind()
-        End Try
-    End Sub
-
     Private Sub LoadToolData_FromSP(jobTitleItemsId As Integer)
         Try
             Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext

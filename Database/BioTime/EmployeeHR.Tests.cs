@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
@@ -102,6 +102,20 @@ class EmployeeHRTests
                 handler.Reply = request => Task.FromResult(Json("[{\"EmpNo\":6}]"));
                 Denied(() => api.Related(5,entry.Key).GetAwaiter().GetResult(), "Related foreign employee rejected: "+entry.Key);
             }
+            handler.Reply = async request => {
+                var body = JObject.Parse(await request.Content.ReadAsStringAsync())["BodyParam"];
+                Check(request.Method == HttpMethod.Get && request.RequestUri.AbsolutePath.EndsWith("/GetVacations") && (int)body["VacationNo"] == 3 && (int)body["Lang"] == 1 && (int)body["OperNo"] == 2, "Vacation catalog exact GET body");
+                return Json("[{\"VacationNo\":3,\"ArName\":\"Synthetic leave\",\"Extra\":{\"flag\":false}}]");
+            };
+            Check((await api.VacationType(3))["Extra"] != null, "Vacation catalog retains additional returned fields");
+            Denied(() => api.VacationType(0).GetAwaiter().GetResult(), "Vacation catalog rejects zero selector");
+            handler.Reply = request => Task.FromResult(Json("[{\"VacationNo\":4}]"));
+            Denied(() => api.VacationType(3).GetAwaiter().GetResult(), "Vacation catalog rejects mismatched type");
+            handler.Reply = request => Task.FromResult(Json("null"));
+            Check(await api.VacationType(3) == null, "Vacation catalog null is empty");
+            var catalogHtml = HRData.RenderTable(new List<JObject> {JObject.Parse("{\"VacationNo\":3,\"ArName\":\"<script>alert(1)</script>\",\"Extra\":{\"flag\":false},\"Nullable\":null}"),JObject.Parse("{\"VacationNo\":4,\"LaterField\":true}")});
+            Check(!catalogHtml.Contains("<script>") && catalogHtml.Contains("&lt;script&gt;"), "Catalog encodes upstream values");
+            Check(catalogHtml.Contains("LaterField") && catalogHtml.Contains("Extra") && catalogHtml.Contains("flag") && catalogHtml.Contains("Nullable") && catalogHtml.Contains("null"), "Catalog renders union of all fields including nested values and null");
             handler.Reply = request => Task.FromResult(Json("[{\"QualificationNo\":8,\"ArName\":\"Synthetic\"}]"));
             Check((int)(await api.Catalog("qualification",8))["QualificationNo"] == 8, "Employee qualification lookup");
             Denied(() => api.Catalog("qualification",9).GetAwaiter().GetResult(), "Foreign qualification lookup rejected");

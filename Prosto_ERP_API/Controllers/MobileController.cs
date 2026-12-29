@@ -41,6 +41,31 @@ namespace Prosto_ERP_API.Mobile
                 return Success(new { Success = true, Data = MobileApiSupport.Row(result.Tables[0].Rows[0]) });
             });
         }
+        [HttpPost, Route("v1/splash"), MobileSession]
+        public HttpResponseMessage Splash()
+        {
+            return Execute(() =>
+            {
+                var result = MobileApiSupport.Query("dbo.SplashClaim",
+                    MobileApiSupport.P("@Actor", SqlDbType.Int, Session["UserID"]),
+                    MobileApiSupport.P("@Login", SqlDbType.Binary, Request.Properties["MobileTokenHash"], 32));
+                return Success(new { Success = true, Data = SplashData(result) });
+            });
+        }
+
+        internal static object SplashData(DataSet result)
+        {
+            var table = result.Tables[0];
+            if (table.Rows.Count == 0) return null;
+            var row = table.Rows[0];
+            return new {
+                Id = row["ID"], NameAr = row["Ar"], NameEn = row["En"],
+                Link = row.IsNull("Link") ? null : (string)row["Link"],
+                Mime = row["Mime"], ImageBase64 = Convert.ToBase64String((byte[])row["ImageBytes"]),
+                DurationSeconds = row["Seconds"], CanDismiss = true
+            };
+        }
+
         [HttpPost, Route("Get_News"), MobileSession]
         public HttpResponseMessage Get_News([FromBody] NewsRequest model)
         {
@@ -50,10 +75,29 @@ namespace Prosto_ERP_API.Mobile
             {
                 var result = MobileApiSupport.Query("dbo.MobileApi_News",MobileApiSupport.P("@Actor",SqlDbType.Int,Session["UserID"]),MobileApiSupport.P("@BrandID",SqlDbType.Int,model.BrandID));
                 var news = result.Tables[0].Rows.Cast<DataRow>().Select(MobileApiSupport.Row).ToList();
-                foreach (var item in news) item["Image"] = MobileApiSupport.AssetUrl(item["Image"]);
+                foreach (var item in news)
+                {
+                    item["Image"] = MobileApiSupport.AssetUrl(item["Image"]);
+                    item["Details"] = EmbedStoredNewsImages(Convert.ToString(item["Details"]));
+                }
                 return Success(new { Success = true, Count = news.Count, Data = news, Session = Session });
             });
         }
+        private static string EmbedStoredNewsImages(string html)
+        {
+            // Keep the self-contained HTML contract for existing mobile clients.
+            return System.Text.RegularExpressions.Regex.Replace(html ?? "",
+                @"\bsrc=""/[^""?]*NewsInlineImage\.ashx\?path=(FileManager/News/Content/[0-9a-f]{32}\.(jpg|png|gif|webp))""",
+                match =>
+                {
+                    string path = MobileFileManagerStorage.FileManagerPath("News/Content", match.Groups[1].Value);
+                    if (!System.IO.File.Exists(path)) return "src=\"\"";
+                    string type = match.Groups[2].Value;
+                    return "src=\"data:image/" + (type == "jpg" ? "jpeg" : type) + ";base64," +
+                        Convert.ToBase64String(System.IO.File.ReadAllBytes(path)) + "\"";
+                });
+        }
+
         [HttpGet, Route("Get_InfoPages"), MobileSession]
         public HttpResponseMessage Get_InfoPages()
         {

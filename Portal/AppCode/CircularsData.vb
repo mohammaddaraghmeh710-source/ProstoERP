@@ -23,6 +23,9 @@ Public NotInheritable Class CircularsData
             Case "expired" : Return "منتهي"
             Case "disabled" : Return "غير مفعّل"
             Case "all" : Return "جميع الموظفين"
+            Case "employees" : Return "موظفون محددون بالاسم"
+            Case "allCustomers" : Return "جميع العملاء"
+            Case "employee" : Return "الموظف"
             Case "customers" : Return "عملاء محددون بالاسم"
             Case "customerTypes" : Return "أنواع العملاء"
             Case "roles" : Return "أنواع مستخدمين محددة"
@@ -61,6 +64,7 @@ Public NotInheritable Class CircularsData
                 Case 51803 : Return "تنزيل هذا الملف غير مسموح."
                 Case 51804 : Return "التعميم غير متاح أو انتهت صلاحيته."
                 Case 51809 : Return "تغير التعميم منذ فتح الصفحة. أعد تحميل الصفحة قبل الحفظ."
+                Case 51810 : Return "لا توجد نسخة محفوظة لهذا الإصدار ضمن العلامة التجارية الحالية."
             End Select
         End If
         System.Diagnostics.Trace.TraceError("Circular operation failed ({0}).",ex.GetType().Name)
@@ -81,6 +85,19 @@ Public NotInheritable Class CircularsData
         If bytes.Length<8 OrElse Text.Encoding.ASCII.GetString(bytes,0,5)<>"%PDF-" OrElse Not Text.Encoding.ASCII.GetString(bytes,Math.Max(0,bytes.Length-2048),Math.Min(2048,bytes.Length)).Contains("%%EOF") Then Throw New ArgumentException("محتوى الملف ليس PDF صالحًا.")
         Return bytes
     End Function
+    Friend Shared Sub WritePdf(response As HttpResponse, file As DataRow)
+        If file.Table.Columns.Contains("FilePath") AndAlso Not file.IsNull("FilePath") Then
+            Dim physical = FileManagerStorage.PhysicalPath(FileManagerStorage.Circulars, CStr(file("FilePath")))
+            Dim info As New IO.FileInfo(physical)
+            If Not info.Exists Then Throw New HttpException(404, "ملف التعميم غير موجود.")
+            response.AddHeader("Content-Length", info.Length.ToString(Global.System.Globalization.CultureInfo.InvariantCulture))
+            response.TransmitFile(physical)
+        Else
+            Dim bytes = DirectCast(file("FileBytes"), Byte())
+            response.AddHeader("Content-Length", bytes.Length.ToString(Global.System.Globalization.CultureInfo.InvariantCulture))
+            response.BinaryWrite(bytes)
+        End If
+    End Sub
 End Class
 
 Public Class CircularsPage

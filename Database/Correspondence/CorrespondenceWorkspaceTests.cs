@@ -56,6 +56,7 @@ public sealed class CorrespondenceWorkspaceHost : MarshalByRefObject
     }
     public int Status;
     public string Location, ContentType;
+    public string GetRequest(string target) { return Request(target, null, false); }
     public string Request(string target, string form, bool ajax)
     {
         var parts = target.TrimStart('/').Split(new[] { '?' }, 2);

@@ -13,66 +13,17 @@ Option Explicit On
 
 Partial Public Class ManageDepartments
 
-    '''<summary>
-    '''btnAddNewItem control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
     Protected WithEvents btnAddNewItem As Global.System.Web.UI.WebControls.LinkButton
 
-    '''<summary>
-    '''ddlBrandFilter control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
     Protected WithEvents ddlBrandFilter As Global.System.Web.UI.WebControls.DropDownList
 
-    '''<summary>
-    '''divBranch control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
     Protected WithEvents divBranch As Global.System.Web.UI.HtmlControls.HtmlGenericControl
 
-    '''<summary>
-    '''ddlBranchFilter control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
     Protected WithEvents ddlBranchFilter As Global.System.Web.UI.WebControls.DropDownList
 
-    '''<summary>
-    '''btnSearch control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
     Protected WithEvents btnSearch As Global.System.Web.UI.WebControls.LinkButton
 
-    '''<summary>
-    '''btnClear control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
     Protected WithEvents btnClear As Global.System.Web.UI.WebControls.LinkButton
 
-    '''<summary>
-    '''lstData control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
     Protected WithEvents lstData As Global.System.Web.UI.WebControls.ListView
 End Class

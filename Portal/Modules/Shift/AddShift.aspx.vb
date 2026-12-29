@@ -53,16 +53,21 @@ Partial Public Class AddShift
 
             Dim newId As Integer = 0
 
-            db.Insert_Shift(
-                title_Ar:=NameAr,
-                title_En:=NameEn,
-                start_Time:=startTime,
-                end_Time:=endTime,
-                start_Time_Ramadan:=startRamadan,
-                end_Time_Ramadan:=endRamadan,
-                addedUser:=SessionManager.GetInstance.Users.UserID,
-                newID:=newId
-            )
+            Using changes As New AdminRecords(Me,db)
+                If Not changes.Valid(0,NameAr,NameEn) Then Return
+                db.Insert_Shift(
+                    title_Ar:=NameAr,
+                    title_En:=NameEn,
+                    start_Time:=startTime,
+                    end_Time:=endTime,
+                    start_Time_Ramadan:=startRamadan,
+                    end_Time_Ramadan:=endRamadan,
+                    addedUser:=SessionManager.GetInstance.Users.UserID,
+                    newID:=newId
+                )
+                changes.Added(NameAr)
+                changes.Commit()
+            End Using
         End Using
 
         If Not SystemAdministrationUI.Complete(Me) Then LBLPOP_ModalPopupExtender.Show()

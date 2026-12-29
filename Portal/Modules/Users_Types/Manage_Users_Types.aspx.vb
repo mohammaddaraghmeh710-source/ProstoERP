@@ -76,6 +76,9 @@ Public Class Manage_Users_Types
                     Else
                         db.Update_Users_Types_IsActive_ByID(id, e.CommandName = "Activate", userID)
                     End If
+                    Using changes As New AdminRecords(Me,db)
+                        changes.Record(id,If(e.CommandName="DeleteItem","delete",If(e.CommandName="Activate","activate","deactivate")))
+                    End Using
                     transaction.Commit()
                 End Using
             End Using

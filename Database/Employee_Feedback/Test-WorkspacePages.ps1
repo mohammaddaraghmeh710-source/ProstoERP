@@ -167,6 +167,10 @@ $employee=Page '/Modules/Employee_Feedback/ManageEmployeeFeedback.aspx?newsTestA
 Assert ($employee -notmatch 'HTTP_WORKSPACE_CUSTOMER' -and $employee -match '/Modules/Employee_Feedback/ManageEmployeeFeedback.aspx') 'Ordinary employee follow-up excludes customer complaints and uses the direct follow-up menu entry'
 $wizard=Page ('/Modules/Employee_Feedback/AddEmployeeFeedback.aspx?newsTestActor=2&draft='+[guid]::NewGuid().ToString('N'))
 Assert ([regex]::Matches($wizard,'data-feedback-step=').Count -eq 4 -and $wizard -match 'الفرع الأول' -and $wizard -notmatch 'onchange="[^"]*__doPostBack|id="[^"]*(ddlBrand|ddlBranch)"') 'Employee wizard has four steps with server-derived fixed branch data and local selector changes'
+Assert ($wizard -match 'feedback-wizard-steps' -and $wizard -match 'customer-feedback.css' -and $wizard -notmatch 'bs-stepper-subtitle') 'Employee submission uses the exact compact customer wizard step design'
+$adminWizard=Page ('/Modules/Employee_Feedback/AddEmployeeFeedback.aspx?newsTestActor=1&draft='+[guid]::NewGuid().ToString('N')+'&feedbackEditor='+[guid]::NewGuid().ToString('N'))
+Assert ($adminWizard -match 'feedback-wizard-steps' -and $adminWizard -match 'feedback-submission-page') 'Administrator uses the same compact submission wizard'
+Assert ($global -match 'id="employeeFeedbackEditor"' -and $global -match 'employee-feedback-editor.js' -and $admin -notmatch 'href="/Modules/Employees/HRProfile.aspx"') 'Administrator opens the same submission offcanvas and has no HR menu item'
 [void]($hostObject.Request('/Modules/Employee_Feedback/Dashboard.aspx?newsTestActor=2',$null));Assert ($hostObject.Status -eq 403) 'Employee cannot open administrator dashboard'
 [void]($hostObject.Request('/Modules/Employee_Feedback/EmployeeFeedbackNotifications.aspx?newsTestActor=1',$null));Assert ($hostObject.Status -eq 302 -and $hostObject.Location -like '*EmployeeFeedbackLogs.aspx') 'Removed standalone notification page redirects administrators to activity logs'
 [IO.File]::WriteAllText((Join-Path $output 'feedback-admin.html'),$admin,[Text.UTF8Encoding]::new($true))

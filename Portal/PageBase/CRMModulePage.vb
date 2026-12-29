@@ -1,4 +1,4 @@
-﻿Imports System.Data
+Imports System.Data
 Imports System.Globalization
 Imports System.Linq
 Imports System.Web.UI
@@ -40,7 +40,7 @@ Public MustInherit Class CRMModulePage
         content = Master.FindControl("ContentPlaceHolder1")
         Try
             admin = CBool(CRMData.Query("dbo.CRM_CheckUser", CRMData.P("@Actor_ID", SqlDbType.Int, actor)).Rows(0)("Is_Admin"))
-            If New String() {"Account_Types", "Contract_Types", "Payment_Methods", "WorkGuide_Items"}.Contains(EntityName) AndAlso Not admin Then Throw New InvalidOperationException("إدارة التعريفات متاحة لمدير النظام فقط.")
+            If New String() {"Account_Types", "Contract_Types", "Payment_Methods"}.Contains(EntityName) AndAlso Not admin Then Throw New InvalidOperationException("إدارة التعريفات متاحة لمدير النظام فقط.")
             allowed = True
             If Mode = "Edit" Then
                 If Not Integer.TryParse(Request.QueryString("id"), recordID) OrElse recordID <= 0 Then Throw New InvalidOperationException("رقم السجل غير صحيح.")
@@ -251,8 +251,6 @@ Public MustInherit Class CRMModulePage
     Protected Function EntityTitle(value As Object) As String
         Dim name = Convert.ToString(value)
         If name = "Customer_Session" Then Return "دخول العملاء"
-        If name = "WorkGuide_Permissions" Then Return "صلاحيات دليل العمل"
-        If name = "WorkGuide_Categories" Then Return "تصنيفات دليل العمل"
         If name = "News" Then Return "الأخبار"
         If name = "JobTitle_Items" Then Return "الأدوات"
         If name = "Activity_Logs" Then Return "سجل النشاطات"

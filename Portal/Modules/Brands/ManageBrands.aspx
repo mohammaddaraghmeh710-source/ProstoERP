@@ -1,7 +1,5 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ManageBrands.aspx.vb" Inherits="CRM.ManageBrands" %>
 
-
-
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server"><asp:UpdatePanel ID="systemAdminPanel" runat="server" UpdateMode="Conditional"><ContentTemplate>
@@ -14,17 +12,17 @@
                 <!-- Project table -->
                 <div class="card cvv-code-mask mb-4">
 
-                  
+
                         <div class="card-header flex-column flex-md-row">
                             <div class="head-label">
                                 <h5 class="card-title mb-0">العلامات التجارية</h5>
                             </div>
                             <div class="dt-action-buttons text-end pt-3 pt-md-0">
                                 <div class="dt-buttons">
-                               
+
                                         <asp:LinkButton ID="btnAddNewItem" OnClick="btnAddNewItem_Click" runat="server" CssClass="dt-button create-new btn btn-primary" >
                                         <span><i class="bx bx-plus me-sm-2"></i><span class="d-none d-sm-inline-block">اضافة علامة تجارية جديدة</span></span></asp:LinkButton>
-                                  
+
                                 </div>
                             </div>
                         </div>
@@ -71,8 +69,8 @@
                                 </div>
                             </div>--%>
                             <!-- End Search -->
-                           
-                     
+
+
                             <table id="ERPTable"
                                 class="ERP_ProstoTBL card-list-table table table-bordered dt-responsive nowrap">
                                 <thead>
@@ -100,9 +98,9 @@
                                                     <asp:LinkButton CssClass="btn btn-icon btn-label-success" ID="lnkQRCode" CommandName="QRCode" CommandArgument='<%#: Eval("ID") %>' runat="server" ToolTip="طباعة QRCode">    <i class="bx bx-qr"></i> </asp:LinkButton>
                                                 </td>
                                                 <td data-title="تعديل">
-                                                   
+
                                                     <asp:LinkButton CssClass="btn btn-icon btn-label-secondary" ID="btnEdit" CommandName="Edit" CommandArgument='<%#: Eval("ID") %>' runat="server" ToolTip="تعديل \ مشاهدة"> <i class="bx bx-edit-alt"></i> </asp:LinkButton>
-                                                    
+
                                                 </td>
                                                   <td data-title="حذف">
     <asp:LinkButton CssClass="btn btn-icon btn-label-danger" ID="btnDelete"
@@ -115,7 +113,7 @@
         <i class="bx bx-trash-alt"></i>
     </asp:LinkButton>
 </td>
-                                              
+
 
                                             </tr>
 
@@ -126,18 +124,18 @@
                                         </EmptyDataTemplate>
                                     </asp:ListView>
 
-                                   
+
                                 </tbody>
                             </table>
 
                         </div>
-                
+
 
                 </div>
                 <!-- /Project table -->
             </div>
             </div>
         </div>
-   
+
 </ContentTemplate></asp:UpdatePanel></asp:Content>
 

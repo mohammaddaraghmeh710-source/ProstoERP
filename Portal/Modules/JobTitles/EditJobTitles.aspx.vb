@@ -6,8 +6,6 @@ Imports System.Linq
 Public Class EditJobTitles
     Inherits PageBase
 
-    Private WorkingMethodVideo_path As String = Nothing
-    Private EvaluationMethodVideo_path As String = Nothing
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         If SessionManager.GetInstance.Users Is Nothing Then
@@ -149,12 +147,7 @@ Public Class EditJobTitles
                 txtTitleAr.Text = item.Title_Ar
                 txtTitleEn.Text = item.Title_En
 
-                ' السياسات والفيديوهات (يتطلب تعديل Select_JobTitles_ByID ليعيدها)
-                txtPolicies_Ar.Text = item.Policies_Ar
-                txtPolicies_En.Text = item.Policies_En
 
-                hfWorkingMethodVideoPath.Value = item.Working_Method_Video_Ar
-                hfEvaluationMethodVideoPath.Value = item.Evaluation_Method_Video_Ar
 
                 ' التفعيل
                 cbIsActive.Checked = If(item.IsActive, True, False)
@@ -174,26 +167,8 @@ Public Class EditJobTitles
         Dim ChActive As Boolean = cbIsActive.Checked
 
         ' نبدأ من القيم القديمة
-        WorkingMethodVideo_path = hfWorkingMethodVideoPath.Value
-        EvaluationMethodVideo_path = hfEvaluationMethodVideoPath.Value
 
-        ' فيديو طريقة العمل
-        Dim WorkingMethodVideo = SaveWorkingMethodVideoFromSession()
-        If WorkingMethodVideo IsNot Nothing AndAlso WorkingMethodVideo.Count > 0 Then
-            For Each f In WorkingMethodVideo
-                WorkingMethodVideo_path = f.Key
-                Exit For
-            Next
-        End If
 
-        ' فيديو طريقة التقييم
-        Dim EvaluationMethodVideo = SaveEvaluationMethodVideoFromSession()
-        If EvaluationMethodVideo IsNot Nothing AndAlso EvaluationMethodVideo.Count > 0 Then
-            For Each f In EvaluationMethodVideo
-                EvaluationMethodVideo_path = f.Key
-                Exit For
-            Next
-        End If
 
         Using db As New Prosto_ERP_ClassLibrary.Prosto_ERP_DataClassesDataContext
             ' التوقيع المفترض بعد التعديل:
@@ -205,28 +180,20 @@ Public Class EditJobTitles
             '   @ModifyUser,
             '   @ModifyDate,
             '   @IsActive,
-            '   @Policies_Ar,
-            '   @Policies_En,
-            '   @Working_Method_Video_Ar,
-            '   @Working_Method_Video_En,
-            '   @Evaluation_Method_Video_Ar,
-            '   @Evaluation_Method_Video_En
             ' )
-            db.Update_JobTitles_ByID(
-                ID,
-                DepartmentID,
-                NameAr,
-                NameEn,
-                SessionManager.GetInstance.Users.UserID,
-                Date.Now,
-                ChActive,
-                txtPolicies_Ar.Text,
-                txtPolicies_En.Text,
-                WorkingMethodVideo_path,
-                WorkingMethodVideo_path,
-                EvaluationMethodVideo_path,
-                EvaluationMethodVideo_path
-            )
+            Using changes As New AdminRecords(Me,db)
+                If Not changes.Valid(ID,NameAr,NameEn,DepartmentID) Then Return
+                db.Update_JobTitles_ByID(
+                    ID,
+                    DepartmentID,
+                    NameAr,
+                    NameEn,
+                    SessionManager.GetInstance.Users.UserID,
+                    Date.Now,
+                    ChActive)
+                changes.Record(ID,"edit")
+                changes.Commit()
+            End Using
         End Using
 
         If Not SystemAdministrationUI.Complete(Me) Then LBLPOP_ModalPopupExtender.Show()
@@ -240,26 +207,8 @@ Public Class EditJobTitles
         SystemAdministrationUI.Redirect(Me, "/Modules/JobTitles/ManageJobTitles.aspx", True)
     End Sub
 
-    ' فيديو طريقة العمل
-    Protected Sub WorkingMethodVideo_UploadComplete(sender As Object, e As AjaxFileUploadEventArgs)
-        Try
-            SaveWorkingMethodVideoOnSession(e.FileName, SystemAdministrationUI.UploadExtension(e.FileName,False), e.GetContents())
-        Catch
-        End Try
-    End Sub
 
-    Protected Sub WorkingMethodVideo_UploadStart(sender As Object, e As AjaxFileUploadStartEventArgs)
-    End Sub
 
-    ' فيديو طريقة التقييم
-    Protected Sub EvaluationMethodVideo_UploadComplete(sender As Object, e As AjaxFileUploadEventArgs)
-        Try
-            SaveEvaluationMethodVideoOnSession(e.FileName, SystemAdministrationUI.UploadExtension(e.FileName,False), e.GetContents())
-        Catch
-        End Try
-    End Sub
 
-    Protected Sub EvaluationMethodVideo_UploadStart(sender As Object, e As AjaxFileUploadStartEventArgs)
-    End Sub
 
 End Class
