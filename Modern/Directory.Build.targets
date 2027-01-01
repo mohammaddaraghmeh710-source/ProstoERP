@@ -1,0 +1,15 @@
+<Project>
+  <!-- Apply the same dependency rules in the IDE and at the command line. -->
+  <Target Name="ValidateProstoReferences" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <_Layer>$(MSBuildProjectName.Split('.')[1])</_Layer>
+      <_AllowedReferences Condition="'$(_Layer)' == 'Contracts'">Contracts\.Common</_AllowedReferences>
+      <_AllowedReferences Condition="'$(_Layer)' == 'Framework' or '$(_Layer)' == 'Modules'">Contracts\..+|Framework\..+</_AllowedReferences>
+      <_AllowedReferences Condition="'$(_Layer)' == 'Services'">Contracts\..+|Framework\..+|Modules\..+|Orchestration\.ServiceDefaults</_AllowedReferences>
+      <_AllowedReferences Condition="'$(_Layer)' == 'Presentations'">Contracts\..+|Framework\.ApiClient|Orchestration\.ServiceDefaults</_AllowedReferences>
+    </PropertyGroup>
+    <Error Code="PROSTO001"
+           Condition="'@(ProjectReference)' != '' and !$([System.Text.RegularExpressions.Regex]::IsMatch('%(ProjectReference.Filename)', '^ProstoERP\.($(_AllowedReferences))$'))"
+           Text="$(MSBuildProjectName) cannot reference %(ProjectReference.Filename). Use a contract for cross-module communication." />
+  </Target>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
+    <!-- Override the transitive version flagged by NU1903 (GHSA-r5w3-c3gf-w53h). -->
+    <PackageReference Include="YamlDotNet" />
+  </ItemGroup>
+</Project>

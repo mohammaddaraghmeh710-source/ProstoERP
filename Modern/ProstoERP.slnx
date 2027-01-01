@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/doc/">
+    <File Path="AGENTS.md" />
+    <File Path="README.md" />
+    <File Path="doc/AI_CONTEXT.md" />
+    <File Path="doc/ARCHITECTURE_RULES.md" />
+  </Folder>
+  <Folder Name="/Contracts/">
+    <Project Path="Contracts/ProstoERP.Contracts.Common/ProstoERP.Contracts.Common.csproj" />
+  </Folder>
+  <Folder Name="/Framework/">
+    <Project Path="Framework/ProstoERP.Framework.Common/ProstoERP.Framework.Common.csproj" />
+  </Folder>
+  <Folder Name="/Modules/">
+    <Project Path="Modules/ProstoERP.Modules.SystemManagement/ProstoERP.Modules.SystemManagement.csproj" />
+  </Folder>
+  <Folder Name="/Orchestration/">
+    <Project Path="Orchestration/ProstoERP.Orchestration.ServiceDefaults/ProstoERP.Orchestration.ServiceDefaults.csproj" />
+    <Project Path="Orchestration/ProstoERP.Orchestration.AppHost/ProstoERP.Orchestration.AppHost.csproj" />
+  </Folder>
+  <Folder Name="/Services/">
+    <Project Path="Services/ProstoERP.Services.Api/ProstoERP.Services.Api.csproj" />
+  </Folder>
+</Solution>
