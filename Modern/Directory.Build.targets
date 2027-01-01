@@ -12,4 +12,10 @@
            Condition="'@(ProjectReference)' != '' and !$([System.Text.RegularExpressions.Regex]::IsMatch('%(ProjectReference.Filename)', '^ProstoERP\.($(_AllowedReferences))$'))"
            Text="$(MSBuildProjectName) cannot reference %(ProjectReference.Filename). Use a contract for cross-module communication." />
   </Target>
+  <Target Name="ValidateMapperPackages" BeforeTargets="PrepareForBuild">
+    <!-- MagicMapper ships AutoMapper.dll. Check NuGet package IDs, not assembly names. -->
+    <Error Code="PROSTO009"
+           Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(PackageReference.Identity)', '(?i)^AutoMapper(\.|$)'))"
+           Text="Use the centrally versioned MagicMapper package instead of %(PackageReference.Identity)." />
+  </Target>
 </Project>

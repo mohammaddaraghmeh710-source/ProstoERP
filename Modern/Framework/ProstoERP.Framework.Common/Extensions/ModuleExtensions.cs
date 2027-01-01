@@ -9,7 +9,7 @@ namespace ProstoERP.Framework.Common.Extensions;
 
 public static class ModuleExtensions
 {
-    public static void AddAllModules(this WebApplicationBuilder builder)
+    public static Assembly[] AddAllModules(this WebApplicationBuilder builder)
     {
         var context = DependencyContext.Default
             ?? throw new InvalidOperationException("The API dependency manifest is unavailable.");
@@ -18,18 +18,21 @@ public static class ModuleExtensions
         var modules = context.RuntimeLibraries
             .Where(library => library.Type == "project" &&
                 library.Name.StartsWith("ProstoERP.Modules.", StringComparison.Ordinal))
-            .OrderBy(library => library.Name, StringComparer.Ordinal);
+            .OrderBy(library => library.Name, StringComparer.Ordinal)
+            .Select(library => Assembly.Load(new AssemblyName(library.Name)))
+            .ToArray();
 
-        foreach (var module in modules)
+        foreach (var assembly in modules)
         {
-            var assembly = Assembly.Load(new AssemblyName(module.Name));
-            var startup = assembly.GetType(module.Name + ".Startup", throwOnError: true)!;
+            var startup = assembly.GetType(assembly.GetName().Name + ".Startup", throwOnError: true)!;
             if (Activator.CreateInstance(startup) is not IModularStartup instance)
                 throw new InvalidOperationException($"{startup.FullName} must implement IModularStartup.");
 
             instance.ConfigureServices(builder.Services, builder.Configuration);
             builder.Services.AddSingleton(instance);
         }
+
+        return modules;
     }
 
     public static void UseAllModules(this WebApplication app)

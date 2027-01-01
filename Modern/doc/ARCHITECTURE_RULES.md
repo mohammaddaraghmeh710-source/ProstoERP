@@ -19,7 +19,7 @@ Use C# and .NET 11 under [Modern](..). Inherit SDK selection from [global.json](
 
 Project names use `ProstoERP.<Layer>.<Name>`. Keep the folder, project file, assembly and root namespace consistent. Avoid cycles and self-references. Do not bypass isolation through linked source files, DLL references, reflection or direct injection of another module's implementation. A reference permitted by the build still needs a clear purpose.
 
-**Review rules** cover business ownership, database access, authorization and HTTP compatibility. The current build target checks project names only. Future database and schema checks remain pending.
+**Review rules** cover business ownership, database access, authorization and HTTP compatibility. PROSTO001 checks project references and PROSTO009 rejects direct AutoMapper package references. Future database and schema checks remain pending.
 
 ## 2. Module structure and registration
 
@@ -45,13 +45,13 @@ Use file-scoped namespaces, PascalCase for public symbols, camelCase for paramet
 
 ## Mandatory feature rules
 
-Use MOE as the primary reference. Apply R01–R08 in every relevant feature, including changes to existing modules. These are mandatory review checks. PROSTO001 currently enforces project references only.
+Use MOE as the primary reference. Apply R01–R08 in every relevant feature, including changes to existing modules. These are mandatory review checks, including where a build guard exists.
 
 ### R01 — MagicMapper
 
-Use the NuGet package [MagicMapper](https://www.nuget.org/packages/MagicMapper/) for every conversion between requests, DTOs, entities, responses and event payloads. Do not add AutoMapper, its extensions or an alternative mapper. MOE's AutoMapper registration is a reference for the registration lifecycle only.
+Use the NuGet package [MagicMapper](https://www.nuget.org/packages/MagicMapper/) for every conversion between requests, DTOs, entities, responses and event payloads. Do not reference the separate AutoMapper NuGet package, its extensions or an alternative mapper. MOE's AutoMapper registration is a reference for the registration lifecycle only.
 
-The [NuGet version index](https://api.nuget.org/v3-flatcontainer/magicmapper/index.json) and [14.0.2 manifest](https://api.nuget.org/v3-flatcontainer/magicmapper/14.0.2/magicmapper.nuspec) confirm the package ID and version. The manifest lists a net8.0 dependency group. When implementing mapping, verify restore, compilation and runtime mapping on net11.0 before adopting the version centrally. This decision does not install the package.
+The [NuGet version index](https://api.nuget.org/v3-flatcontainer/magicmapper/index.json) and [14.0.2 manifest](https://api.nuget.org/v3-flatcontainer/magicmapper/14.0.2/magicmapper.nuspec) confirm the package ID and version. The manifest lists a net8.0 dependency group. Phase 2 verified restore, compilation, runtime mapping and SQL projection on net11.0. MagicMapper 14.0.2 supplies AutoMapper.dll, the AutoMapper namespace and AddAutoMapper. These compatibility names belong to the approved package. Verify package identity in the resolved NuGet graph.
 
 Define profiles in the owning module's `Mappings/` directory. Register them through the composition root. Keep entity references out of Contracts. Explicitly configure differing names, nested objects, nullable values and collection behavior. Exclude server-owned identity, tenant scope, permissions and audit fields from client-driven writes.
 
@@ -116,7 +116,7 @@ Enforce authenticated identity, authorization and resource scope on the server. 
 
 ## 3. Database and transactions
 
-These rules guide Phase 2 onward. They do not imply that EF Core, migrations or a database already exist in Modern.
+Follow the [database guide](DATABASE.md) for the current EF Core foundation. Schema mapping and live database verification remain pending.
 
 1. Inventory existing objects, procedure signatures, parameter types, result sets, constraints, locks and callers before changing storage. The same object may serve Web Forms and API traffic.
 2. Start with the current SQL Server schema and compatible procedures. Encapsulate shared legacy queries in a named persistence adapter with a recorded owner and scope. Keep existing cross-table transactions intact until equivalent behavior is demonstrated.

@@ -26,7 +26,7 @@ MOE is the primary architecture reference. The ProstoERP decisions below take pr
 
 | Rule | Decision |
 |---|---|
-| R01 | Use [MagicMapper](https://www.nuget.org/packages/MagicMapper/) for all conversions between DTOs, entities, requests, responses and events. AutoMapper is prohibited. |
+| R01 | Use [MagicMapper](https://www.nuget.org/packages/MagicMapper/) for all conversions between DTOs, entities, requests, responses and events. The separate AutoMapper NuGet package is prohibited. MagicMapper itself supplies the AutoMapper namespace. |
 | R02 | Keep mapping definitions outside services. Services invoke the mapper and never copy fields manually. |
 | R03 | Synchronize shared business data between modules through events. Consumers read their own local projections. |
 | R04 | For every new shared data type, define and register an owner event and register a handler in each consumer. Cover initial sync, changes, deletion and replay. |
@@ -40,12 +40,12 @@ MOE is the primary architecture reference. The ProstoERP decisions below take pr
 | Stage | Evidence and next decision |
 |---|---|
 | 0 — Baseline | Source inventories and 33 in-memory HTTP checks exist. IIS rendering, the restored SQL catalog and authorized business flows still need comparison. |
-| 1 — Foundation | Six projects exist under Modern. Contracts.Common defines module startup. Framework.Common discovers modules. SystemManagement provides a development diagnostic. Services.Api composes modules. AppHost and ServiceDefaults provide orchestration and observability. Debug, Release and Aspire startup were verified locally. |
-| 2 — Database foundation | Planned. Map SQL Server objects and existing procedures behind persistence adapters. Establish read/write and read-only access, transaction ownership and a non-destructive migration baseline. |
+| 1 — Foundation | The original foundation comprised six projects. Contracts.Common defines module startup. Framework.Common discovers modules. SystemManagement provides a development diagnostic. Services.Api composes modules. AppHost and ServiceDefaults provide orchestration and observability. Debug, Release and Aspire startup were verified locally. |
+| 2 — Database foundation | In progress. [Framework.Data](../Framework/ProstoERP.Framework.Data) adds EF Core SQL Server, read/write and read-only contexts, repository and Unit of Work bases, procedure support and DataGrid processing. See the [database guide](DATABASE.md) for verification and pending catalog work. |
 | 3 — First business slice | Proposed pilot is Information Pages. Use IP01–IP07 in the [behavior matrix](../../docs/architecture/phase-0/behavior.md). Confirm the session and brand filters, both result sets, UTC boundaries, role expansion, response ordering and empty result behavior. |
 | Later | Migrate remaining domains and portals incrementally. Verify before traffic changes. Complete legacy retirement and move Modern contents to the repository root only after final approval. |
 
-The current API has no ERP database connection, production authentication, business endpoints or delivery worker. Health checks currently cover the process. Keep production traffic on existing hosts. Check current code if this summary and the working tree disagree.
+The API registers database access lazily. No database credentials, mapped ERP entities, production authentication, business endpoints or delivery worker are included. Health checks currently cover the process. Keep production traffic on existing hosts. Check current code if this summary and the working tree disagree.
 
 ## Finding the source of behavior
 

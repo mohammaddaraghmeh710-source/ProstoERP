@@ -3,12 +3,17 @@
     <File Path="AGENTS.md" />
     <File Path="README.md" />
     <File Path="doc/AI_CONTEXT.md" />
+    <File Path="doc/DATABASE.md" />
     <File Path="doc/ARCHITECTURE_RULES.md" />
   </Folder>
   <Folder Name="/Contracts/">
     <Project Path="Contracts/ProstoERP.Contracts.Common/ProstoERP.Contracts.Common.csproj" />
   </Folder>
+  <Folder Name="/Databases/">
+    <File Path="Databases/InspectLegacyCatalog.sql" />
+  </Folder>
   <Folder Name="/Framework/">
+    <Project Path="Framework/ProstoERP.Framework.Data/ProstoERP.Framework.Data.csproj" />
     <Project Path="Framework/ProstoERP.Framework.Common/ProstoERP.Framework.Common.csproj" />
   </Folder>
   <Folder Name="/Modules/">

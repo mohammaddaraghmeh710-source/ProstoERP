@@ -1,11 +1,13 @@
 using ProstoERP.Framework.Common.Extensions;
+using ProstoERP.Framework.Data.Extensions;
 using ProstoERP.Orchestration.ServiceDefaults;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
-builder.AddAllModules();
+var moduleAssemblies = builder.AddAllModules();
+builder.Services.AddProstoData(builder.Configuration, moduleAssemblies);
 
 var app = builder.Build();
 app.UseExceptionHandler();

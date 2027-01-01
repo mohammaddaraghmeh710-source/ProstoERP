@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="MagicMapper" />
+    <ProjectReference Include="../../Contracts/ProstoERP.Contracts.Common/ProstoERP.Contracts.Common.csproj" />
+  </ItemGroup>
+</Project>
