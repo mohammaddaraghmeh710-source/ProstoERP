@@ -1,0 +1,49 @@
+verb,route,proposed_module,declared_filter_hint,action,source,line,behavior
+DELETE,/api/values/{id},Diagnostics,review,Delete,Prosto_ERP_API/Controllers/ValuesController.cs,35,conventional candidate
+GET,/api/Get_InfoPages,Content,MobileTransport+MobileSession,Get_InfoPages,Prosto_ERP_API/Controllers/MobileController.cs,101,attribute
+GET,/api/v1/circulars,Circulars,MobileSession,List,Prosto_ERP_API/Controllers/CircularsController.cs,23,attribute
+GET,/api/v1/circulars/{id:int},Circulars,MobileSession,Detail,Prosto_ERP_API/Controllers/CircularsController.cs,34,attribute
+GET,/api/v1/correspondence/notifications,Correspondence,MobileSession,Notifications,Prosto_ERP_API/Controllers/CorrespondenceController.cs,214,attribute
+GET,/api/v1/correspondence/options,Correspondence,MobileSession,Options,Prosto_ERP_API/Controllers/CorrespondenceController.cs,65,attribute
+GET,/api/v1/correspondence/recipients,Correspondence,MobileSession,Recipients,Prosto_ERP_API/Controllers/CorrespondenceController.cs,85,attribute
+GET,/api/v1/correspondence/threads,Correspondence,MobileSession,Threads,Prosto_ERP_API/Controllers/CorrespondenceController.cs,99,attribute
+GET,/api/v1/correspondence/threads/{id:int}/messages,Correspondence,MobileSession,Messages,Prosto_ERP_API/Controllers/CorrespondenceController.cs,125,attribute
+GET,/api/v1/customer/me,Customer,MobileTransport+CustomerSession,Me,Prosto_ERP_API/Controllers/CustomerPortalController.cs,92,attribute
+GET,/api/values,Diagnostics,review,Get,Prosto_ERP_API/Controllers/ValuesController.cs,13,conventional candidate
+GET,/api/values/{id},Diagnostics,review,Get,Prosto_ERP_API/Controllers/ValuesController.cs,19,conventional candidate
+GET|POST|PUT|PATCH|DELETE,/api/v1/customer-feedback,SupportDesk,MobileTransport,Gone,Prosto_ERP_API/Controllers/RetiredFeedbackController.cs,10,410 FEEDBACK_MOVED
+GET|POST|PUT|PATCH|DELETE,/api/v1/customer-feedback/{*path},SupportDesk,MobileTransport,Gone,Prosto_ERP_API/Controllers/RetiredFeedbackController.cs,10,410 FEEDBACK_MOVED
+GET|POST|PUT|PATCH|DELETE,/api/v1/customer/feedback/{*path},SupportDesk,MobileTransport,Gone,Prosto_ERP_API/Controllers/RetiredFeedbackController.cs,11,410 FEEDBACK_MOVED
+GET|POST|PUT|PATCH|DELETE,/api/v1/feedback,SupportDesk,MobileTransport,Gone,Prosto_ERP_API/Controllers/RetiredFeedbackController.cs,9,410 FEEDBACK_MOVED
+GET|POST|PUT|PATCH|DELETE,/api/v1/feedback/{*path},SupportDesk,MobileTransport,Gone,Prosto_ERP_API/Controllers/RetiredFeedbackController.cs,9,410 FEEDBACK_MOVED
+MVC,/Help/Api/{apiId},Diagnostics,review,Api,Prosto_ERP_API/Areas/HelpPage/Controllers/HelpController.cs,34,conventional candidate
+MVC,/Help/Index,Diagnostics,review,Index,Prosto_ERP_API/Areas/HelpPage/Controllers/HelpController.cs,28,conventional candidate
+MVC,/Help/ResourceModel?modelName=…,Diagnostics,review,ResourceModel,Prosto_ERP_API/Areas/HelpPage/Controllers/HelpController.cs,48,conventional candidate
+MVC,/Home/Index,Diagnostics,review,Index,Prosto_ERP_API/Controllers/HomeController.cs,11,conventional candidate
+POST,/api/ERPController/GetNews,Content,Authentication,GetNews,Prosto_ERP_API/Controllers/ERPController.cs,8,attribute
+POST,/api/ERPController/GetNewsByID,Content,Authentication,GetNewsByID,Prosto_ERP_API/Controllers/ERPController.cs,58,attribute
+POST,/api/EmailNotification/Send,Notification,IntegrationBasicAuthentication,Send,Prosto_ERP_API/Controllers/EmailNotificationController.cs,30,attribute
+POST,/api/Get_News,Content,MobileTransport+MobileSession,Get_News,Prosto_ERP_API/Controllers/MobileController.cs,69,attribute
+POST,/api/Logout,Identity,MobileTransport+MobileSession,Logout,Prosto_ERP_API/Controllers/MobileController.cs,113,attribute
+POST,/api/Users/AddNewDevices,Identity,MobileTransport,Add_New_Devices,Prosto_ERP_API/Controllers/UsersController.cs,80,attribute
+POST,/api/Users/Login,Identity,MobileTransport,Login,Prosto_ERP_API/Controllers/UsersController.cs,21,attribute
+POST,/api/Users/LoginViaBIO,Identity,MobileTransport+IntegrationBasicAuthentication,LoginViaBIO,Prosto_ERP_API/Controllers/UsersController.cs,51,attribute
+POST,/api/Users/RequestPasswordReset,Identity,MobileTransport+IntegrationBasicAuthentication,RequestPasswordReset,Prosto_ERP_API/Controllers/UsersPasswordReset.cs,23,attribute
+POST,/api/Users/ResetPassword,Identity,MobileTransport+IntegrationBasicAuthentication,ResetPassword,Prosto_ERP_API/Controllers/UsersPasswordReset.cs,33,attribute
+POST,/api/Users/VerifyPasswordResetOTP,Identity,MobileTransport+IntegrationBasicAuthentication,VerifyPasswordResetOTP,Prosto_ERP_API/Controllers/UsersPasswordReset.cs,28,attribute
+POST,/api/attendance/transactions,Attendance,AttendanceAuthentication,Transactions,Prosto_ERP_API/Controllers/AttendanceController.cs,43,attribute
+POST,/api/v1/circulars/{id:int}/file,Circulars,MobileSession,File,Prosto_ERP_API/Controllers/CircularsController.cs,43,attribute
+POST,/api/v1/correspondence/notifications/{id:int}/read,Correspondence,MobileSession,NotificationRead,Prosto_ERP_API/Controllers/CorrespondenceController.cs,228,attribute
+POST,/api/v1/correspondence/threads,Correspondence,MobileSession,Create,Prosto_ERP_API/Controllers/CorrespondenceController.cs,139,attribute
+POST,/api/v1/correspondence/threads/{id:int}/archive,Correspondence,MobileSession,Archive,Prosto_ERP_API/Controllers/CorrespondenceController.cs,209,attribute
+POST,/api/v1/correspondence/threads/{id:int}/close,Correspondence,MobileSession,Close,Prosto_ERP_API/Controllers/CorrespondenceController.cs,188,attribute
+POST,/api/v1/correspondence/threads/{id:int}/messages,Correspondence,MobileSession,Reply,Prosto_ERP_API/Controllers/CorrespondenceController.cs,141,attribute
+POST,/api/v1/correspondence/threads/{id:int}/open,Correspondence,MobileSession,Open,Prosto_ERP_API/Controllers/CorrespondenceController.cs,114,attribute
+POST,/api/v1/correspondence/threads/{id:int}/read,Correspondence,MobileSession,Read,Prosto_ERP_API/Controllers/CorrespondenceController.cs,198,attribute
+POST,/api/v1/customer/login,Customer,MobileTransport,Login,Prosto_ERP_API/Controllers/CustomerPortalController.cs,70,attribute
+POST,/api/v1/customer/logout,Customer,MobileTransport+CustomerSession,Logout,Prosto_ERP_API/Controllers/CustomerPortalController.cs,90,attribute
+POST,/api/v1/customer/splash,Customer,MobileTransport+CustomerSession,Splash,Prosto_ERP_API/Controllers/CustomerPortalController.cs,50,attribute
+POST,/api/v1/devices/status,Identity,MobileTransport,DeviceStatus,Prosto_ERP_API/Controllers/MobileController.cs,30,attribute
+POST,/api/v1/splash,Content,MobileTransport+MobileSession,Splash,Prosto_ERP_API/Controllers/MobileController.cs,44,attribute
+POST,/api/values,Diagnostics,review,Post,Prosto_ERP_API/Controllers/ValuesController.cs,25,conventional candidate
+PUT,/api/values/{id},Diagnostics,review,Put,Prosto_ERP_API/Controllers/ValuesController.cs,30,conventional candidate

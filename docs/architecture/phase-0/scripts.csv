@@ -1,0 +1,173 @@
+path,proposed_module,disposition
+Database/Academy/001_Structure.sql,Academy,review before use
+Database/Academy/002_BranchRegion.sql,Academy,review before use
+Database/Academy/003_Roles.sql,Academy,review before use
+Database/Academy/004_BranchTypes.sql,Academy,review before use
+Database/Academy/005_RetireAdministrativeUnits.sql,Academy,review retirement
+Database/Academy/006_BranchTypeBrands.sql,Academy,review before use
+Database/Academy/007_EmployeeCareer.sql,Academy,review before use
+Database/Academy/008_RetireJobRequirements.sql,Academy,review retirement
+Database/Academy/009_RetireCareerPaths.sql,Academy,review retirement
+Database/Academy/010_RetireStationApprovals.sql,Academy,review retirement
+Database/Academy/011_Learning.sql,Academy,review before use
+Database/Academy/012_LearningEnrollment.sql,Academy,review before use
+Database/Academy/013_LearningDefaults.sql,Academy,review before use
+Database/Academy/014_LearningEvidence.sql,Academy,review before use
+Database/Academy/Demo-BranchRegions.sql,Academy,review before use
+Database/Academy/Demo-Prosto-Careers.sql,Academy,review before use
+Database/Academy/Demo-Tracking46.sql,Academy,review before use
+Database/Academy/Local-BranchTypes.sql,Academy,review before use
+Database/Academy/Test-EmployeeCareer.sql,Academy,test
+Database/Academy/Test-Structure.sql,Academy,test
+Database/Academy/Undo-Demo-BranchRegions.sql,Academy,review before use
+Database/Academy/Undo-Demo-Prosto-Careers.sql,Academy,review before use
+Database/AssessmentTraining_Retirement/001_Remove.sql,Academy,review retirement
+Database/AssessmentTraining_Retirement/002_EmployeePortal.sql,Academy,review retirement
+Database/BioTime/002_BrandIntegration.sql,Attendance,review before use
+Database/BioTime/003_IntegrationUrlsAndHR.sql,Attendance,review before use
+Database/BioTime/004_AdminSecrets.sql,Attendance,review before use
+Database/CRM/001_CRM_Schema.sql,CRM,review before use
+Database/CRM/002_CRM_Procedures.sql,CRM,review before use
+Database/CRM/005_CRM_Retire_Contracts.sql,CRM,review retirement
+Database/CRM/006_CRM_Delete.sql,CRM,review before use
+Database/CRM/007_CRM_Organization_Overview.sql,CRM,review before use
+Database/CRM/008_CRM_Account_Logos.sql,CRM,review before use
+Database/CRM/009_CRM_Contact_Names.sql,CRM,review before use
+Database/CRM/010_CRM_Inline_Logos.sql,CRM,review before use
+Database/CRM/011_CRM_ContactTitles_Activity.sql,CRM,review before use
+Database/CRM/012_CRM_FileLogos.sql,CRM,review before use
+Database/CRM/013_CRM_WorkGuide.sql,CRM,review before use
+Database/CRM/014_CRM_WorkGuide_Access.sql,CRM,review before use
+Database/CRM/015_CRM_WorkGuide_Brands.sql,CRM,review before use
+Database/CRM/016_CRM_WorkGuide_Content.sql,CRM,review before use
+Database/CRM/017_CRM_Suppliers.sql,CRM,review before use
+Database/CRM/018_CRM_Supplier_Tools.sql,CRM,review before use
+Database/CRM/019_CRM_Retire_Suppliers.sql,CRM,review retirement
+Database/CRM/020_CRM_Account_Organization.sql,CRM,review before use
+Database/CRM/021_CRM_MultiBrand_WorkGuide.sql,CRM,review before use
+Database/CRM/022_CRM_MultiBrand_Content.sql,CRM,review before use
+Database/CRM/023_CRM_Maintenance_Accounts.sql,CRM,review before use
+Database/CRM/024_CRM_Activity_Paging.sql,CRM,review before use
+Database/CRM/025_CRM_SystemGuides.sql,SystemManagement,review before use
+Database/CRM/026_CRM_SystemGuideCategories.sql,SystemManagement,review before use
+Database/CRM/027_CRM_SystemGuideCategoryEditing.sql,SystemManagement,review before use
+Database/CRM/028_CRM_SystemGuideHierarchy.sql,SystemManagement,review before use
+Database/CRM/029_CRM_SystemGuideCategoryDeletion.sql,SystemManagement,review before use
+Database/CRM/030_CRM_SystemGuideSections.sql,SystemManagement,review before use
+Database/CRM/031_CRM_SystemGuideSectionActions.sql,SystemManagement,review before use
+Database/CRM/032_CRM_SystemGuideSectionOrdering.sql,SystemManagement,review before use
+Database/CRM/033_CRM_SystemGuideReaders.sql,SystemManagement,review before use
+Database/CRM/034_CRM_SystemGuideReaderCounts.sql,SystemManagement,review before use
+Database/CRM/035_CRM_SystemGuideReaderStatistics.sql,SystemManagement,review before use
+Database/CRM/036_CRM_SystemGuideAccess.sql,SystemManagement,review before use
+Database/CRM/037_CRM_SystemGuideBatchAccess.sql,SystemManagement,review before use
+Database/CRM/038_CRM_SystemGuideRoles.sql,SystemManagement,review before use
+Database/CRM/039_CRM_RetireSystemGuidePermissions.sql,SystemManagement,review retirement
+Database/CRM/040_CRM_SystemGuideCategoryBrand.sql,SystemManagement,review before use
+Database/CRM/041_CRM_SystemGuideLevels.sql,SystemManagement,review before use
+Database/CRM/042_CRM_SystemGuideBatchLevels.sql,SystemManagement,review before use
+Database/CRM/043_CRM_SystemGuideStandaloneReader.sql,SystemManagement,review before use
+Database/CRM/044_CRM_SystemGuideSearch.sql,SystemManagement,review before use
+Database/CRM/045_CRM_SystemGuideSectionReads.sql,SystemManagement,review before use
+Database/CRM/046_CRM_SystemGuideConcurrentReads.sql,SystemManagement,review before use
+Database/CRM/047_CRM_SystemGuideMediaRanges.sql,SystemManagement,review before use
+Database/CRM/048_CRM_SystemGuideSearchCandidates.sql,SystemManagement,review before use
+Database/CRM/049_CRM_SystemGuideIndexedReads.sql,SystemManagement,review before use
+Database/CRM/050_CRM_SystemGuideMediaFiles.sql,SystemManagement,review before use
+Database/CRM/051_CRM_SystemGuideCreateWithLevels.sql,SystemManagement,review before use
+Database/CRM/052_CRM_SystemGuideNotes.sql,SystemManagement,review before use
+Database/CRM/053_CRM_SystemGuideFileManager.sql,SystemManagement,review before use
+Database/CRM/Deploy-SystemGuide-051.sql,SystemManagement,review before use
+Database/CRM/Deploy-SystemGuide-052.sql,SystemManagement,review before use
+Database/CRM/Tests-AccountOrganization.sql,CRM,test
+Database/CRM/Tests-MultiBrand-WorkGuide.sql,CRM,test
+Database/CRM/Tests-WorkGuide.sql,CRM,test
+Database/CRM/Tests-WorkGuideAccess.sql,CRM,test
+Database/CRM/Tests-WorkGuideBrands.sql,CRM,test
+Database/CRM/Verify-SystemGuideContent.sql,SystemManagement,review before use
+Database/Circulars/001_Schema.sql,Circulars,review before use
+Database/Circulars/002_Procedures.sql,Circulars,review before use
+Database/Circulars/003_BrandedAudiences.sql,Circulars,review before use
+Database/Circulars/004_ReaderVersion.sql,Circulars,review before use
+Database/Circulars/005_ReadState.sql,Circulars,review before use
+Database/Circulars/006_VersionHistory.sql,Circulars,review before use
+Database/Circulars/007_RecipientAudiences.sql,Circulars,review before use
+Database/Circulars/008_FileManagerStorage.sql,Circulars,review before use
+Database/Circulars/009_Archive.sql,Circulars,review before use
+Database/Correspondence/001_Approved_Fields_And_Relationships.sql,Correspondence,review before use
+Database/Correspondence/002_Page_Operations.sql,Correspondence,review before use
+Database/Correspondence/003_Module_Procedures.sql,Correspondence,review before use
+Database/Correspondence/004_Independent_Procedures.sql,Correspondence,review before use
+Database/Correspondence/005_Search_Fields.sql,Correspondence,review before use
+Database/Correspondence/006_Governance.sql,Correspondence,review before use
+Database/Correspondence/007_Catalogs.sql,Correspondence,review before use
+Database/Correspondence/008_MobileApi.sql,Correspondence,review before use
+Database/Correspondence/009_PortalFlow.sql,Correspondence,review before use
+Database/Correspondence/010_NoticePolicy.sql,Correspondence,review before use
+Database/Correspondence/011_Permissions.sql,Correspondence,review before use
+Database/Correspondence/012_RecipientSwitches.sql,Correspondence,review before use
+Database/Correspondence/013_ConversationState.sql,Correspondence,review before use
+Database/CustomerPortal/001_Accounts.sql,Customer,review before use
+Database/CustomerPortal/002_Services.sql,Customer,review before use
+Database/CustomerPortal/003_Portal.sql,Customer,review before use
+Database/CustomerPortal/004_MobileApi.sql,Customer,review before use
+Database/CustomerPortal/006_Dashboard.sql,Customer,review before use
+Database/CustomerPortal/007_SelfService.sql,Customer,review before use
+Database/CustomerPortal/008_ContactJobTitles.sql,Customer,review before use
+Database/CustomerPortal/009_FileLogos.sql,Customer,review before use
+Database/CustomerPortal/010_BrandNews.sql,Content,review before use
+Database/CustomerPortal/012_FeedbackWorkspace.sql,Customer,review before use
+Database/CustomerPortal/Tests-SelfService.sql,Customer,test
+Database/CustomerPortal/Tests.sql,Customer,test
+Database/Email_Notification/001_BrandGmail.sql,Notification,review before use
+Database/Employee_Feedback/001_Schema.sql,SupportDesk,review before use
+Database/Employee_Feedback/002_Simplify.sql,SupportDesk,review before use
+Database/Employee_Feedback/003_Demo_Branch25.sql,SupportDesk,review before use
+Database/Employee_Feedback/004_Procedures.sql,SupportDesk,review before use
+Database/Employee_Feedback/005_PermissionDefaults.sql,SupportDesk,review before use
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,SupportDesk,review before use
+Database/Employee_Feedback/007_TypesAndApplicant.sql,SupportDesk,review before use
+Database/Employee_Feedback/008_DashboardDailyActivity.sql,SupportDesk,review before use
+Database/Employee_Feedback/009_CustomerSupport.sql,SupportDesk,review before use
+Database/Employee_Feedback/010_WorkspaceNotifications.sql,SupportDesk,review before use
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,SupportDesk,review before use
+Database/Employee_Feedback/012_OptionalCustomerBranch.sql,SupportDesk,review before use
+Database/Employee_Feedback/TestTypesAndApplicant.sql,SupportDesk,test
+Database/Employee_Feedback/Tests-Workspace.sql,SupportDesk,test
+Database/HR_Requests/001_Requests.sql,HumanResources,review before use
+Database/HR_Requests/002_TypePolicies.sql,HumanResources,review before use
+Database/HR_Requests/003_Routing.sql,HumanResources,review before use
+Database/HR_Types/001_Create_HR_Types.sql,HumanResources,review before use
+Database/HR_Types/002_Verify_HR_Types.sql,HumanResources,review before use
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,HumanResources,review before use
+Database/HR_Types/004_Order_Optional_Max.sql,HumanResources,review before use
+Database/HR_Workflows/001_Workflows.sql,Workflow,review before use
+Database/Information_Pages/001_Schema.sql,Content,review before use
+Database/Information_Pages/002_Procedures.sql,Content,review before use
+Database/Information_Pages/003_Access_Restore_Schema.sql,Content,review before use
+Database/Information_Pages/004_Access_Restore_Procedures.sql,Content,review before use
+Database/Information_Pages/005_Brand_Access_Schema.sql,Content,review before use
+Database/Information_Pages/006_Brand_Access_Procedures.sql,Content,review before use
+Database/Information_Pages/007_Audience_Schema.sql,Content,review before use
+Database/Information_Pages/008_Audience_Procedures.sql,Content,review before use
+Database/Information_Pages/009_Unlimited_Details.sql,Content,review before use
+Database/Mobile_API/001_Sessions.sql,Shared,review before use
+Database/Mobile_API/002_Procedures.sql,Shared,review before use
+Database/Mobile_API/003_Feedback.sql,Shared,review before use
+Database/Mobile_API/004_CustomerFeedback.sql,Shared,review before use
+Database/Mobile_API/005_DeviceSessions.sql,Shared,review before use
+Database/Mobile_API/006_DeviceAccess.sql,Shared,review before use
+Database/Mobile_API/008_BIOLogin.sql,Identity,review before use
+Database/Mobile_API/Rollback-BrandApiCredentials.sql,Shared,review before use
+Database/News/001_BrandNews.sql,Content,review before use
+Database/News/002_BilingualDetails.sql,Content,review before use
+Database/News/003_ScheduledPublishingAndHistory.sql,Content,review before use
+Database/Password_Reset/001_PasswordReset.sql,Identity,review before use
+Database/Password_Reset/002_PerformanceIndexes.sql,Identity,review before use
+Database/PolicyExecution_Retirement/001_Remove.sql,Academy,review retirement
+Database/Splash/001_Splash.sql,Content,review before use
+Database/SupportDesk/001_Schema.sql,SupportDesk,review before use
+Database/SupportDesk/002_CatalogSoftDelete.sql,SupportDesk,review before use
+Database/SupportDesk/002_RetireLegacy.sql,SupportDesk,review retirement
+Database/SystemAdministration/001_AdminEvents.sql,SystemManagement,review before use
+Database/WorkGuide_Retirement/001_Remove.sql,SystemManagement,review retirement

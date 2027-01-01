@@ -1,0 +1,1032 @@
+script,line,operation,kind,object
+Database/Academy/001_Structure.sql,6,CREATE,TABLE,dbo.AcademyStructure
+Database/Academy/001_Structure.sql,24,CREATE,TABLE,dbo.AcademyStructureHistory
+Database/Academy/001_Structure.sql,32,CREATE,PROCEDURE,dbo.AcademyStructureSave
+Database/Academy/001_Structure.sql,34,ALTER,PROCEDURE,dbo.AcademyStructureSave
+Database/Academy/002_BranchRegion.sql,2,CREATE,PROCEDURE,dbo.SetBranchRegion
+Database/Academy/002_BranchRegion.sql,4,ALTER,PROCEDURE,dbo.SetBranchRegion
+Database/Academy/003_Roles.sql,6,CREATE,TABLE,dbo.AcademyRoleVersion
+Database/Academy/003_Roles.sql,16,CREATE,TABLE,dbo.AcademyRoleScope
+Database/Academy/003_Roles.sql,25,CREATE,PROCEDURE,dbo.AcademyRoleSave
+Database/Academy/003_Roles.sql,27,ALTER,PROCEDURE,dbo.AcademyRoleSave
+Database/Academy/003_Roles.sql,75,CREATE,TRIGGER,dbo.AcademyRoleGuard
+Database/Academy/003_Roles.sql,77,ALTER,TRIGGER,dbo.AcademyRoleGuard
+Database/Academy/004_BranchTypes.sql,5,CREATE,TABLE,dbo.BranchTypes
+Database/Academy/004_BranchTypes.sql,12,CREATE,TABLE,dbo.BranchTypeLinks
+Database/Academy/004_BranchTypes.sql,14,CREATE,TABLE,dbo.BranchTypeEvents
+Database/Academy/004_BranchTypes.sql,20,CREATE,PROCEDURE,dbo.SaveBranchType
+Database/Academy/004_BranchTypes.sql,22,ALTER,PROCEDURE,dbo.SaveBranchType
+Database/Academy/005_RetireAdministrativeUnits.sql,28,ALTER,TABLE,dbo.AcademyStructure
+Database/Academy/005_RetireAdministrativeUnits.sql,30,ALTER,TABLE,dbo.AcademyStructure
+Database/Academy/006_BranchTypeBrands.sql,4,ALTER,TABLE,dbo.BranchTypes
+Database/Academy/006_BranchTypeBrands.sql,6,CREATE,TABLE,dbo.BranchTypeBrands
+Database/Academy/006_BranchTypeBrands.sql,8,ALTER,TABLE,dbo.BranchTypeEvents
+Database/Academy/006_BranchTypeBrands.sql,11,ALTER,PROCEDURE,dbo.SaveBranchType
+Database/Academy/007_EmployeeCareer.sql,6,CREATE,TABLE,dbo.EmployeeCareer
+Database/Academy/007_EmployeeCareer.sql,20,CREATE,PROCEDURE,dbo.AssignEmployeeCareer
+Database/Academy/007_EmployeeCareer.sql,22,ALTER,PROCEDURE,dbo.AssignEmployeeCareer
+Database/Academy/007_EmployeeCareer.sql,61,CREATE,TRIGGER,dbo.EmployeeCareerGuard
+Database/Academy/007_EmployeeCareer.sql,63,ALTER,TRIGGER,dbo.EmployeeCareerGuard
+Database/Academy/008_RetireJobRequirements.sql,9,ALTER,TABLE,dbo.AcademyRoleVersion
+Database/Academy/008_RetireJobRequirements.sql,10,ALTER,PROCEDURE,dbo.AcademyRoleSave
+Database/Academy/008_RetireJobRequirements.sql,56,ALTER,TRIGGER,dbo.AcademyRoleGuard
+Database/Academy/008_RetireJobRequirements.sql,65,ALTER,PROCEDURE,dbo.AssignEmployeeCareer
+Database/Academy/009_RetireCareerPaths.sql,18,ALTER,TABLE,dbo.AcademyStructure
+Database/Academy/009_RetireCareerPaths.sql,20,ALTER,TABLE,dbo.AcademyStructure
+Database/Academy/009_RetireCareerPaths.sql,25,ALTER,TABLE,dbo.AcademyStructure
+Database/Academy/009_RetireCareerPaths.sql,26,ALTER,TABLE,dbo.AcademyStructureHistory
+Database/Academy/009_RetireCareerPaths.sql,28,ALTER,TABLE,dbo.AcademyStructure
+Database/Academy/009_RetireCareerPaths.sql,30,ALTER,TABLE,dbo.AcademyStructure
+Database/Academy/009_RetireCareerPaths.sql,31,ALTER,PROCEDURE,dbo.AcademyStructureSave
+Database/Academy/010_RetireStationApprovals.sql,8,DROP,TRIGGER,dbo.AcademyRoleGuard
+Database/Academy/010_RetireStationApprovals.sql,9,DROP,PROCEDURE,dbo.AcademyRoleSave
+Database/Academy/010_RetireStationApprovals.sql,10,DROP,TABLE,dbo.AcademyRoleScope
+Database/Academy/010_RetireStationApprovals.sql,11,DROP,TABLE,dbo.AcademyRoleVersion
+Database/Academy/011_Learning.sql,4,CREATE,TABLE,dbo.LearningLevels
+Database/Academy/011_Learning.sql,7,CREATE,TABLE,dbo.LearningPaths
+Database/Academy/011_Learning.sql,11,CREATE,TABLE,dbo.LearningReleases
+Database/Academy/011_Learning.sql,13,CREATE,TABLE,dbo.LearningAssets
+Database/Academy/012_LearningEnrollment.sql,5,CREATE,TABLE,dbo.LearningEnrollments
+Database/Academy/012_LearningEnrollment.sql,24,CREATE,TABLE,dbo.LearningActivity
+Database/Academy/013_LearningDefaults.sql,3,CREATE,TABLE,dbo.LearningDefaults
+Database/Academy/014_LearningEvidence.sql,3,CREATE,TABLE,dbo.LearningEvidence
+Database/Academy/Demo-BranchRegions.sql,7,CREATE,TABLE,dbo.DemoRegionLinks29
+Database/Academy/Demo-Prosto-Careers.sql,10,CREATE,TABLE,dbo.DemoAcademyProsto
+Database/AssessmentTraining_Retirement/001_Remove.sql,35,ALTER,TABLE,dbo
+Database/AssessmentTraining_Retirement/001_Remove.sql,39,DROP,TABLE,dbo
+Database/AssessmentTraining_Retirement/001_Remove.sql,42,ALTER,TABLE,dbo.Brands
+Database/AssessmentTraining_Retirement/001_Remove.sql,43,ALTER,TABLE,dbo.Branches
+Database/AssessmentTraining_Retirement/001_Remove.sql,44,ALTER,TABLE,dbo.Departments
+Database/AssessmentTraining_Retirement/001_Remove.sql,45,ALTER,TABLE,dbo.JobTitles
+Database/AssessmentTraining_Retirement/001_Remove.sql,46,ALTER,TABLE,dbo.JobTitle_Items
+Database/AssessmentTraining_Retirement/002_EmployeePortal.sql,1,CREATE OR ALTER,PROCEDURE,dbo.EmployeePortal_Profile
+Database/AssessmentTraining_Retirement/002_EmployeePortal.sql,8,CREATE OR ALTER,PROCEDURE,dbo.EmployeePortal_News
+Database/BioTime/002_BrandIntegration.sql,5,CREATE,TABLE,dbo.AttendanceIntegrationSettings
+Database/BioTime/002_BrandIntegration.sql,14,CREATE OR ALTER,PROCEDURE,dbo.AttendanceIntegration_Admin
+Database/BioTime/002_BrandIntegration.sql,22,CREATE OR ALTER,PROCEDURE,dbo.AttendanceIntegration_Save
+Database/BioTime/002_BrandIntegration.sql,47,CREATE OR ALTER,PROCEDURE,dbo.AttendanceIntegration_Authenticate
+Database/BioTime/002_BrandIntegration.sql,56,CREATE OR ALTER,PROCEDURE,dbo.AttendanceIntegration_Employee
+Database/BioTime/002_BrandIntegration.sql,68,CREATE OR ALTER,PROCEDURE,dbo.AttendanceIntegration_Credentials
+Database/BioTime/002_BrandIntegration.sql,77,CREATE OR ALTER,PROCEDURE,dbo.AttendanceIntegration_ApiEmployee
+Database/BioTime/003_IntegrationUrlsAndHR.sql,3,ALTER,TABLE,dbo.AttendanceIntegrationSettings
+Database/BioTime/003_IntegrationUrlsAndHR.sql,5,ALTER,TABLE,dbo.AttendanceIntegrationSettings
+Database/BioTime/003_IntegrationUrlsAndHR.sql,7,ALTER,TABLE,dbo.AttendanceIntegrationSettings
+Database/BioTime/003_IntegrationUrlsAndHR.sql,9,CREATE OR ALTER,PROCEDURE,dbo.AttendanceIntegration_Admin
+Database/BioTime/003_IntegrationUrlsAndHR.sql,17,CREATE OR ALTER,PROCEDURE,dbo.AttendanceIntegration_Save
+Database/BioTime/003_IntegrationUrlsAndHR.sql,45,CREATE OR ALTER,PROCEDURE,dbo.AttendanceIntegration_Authenticate
+Database/BioTime/003_IntegrationUrlsAndHR.sql,54,CREATE OR ALTER,PROCEDURE,dbo.AttendanceIntegration_Employee
+Database/BioTime/003_IntegrationUrlsAndHR.sql,66,CREATE OR ALTER,PROCEDURE,dbo.AttendanceIntegration_Credentials
+Database/BioTime/003_IntegrationUrlsAndHR.sql,75,CREATE OR ALTER,PROCEDURE,dbo.AttendanceIntegration_ApiEmployee
+Database/BioTime/003_IntegrationUrlsAndHR.sql,82,CREATE OR ALTER,PROCEDURE,dbo.AttendanceIntegration_BioTimeUrl
+Database/BioTime/004_AdminSecrets.sql,2,CREATE OR ALTER,PROCEDURE,dbo.AttendanceIntegration_AdminSecrets
+Database/CRM/001_CRM_Schema.sql,2,CREATE,TABLE,dbo.CRM_Account_Types
+Database/CRM/001_CRM_Schema.sql,14,CREATE,TABLE,dbo.CRM_Contract_Types
+Database/CRM/001_CRM_Schema.sql,26,CREATE,TABLE,dbo.CRM_Payment_Methods
+Database/CRM/001_CRM_Schema.sql,38,CREATE,TABLE,dbo.CRM_Accounts
+Database/CRM/001_CRM_Schema.sql,58,CREATE,TABLE,dbo.CRM_Contacts
+Database/CRM/001_CRM_Schema.sql,73,ALTER,TABLE,dbo.CRM_Accounts
+Database/CRM/001_CRM_Schema.sql,77,ALTER,TABLE,dbo.CRM_Accounts
+Database/CRM/001_CRM_Schema.sql,81,ALTER,TABLE,dbo.CRM_Contacts
+Database/CRM/001_CRM_Schema.sql,106,CREATE,TABLE,dbo.CRM_Activity_Logs
+Database/CRM/001_CRM_Schema.sql,110,CREATE OR ALTER,FUNCTION,dbo.CRM_CanAccess
+Database/CRM/001_CRM_Schema.sql,119,CREATE OR ALTER,PROCEDURE,dbo.CRM_CheckUser
+Database/CRM/001_CRM_Schema.sql,128,CREATE OR ALTER,VIEW,dbo.CRM_v_Account_Types
+Database/CRM/001_CRM_Schema.sql,133,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_Account_Types
+Database/CRM/001_CRM_Schema.sql,140,CREATE OR ALTER,VIEW,dbo.CRM_v_Contract_Types
+Database/CRM/001_CRM_Schema.sql,145,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_Contract_Types
+Database/CRM/001_CRM_Schema.sql,152,CREATE OR ALTER,VIEW,dbo.CRM_v_Payment_Methods
+Database/CRM/001_CRM_Schema.sql,157,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_Payment_Methods
+Database/CRM/001_CRM_Schema.sql,164,CREATE OR ALTER,VIEW,dbo.CRM_v_Accounts
+Database/CRM/001_CRM_Schema.sql,169,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_Accounts
+Database/CRM/001_CRM_Schema.sql,176,CREATE OR ALTER,VIEW,dbo.CRM_v_Contacts
+Database/CRM/001_CRM_Schema.sql,181,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_Contacts
+Database/CRM/001_CRM_Schema.sql,190,ALTER,TABLE,dbo.CRM_Contacts
+Database/CRM/002_CRM_Procedures.sql,3,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_Account_Types
+Database/CRM/002_CRM_Procedures.sql,34,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_Contract_Types
+Database/CRM/002_CRM_Procedures.sql,65,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_Payment_Methods
+Database/CRM/002_CRM_Procedures.sql,96,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_Accounts
+Database/CRM/002_CRM_Procedures.sql,148,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_Contacts
+Database/CRM/002_CRM_Procedures.sql,196,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_Options
+Database/CRM/002_CRM_Procedures.sql,204,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_Logs
+Database/CRM/002_CRM_Procedures.sql,211,CREATE OR ALTER,PROCEDURE,dbo.CRM_Set_Active
+Database/CRM/002_CRM_Procedures.sql,263,CREATE OR ALTER,PROCEDURE,dbo.CRM_Log_Read
+Database/CRM/005_CRM_Retire_Contracts.sql,2,DROP,PROCEDURE,dbo.CRM_Save_Contracts
+Database/CRM/005_CRM_Retire_Contracts.sql,3,DROP,PROCEDURE,dbo.CRM_Save_Installments
+Database/CRM/005_CRM_Retire_Contracts.sql,4,DROP,PROCEDURE,dbo.CRM_Save_Invoices
+Database/CRM/005_CRM_Retire_Contracts.sql,5,DROP,PROCEDURE,dbo.CRM_Save_Payments
+Database/CRM/005_CRM_Retire_Contracts.sql,6,DROP,PROCEDURE,dbo.CRM_Save_Followups
+Database/CRM/005_CRM_Retire_Contracts.sql,7,DROP,PROCEDURE,dbo.CRM_Select_Contracts
+Database/CRM/005_CRM_Retire_Contracts.sql,8,DROP,PROCEDURE,dbo.CRM_Select_Installments
+Database/CRM/005_CRM_Retire_Contracts.sql,9,DROP,PROCEDURE,dbo.CRM_Select_Invoices
+Database/CRM/005_CRM_Retire_Contracts.sql,10,DROP,PROCEDURE,dbo.CRM_Select_Payments
+Database/CRM/005_CRM_Retire_Contracts.sql,11,DROP,PROCEDURE,dbo.CRM_Select_Followups
+Database/CRM/005_CRM_Retire_Contracts.sql,12,DROP,PROCEDURE,dbo.CRM_Select_Alerts
+Database/CRM/005_CRM_Retire_Contracts.sql,13,DROP,PROCEDURE,dbo.CRM_Change_State
+Database/CRM/005_CRM_Retire_Contracts.sql,14,DROP,PROCEDURE,dbo.CRM_Attach_File
+Database/CRM/005_CRM_Retire_Contracts.sql,15,DROP,PROCEDURE,dbo.CRM_Download_File
+Database/CRM/005_CRM_Retire_Contracts.sql,16,DROP,PROCEDURE,dbo.CRM_Select_Attachments
+Database/CRM/005_CRM_Retire_Contracts.sql,17,DROP,PROCEDURE,dbo.CRM_Read_Settings
+Database/CRM/005_CRM_Retire_Contracts.sql,18,DROP,PROCEDURE,dbo.CRM_Save_Settings
+Database/CRM/005_CRM_Retire_Contracts.sql,19,DROP,PROCEDURE,dbo.CRM_Select_Email_Status
+Database/CRM/005_CRM_Retire_Contracts.sql,20,DROP,PROCEDURE,dbo.CRM_Queue_Notifications
+Database/CRM/005_CRM_Retire_Contracts.sql,21,DROP,VIEW,dbo.CRM_v_Contracts
+Database/CRM/005_CRM_Retire_Contracts.sql,22,DROP,VIEW,dbo.CRM_v_Installments
+Database/CRM/005_CRM_Retire_Contracts.sql,23,DROP,VIEW,dbo.CRM_v_Invoices
+Database/CRM/005_CRM_Retire_Contracts.sql,24,DROP,VIEW,dbo.CRM_v_Payments
+Database/CRM/005_CRM_Retire_Contracts.sql,25,DROP,VIEW,dbo.CRM_v_Followups
+Database/CRM/005_CRM_Retire_Contracts.sql,26,DROP,VIEW,dbo.CRM_v_Alerts
+Database/CRM/005_CRM_Retire_Contracts.sql,27,DROP,TABLE,dbo.CRM_Attachments
+Database/CRM/005_CRM_Retire_Contracts.sql,28,DROP,TABLE,dbo.CRM_Email_Outbox
+Database/CRM/005_CRM_Retire_Contracts.sql,29,DROP,TABLE,dbo.CRM_Followups
+Database/CRM/005_CRM_Retire_Contracts.sql,30,DROP,TABLE,dbo.CRM_Payments
+Database/CRM/005_CRM_Retire_Contracts.sql,31,DROP,TABLE,dbo.CRM_Invoices
+Database/CRM/005_CRM_Retire_Contracts.sql,32,DROP,TABLE,dbo.CRM_Installments
+Database/CRM/005_CRM_Retire_Contracts.sql,33,DROP,TABLE,dbo.CRM_Contracts
+Database/CRM/005_CRM_Retire_Contracts.sql,34,DROP,TABLE,dbo.CRM_Settings
+Database/CRM/006_CRM_Delete.sql,2,CREATE OR ALTER,PROCEDURE,dbo.CRM_Delete
+Database/CRM/007_CRM_Organization_Overview.sql,3,ALTER,TABLE,dbo.CRM_Accounts
+Database/CRM/007_CRM_Organization_Overview.sql,4,ALTER,TABLE,dbo.CRM_Accounts
+Database/CRM/007_CRM_Organization_Overview.sql,6,ALTER,TABLE,dbo.CRM_Accounts
+Database/CRM/007_CRM_Organization_Overview.sql,7,ALTER,TABLE,dbo.CRM_Accounts
+Database/CRM/007_CRM_Organization_Overview.sql,9,CREATE OR ALTER,VIEW,dbo.CRM_v_Accounts
+Database/CRM/007_CRM_Organization_Overview.sql,15,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_Accounts
+Database/CRM/007_CRM_Organization_Overview.sql,74,CREATE OR ALTER,PROCEDURE,dbo.CRM_Dashboard_Counts
+Database/CRM/007_CRM_Organization_Overview.sql,83,CREATE OR ALTER,PROCEDURE,dbo.CRM_Activity_Count
+Database/CRM/008_CRM_Account_Logos.sql,2,ALTER,TABLE,dbo.CRM_Accounts
+Database/CRM/008_CRM_Account_Logos.sql,4,ALTER,TABLE,dbo.CRM_Accounts
+Database/CRM/008_CRM_Account_Logos.sql,6,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_Account_Logos
+Database/CRM/008_CRM_Account_Logos.sql,13,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_Account_Logo
+Database/CRM/008_CRM_Account_Logos.sql,21,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_Account_Logo
+Database/CRM/009_CRM_Contact_Names.sql,1,ALTER,TABLE,dbo.CRM_Contacts
+Database/CRM/009_CRM_Contact_Names.sql,4,ALTER,TABLE,dbo.CRM_Contacts
+Database/CRM/009_CRM_Contact_Names.sql,6,CREATE OR ALTER,VIEW,dbo.CRM_v_Contacts
+Database/CRM/009_CRM_Contact_Names.sql,9,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_Contacts
+Database/CRM/010_CRM_Inline_Logos.sql,8,CREATE OR ALTER,VIEW,dbo.CRM_v_Accounts
+Database/CRM/010_CRM_Inline_Logos.sql,14,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_Accounts
+Database/CRM/010_CRM_Inline_Logos.sql,73,CREATE OR ALTER,PROCEDURE,dbo.CRM_Set_Active
+Database/CRM/010_CRM_Inline_Logos.sql,125,CREATE OR ALTER,PROCEDURE,dbo.CRM_Delete
+Database/CRM/010_CRM_Inline_Logos.sql,179,CREATE OR ALTER,PROCEDURE,dbo.Customer_Dashboard
+Database/CRM/010_CRM_Inline_Logos.sql,203,DROP,TABLE,dbo.CRM_Account_Logos
+Database/CRM/011_CRM_ContactTitles_Activity.sql,2,ALTER,TABLE,dbo.CRM_Contacts
+Database/CRM/011_CRM_ContactTitles_Activity.sql,4,CREATE OR ALTER,VIEW,dbo.CRM_v_Contacts
+Database/CRM/011_CRM_ContactTitles_Activity.sql,7,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_Contacts
+Database/CRM/011_CRM_ContactTitles_Activity.sql,55,CREATE OR ALTER,PROCEDURE,dbo.CRM_Activity_Count
+Database/CRM/012_CRM_FileLogos.sql,2,ALTER,TABLE,dbo.CRM_Accounts
+Database/CRM/012_CRM_FileLogos.sql,8,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_Account_Logos
+Database/CRM/012_CRM_FileLogos.sql,15,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_Account_Logo
+Database/CRM/012_CRM_FileLogos.sql,23,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_Account_Logo
+Database/CRM/012_CRM_FileLogos.sql,50,ALTER,TABLE,dbo.CRM_Accounts
+Database/CRM/012_CRM_FileLogos.sql,51,ALTER,TABLE,dbo.CRM_Accounts
+Database/CRM/012_CRM_FileLogos.sql,53,ALTER,TABLE,dbo.CRM_Accounts
+Database/CRM/013_CRM_WorkGuide.sql,4,CREATE,TABLE,dbo.CRM_WorkGuide_Categories
+Database/CRM/013_CRM_WorkGuide.sql,16,CREATE,TABLE,dbo.CRM_WorkGuide_Items
+Database/CRM/013_CRM_WorkGuide.sql,30,CREATE,TABLE,dbo.CRM_WorkGuide_ItemCategories
+Database/CRM/013_CRM_WorkGuide.sql,34,CREATE OR ALTER,PROCEDURE,dbo.CRM_WorkGuide_CheckAdmin
+Database/CRM/013_CRM_WorkGuide.sql,40,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_WorkGuide_Categories
+Database/CRM/013_CRM_WorkGuide.sql,46,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_WorkGuide_Items
+Database/CRM/013_CRM_WorkGuide.sql,55,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_WorkGuide_Category
+Database/CRM/013_CRM_WorkGuide.sql,92,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_WorkGuide_Item
+Database/CRM/013_CRM_WorkGuide.sql,144,CREATE OR ALTER,PROCEDURE,dbo.CRM_Set_WorkGuide_Active
+Database/CRM/013_CRM_WorkGuide.sql,169,CREATE OR ALTER,PROCEDURE,dbo.CRM_Delete_WorkGuide_Item
+Database/CRM/013_CRM_WorkGuide.sql,193,CREATE OR ALTER,PROCEDURE,dbo.CRM_Delete_WorkGuide_Category
+Database/CRM/013_CRM_WorkGuide.sql,215,CREATE OR ALTER,PROCEDURE,dbo.CRM_WorkGuide_File
+Database/CRM/013_CRM_WorkGuide.sql,223,CREATE OR ALTER,PROCEDURE,dbo.CRM_Overview_Extensions
+Database/CRM/014_CRM_WorkGuide_Access.sql,5,CREATE,TABLE,dbo.CRM_WorkGuide_AccessState
+Database/CRM/014_CRM_WorkGuide_Access.sql,7,CREATE,TABLE,dbo.CRM_WorkGuide_Access
+Database/CRM/014_CRM_WorkGuide_Access.sql,10,CREATE OR ALTER,PROCEDURE,dbo.CRM_WorkGuide_Permissions
+Database/CRM/014_CRM_WorkGuide_Access.sql,21,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_WorkGuide_Permissions
+Database/CRM/014_CRM_WorkGuide_Access.sql,48,CREATE OR ALTER,PROCEDURE,dbo.Customer_WorkGuide_List
+Database/CRM/014_CRM_WorkGuide_Access.sql,70,CREATE OR ALTER,PROCEDURE,dbo.Customer_WorkGuide_File
+Database/CRM/014_CRM_WorkGuide_Access.sql,89,CREATE OR ALTER,VIEW,dbo.CRM_v_Activity
+Database/CRM/015_CRM_WorkGuide_Brands.sql,6,ALTER,TABLE,dbo.CRM_WorkGuide_Categories
+Database/CRM/015_CRM_WorkGuide_Brands.sql,7,ALTER,TABLE,dbo.CRM_WorkGuide_Items
+Database/CRM/015_CRM_WorkGuide_Brands.sql,8,ALTER,TABLE,dbo.CRM_WorkGuide_ItemCategories
+Database/CRM/015_CRM_WorkGuide_Brands.sql,13,ALTER,TABLE,dbo.CRM_WorkGuide_Categories
+Database/CRM/015_CRM_WorkGuide_Brands.sql,14,ALTER,TABLE,dbo.CRM_WorkGuide_Items
+Database/CRM/015_CRM_WorkGuide_Brands.sql,17,ALTER,TABLE,dbo.CRM_WorkGuide_Categories
+Database/CRM/015_CRM_WorkGuide_Brands.sql,18,ALTER,TABLE,dbo.CRM_WorkGuide_ItemCategories
+Database/CRM/015_CRM_WorkGuide_Brands.sql,19,ALTER,TABLE,dbo.CRM_WorkGuide_ItemCategories
+Database/CRM/015_CRM_WorkGuide_Brands.sql,28,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_WorkGuide_Categories
+Database/CRM/015_CRM_WorkGuide_Brands.sql,34,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_WorkGuide_Items
+Database/CRM/015_CRM_WorkGuide_Brands.sql,43,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_WorkGuide_Category
+Database/CRM/015_CRM_WorkGuide_Brands.sql,84,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_WorkGuide_Item
+Database/CRM/015_CRM_WorkGuide_Brands.sql,139,CREATE OR ALTER,PROCEDURE,dbo.CRM_Set_WorkGuide_Active
+Database/CRM/015_CRM_WorkGuide_Brands.sql,164,CREATE OR ALTER,PROCEDURE,dbo.CRM_Delete_WorkGuide_Item
+Database/CRM/015_CRM_WorkGuide_Brands.sql,188,CREATE OR ALTER,PROCEDURE,dbo.CRM_Delete_WorkGuide_Category
+Database/CRM/015_CRM_WorkGuide_Brands.sql,210,CREATE OR ALTER,PROCEDURE,dbo.CRM_WorkGuide_Permissions
+Database/CRM/015_CRM_WorkGuide_Brands.sql,223,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_WorkGuide_Permissions
+Database/CRM/015_CRM_WorkGuide_Brands.sql,252,CREATE OR ALTER,PROCEDURE,dbo.Customer_WorkGuide_List
+Database/CRM/015_CRM_WorkGuide_Brands.sql,275,CREATE OR ALTER,PROCEDURE,dbo.Customer_WorkGuide_File
+Database/CRM/016_CRM_WorkGuide_Content.sql,3,ALTER,TABLE,dbo.CRM_WorkGuide_Items
+Database/CRM/016_CRM_WorkGuide_Content.sql,5,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_WorkGuide_Items
+Database/CRM/016_CRM_WorkGuide_Content.sql,14,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_WorkGuide_Item
+Database/CRM/016_CRM_WorkGuide_Content.sql,73,CREATE OR ALTER,PROCEDURE,dbo.CRM_Set_WorkGuide_Active
+Database/CRM/016_CRM_WorkGuide_Content.sql,98,CREATE OR ALTER,PROCEDURE,dbo.CRM_Delete_WorkGuide_Item
+Database/CRM/016_CRM_WorkGuide_Content.sql,122,CREATE OR ALTER,PROCEDURE,dbo.Customer_WorkGuide_List
+Database/CRM/016_CRM_WorkGuide_Content.sql,145,CREATE OR ALTER,PROCEDURE,dbo.Customer_WorkGuide_File
+Database/CRM/016_CRM_WorkGuide_Content.sql,165,CREATE OR ALTER,PROCEDURE,dbo.Customer_WorkGuide_Tree
+Database/CRM/016_CRM_WorkGuide_Content.sql,183,CREATE OR ALTER,VIEW,dbo.CRM_v_Activity
+Database/CRM/017_CRM_Suppliers.sql,2,ALTER,TABLE,dbo.CRM_Account_Types
+Database/CRM/017_CRM_Suppliers.sql,7,CREATE,TABLE,dbo.CRM_Supplier_Brands
+Database/CRM/017_CRM_Suppliers.sql,9,ALTER,TABLE,dbo.JobTitle_Items
+Database/CRM/017_CRM_Suppliers.sql,21,CREATE OR ALTER,PROCEDURE,dbo.CRM_Supplier_Type
+Database/CRM/017_CRM_Suppliers.sql,27,CREATE OR ALTER,PROCEDURE,dbo.CRM_Supplier_Brand_Options
+Database/CRM/017_CRM_Suppliers.sql,35,CREATE OR ALTER,PROCEDURE,dbo.CRM_Supplier_Options
+Database/CRM/017_CRM_Suppliers.sql,45,CREATE OR ALTER,VIEW,dbo.CRM_v_Accounts
+Database/CRM/017_CRM_Suppliers.sql,51,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_Accounts
+Database/CRM/017_CRM_Suppliers.sql,128,CREATE OR ALTER,PROCEDURE,dbo.CRM_Delete
+Database/CRM/018_CRM_Supplier_Tools.sql,39,ALTER,TABLE,dbo.JobTitle_Items
+Database/CRM/018_CRM_Supplier_Tools.sql,40,ALTER,TABLE,dbo.JobTitle_Items
+Database/CRM/018_CRM_Supplier_Tools.sql,41,ALTER,TABLE,dbo.JobTitle_Items
+Database/CRM/018_CRM_Supplier_Tools.sql,44,CREATE OR ALTER,PROCEDURE,dbo.CRM_Require_Tool_Supplier
+Database/CRM/018_CRM_Supplier_Tools.sql,54,CREATE OR ALTER,PROCEDURE,dbo.Insert_JobTitle_Items
+Database/CRM/018_CRM_Supplier_Tools.sql,131,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_All
+Database/CRM/018_CRM_Supplier_Tools.sql,206,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_ByID
+Database/CRM/018_CRM_Supplier_Tools.sql,233,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_ByJobTitle_ID
+Database/CRM/018_CRM_Supplier_Tools.sql,260,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_Filter
+Database/CRM/018_CRM_Supplier_Tools.sql,307,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_Filter_V2
+Database/CRM/018_CRM_Supplier_Tools.sql,391,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_FullDetails_ByID
+Database/CRM/018_CRM_Supplier_Tools.sql,467,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_Search
+Database/CRM/018_CRM_Supplier_Tools.sql,528,CREATE OR ALTER,PROCEDURE,dbo.Update_JobTitle_Items_ByID
+Database/CRM/019_CRM_Retire_Suppliers.sql,2,DROP,PROCEDURE,dbo.Insert_Suppliers
+Database/CRM/019_CRM_Retire_Suppliers.sql,3,DROP,PROCEDURE,dbo.Select_Suppliers_All
+Database/CRM/019_CRM_Retire_Suppliers.sql,4,DROP,PROCEDURE,dbo.Select_Suppliers_ByID
+Database/CRM/019_CRM_Retire_Suppliers.sql,5,DROP,PROCEDURE,dbo.Update_Suppliers_ByID
+Database/CRM/019_CRM_Retire_Suppliers.sql,6,DROP,PROCEDURE,dbo.Update_Suppliers_IsActive_ByID
+Database/CRM/019_CRM_Retire_Suppliers.sql,7,DROP,PROCEDURE,dbo.Update_Suppliers_IsDeleted_ByID
+Database/CRM/019_CRM_Retire_Suppliers.sql,13,DROP,TABLE,dbo.Suppliers
+Database/CRM/020_CRM_Account_Organization.sql,6,CREATE,TABLE,dbo.CRM_Account_Brands
+Database/CRM/020_CRM_Account_Organization.sql,14,CREATE,TABLE,dbo.CRM_Account_Branches
+Database/CRM/020_CRM_Account_Organization.sql,21,CREATE OR ALTER,PROCEDURE,dbo.CRM_Account_Organization
+Database/CRM/020_CRM_Account_Organization.sql,34,CREATE OR ALTER,VIEW,dbo.CRM_v_Accounts
+Database/CRM/020_CRM_Account_Organization.sql,46,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_Accounts
+Database/CRM/020_CRM_Account_Organization.sql,146,CREATE OR ALTER,PROCEDURE,dbo.CRM_Supplier_Options
+Database/CRM/020_CRM_Account_Organization.sql,157,CREATE OR ALTER,PROCEDURE,dbo.Customer_Dashboard
+Database/CRM/020_CRM_Account_Organization.sql,179,CREATE OR ALTER,PROCEDURE,dbo.CRM_Require_Tool_Supplier
+Database/CRM/021_CRM_MultiBrand_WorkGuide.sql,5,CREATE OR ALTER,PROCEDURE,dbo.CRM_WorkGuide_Permissions
+Database/CRM/021_CRM_MultiBrand_WorkGuide.sql,23,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_WorkGuide_Permissions
+Database/CRM/021_CRM_MultiBrand_WorkGuide.sql,54,CREATE OR ALTER,PROCEDURE,dbo.Customer_WorkGuide_List
+Database/CRM/021_CRM_MultiBrand_WorkGuide.sql,79,CREATE OR ALTER,PROCEDURE,dbo.Customer_WorkGuide_File
+Database/CRM/021_CRM_MultiBrand_WorkGuide.sql,99,CREATE OR ALTER,PROCEDURE,dbo.Customer_WorkGuide_Tree
+Database/CRM/022_CRM_MultiBrand_Content.sql,5,CREATE OR ALTER,PROCEDURE,dbo.Customer_ContentBrands
+Database/CRM/022_CRM_MultiBrand_Content.sql,17,CREATE OR ALTER,PROCEDURE,dbo.Customer_News
+Database/CRM/022_CRM_MultiBrand_Content.sql,35,CREATE OR ALTER,PROCEDURE,dbo.Select_Information_Page_Customers
+Database/CRM/022_CRM_MultiBrand_Content.sql,49,CREATE OR ALTER,PROCEDURE,dbo.Save_Information_Page_Access
+Database/CRM/022_CRM_MultiBrand_Content.sql,114,CREATE OR ALTER,PROCEDURE,dbo.Customer_InformationPages
+Database/CRM/022_CRM_MultiBrand_Content.sql,140,CREATE OR ALTER,FUNCTION,dbo.Circular_CustomerVisible
+Database/CRM/022_CRM_MultiBrand_Content.sql,149,CREATE OR ALTER,PROCEDURE,dbo.Circular_AdminSave
+Database/CRM/022_CRM_MultiBrand_Content.sql,194,CREATE OR ALTER,PROCEDURE,dbo.Customer_Circulars
+Database/CRM/022_CRM_MultiBrand_Content.sql,205,CREATE OR ALTER,PROCEDURE,dbo.Circular_AdminData
+Database/CRM/023_CRM_Maintenance_Accounts.sql,33,ALTER,TABLE,dbo.JobTitle_Items
+Database/CRM/023_CRM_Maintenance_Accounts.sql,36,ALTER,TABLE,dbo.JobTitle_Items
+Database/CRM/023_CRM_Maintenance_Accounts.sql,41,CREATE OR ALTER,PROCEDURE,dbo.CRM_Maintenance_Options
+Database/CRM/023_CRM_Maintenance_Accounts.sql,52,CREATE OR ALTER,PROCEDURE,dbo.CRM_Require_Tool_Maintenance
+Database/CRM/023_CRM_Maintenance_Accounts.sql,63,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_All
+Database/CRM/023_CRM_Maintenance_Accounts.sql,127,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_ByID
+Database/CRM/023_CRM_Maintenance_Accounts.sql,155,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_ByJobTitle_ID
+Database/CRM/023_CRM_Maintenance_Accounts.sql,183,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_Filter
+Database/CRM/023_CRM_Maintenance_Accounts.sql,224,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_Filter_V2
+Database/CRM/023_CRM_Maintenance_Accounts.sql,297,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_FullDetails_ByID
+Database/CRM/023_CRM_Maintenance_Accounts.sql,374,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_Search
+Database/CRM/023_CRM_Maintenance_Accounts.sql,436,CREATE OR ALTER,PROCEDURE,dbo.Insert_JobTitle_Items
+Database/CRM/023_CRM_Maintenance_Accounts.sql,496,CREATE OR ALTER,PROCEDURE,dbo.Update_JobTitle_Items_ByID
+Database/CRM/023_CRM_Maintenance_Accounts.sql,543,CREATE OR ALTER,PROCEDURE,dbo.CRM_Save_Accounts
+Database/CRM/023_CRM_Maintenance_Accounts.sql,645,CREATE OR ALTER,PROCEDURE,dbo.CRM_Delete
+Database/CRM/023_CRM_Maintenance_Accounts.sql,704,DROP,PROCEDURE,dbo.Update_Maintenance_Companies_ByID
+Database/CRM/023_CRM_Maintenance_Accounts.sql,705,DROP,PROCEDURE,dbo.Update_Maintenance_Companies_IsActive_ByID
+Database/CRM/023_CRM_Maintenance_Accounts.sql,706,DROP,PROCEDURE,dbo.Update_Maintenance_Companies_IsDeleted_ByID
+Database/CRM/023_CRM_Maintenance_Accounts.sql,707,DROP,PROCEDURE,dbo.Select_Maintenance_Companies_All
+Database/CRM/023_CRM_Maintenance_Accounts.sql,708,DROP,PROCEDURE,dbo.Select_Maintenance_Companies_ByID
+Database/CRM/023_CRM_Maintenance_Accounts.sql,709,DROP,PROCEDURE,dbo.Insert_Maintenance_Companies
+Database/CRM/023_CRM_Maintenance_Accounts.sql,715,DROP,TABLE,dbo.Maintenance_Companies
+Database/CRM/024_CRM_Activity_Paging.sql,1,DROP,TRIGGER,dbo.Customer_Activity_LocalDate
+Database/CRM/024_CRM_Activity_Paging.sql,3,CREATE OR ALTER,VIEW,dbo.CRM_v_Activity
+Database/CRM/024_CRM_Activity_Paging.sql,15,ALTER,TABLE,dbo.Customer_Portal_Activity
+Database/CRM/024_CRM_Activity_Paging.sql,18,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_Logs
+Database/CRM/024_CRM_Activity_Paging.sql,35,CREATE OR ALTER,PROCEDURE,dbo.CRM_Log_FilterOptions
+Database/CRM/025_CRM_SystemGuides.sql,7,CREATE,TABLE,dbo.SystemGuides
+Database/CRM/025_CRM_SystemGuides.sql,13,CREATE,TABLE,dbo.SystemGuideMedia
+Database/CRM/025_CRM_SystemGuides.sql,20,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Brands
+Database/CRM/025_CRM_SystemGuides.sql,23,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_List
+Database/CRM/025_CRM_SystemGuides.sql,27,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_MediaList
+Database/CRM/025_CRM_SystemGuides.sql,30,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_GetMedia
+Database/CRM/025_CRM_SystemGuides.sql,33,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Create
+Database/CRM/025_CRM_SystemGuides.sql,50,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_AddMedia
+Database/CRM/025_CRM_SystemGuides.sql,55,CREATE OR ALTER,PROCEDURE,dbo.CRM_Overview_Extensions
+Database/CRM/025_CRM_SystemGuides.sql,80,DROP,TABLE,dbo.CRM_WorkGuide_AccessState
+Database/CRM/025_CRM_SystemGuides.sql,81,DROP,TABLE,dbo.CRM_WorkGuide_Items
+Database/CRM/026_CRM_SystemGuideCategories.sql,6,CREATE,TABLE,dbo.SystemGuideCategories
+Database/CRM/026_CRM_SystemGuideCategories.sql,10,ALTER,TABLE,dbo.SystemGuides
+Database/CRM/026_CRM_SystemGuideCategories.sql,21,ALTER,TABLE,dbo.SystemGuides
+Database/CRM/026_CRM_SystemGuideCategories.sql,25,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Categories
+Database/CRM/026_CRM_SystemGuideCategories.sql,28,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_CreateCategory
+Database/CRM/026_CRM_SystemGuideCategories.sql,40,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_List
+Database/CRM/026_CRM_SystemGuideCategories.sql,44,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_MediaList
+Database/CRM/026_CRM_SystemGuideCategories.sql,48,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Create
+Database/CRM/027_CRM_SystemGuideCategoryEditing.sql,3,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_SaveCategory
+Database/CRM/027_CRM_SystemGuideCategoryEditing.sql,21,DROP,PROCEDURE,dbo.SystemGuide_CreateCategory
+Database/CRM/028_CRM_SystemGuideHierarchy.sql,4,ALTER,TABLE,dbo.SystemGuideCategories
+Database/CRM/028_CRM_SystemGuideHierarchy.sql,8,ALTER,TABLE,dbo.SystemGuides
+Database/CRM/028_CRM_SystemGuideHierarchy.sql,10,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Categories
+Database/CRM/028_CRM_SystemGuideHierarchy.sql,19,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_CreateBasic
+Database/CRM/028_CRM_SystemGuideHierarchy.sql,34,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_List
+Database/CRM/028_CRM_SystemGuideHierarchy.sql,38,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_SaveCategory
+Database/CRM/029_CRM_SystemGuideCategoryDeletion.sql,3,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_DeleteCategory
+Database/CRM/030_CRM_SystemGuideSections.sql,4,CREATE,TABLE,dbo.SystemGuideSections
+Database/CRM/030_CRM_SystemGuideSections.sql,12,ALTER,TABLE,dbo.SystemGuideMedia
+Database/CRM/030_CRM_SystemGuideSections.sql,13,ALTER,TABLE,dbo.SystemGuideMedia
+Database/CRM/030_CRM_SystemGuideSections.sql,17,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Get
+Database/CRM/030_CRM_SystemGuideSections.sql,21,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_UpdateBasic
+Database/CRM/030_CRM_SystemGuideSections.sql,34,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Delete
+Database/CRM/030_CRM_SystemGuideSections.sql,55,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Sections
+Database/CRM/030_CRM_SystemGuideSections.sql,58,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_SectionMedia
+Database/CRM/030_CRM_SystemGuideSections.sql,61,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_CreateSection
+Database/CRM/030_CRM_SystemGuideSections.sql,77,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_AddSectionMedia
+Database/CRM/031_CRM_SystemGuideSectionActions.sql,3,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_GetSection
+Database/CRM/031_CRM_SystemGuideSectionActions.sql,6,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_UpdateSection
+Database/CRM/031_CRM_SystemGuideSectionActions.sql,23,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_DeleteSection
+Database/CRM/032_CRM_SystemGuideSectionOrdering.sql,4,ALTER,TABLE,dbo.SystemGuideSections
+Database/CRM/032_CRM_SystemGuideSectionOrdering.sql,10,ALTER,TABLE,dbo.SystemGuideMedia
+Database/CRM/032_CRM_SystemGuideSectionOrdering.sql,15,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Sections
+Database/CRM/032_CRM_SystemGuideSectionOrdering.sql,18,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_GetSection
+Database/CRM/032_CRM_SystemGuideSectionOrdering.sql,21,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_SectionMedia
+Database/CRM/032_CRM_SystemGuideSectionOrdering.sql,26,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_UpdateSectionMedia
+Database/CRM/032_CRM_SystemGuideSectionOrdering.sql,45,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_AddSectionMedia
+Database/CRM/032_CRM_SystemGuideSectionOrdering.sql,55,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_CreateSection
+Database/CRM/032_CRM_SystemGuideSectionOrdering.sql,72,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_UpdateSection
+Database/CRM/033_CRM_SystemGuideReaders.sql,3,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Read
+Database/CRM/034_CRM_SystemGuideReaderCounts.sql,3,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Read
+Database/CRM/035_CRM_SystemGuideReaderStatistics.sql,3,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Read
+Database/CRM/036_CRM_SystemGuideAccess.sql,5,CREATE,TABLE,dbo.SystemGuideAccess
+Database/CRM/036_CRM_SystemGuideAccess.sql,15,CREATE,TABLE,dbo.SystemGuideCategoryAccess
+Database/CRM/036_CRM_SystemGuideAccess.sql,25,CREATE,TABLE,dbo.SystemGuideItemAccess
+Database/CRM/036_CRM_SystemGuideAccess.sql,35,CREATE,TABLE,dbo.SystemGuideSectionAccess
+Database/CRM/036_CRM_SystemGuideAccess.sql,44,CREATE OR ALTER,FUNCTION,dbo.SystemGuide_AccessTargets
+Database/CRM/036_CRM_SystemGuideAccess.sql,54,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_AccessAdmin
+Database/CRM/036_CRM_SystemGuideAccess.sql,106,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_SaveAccess
+Database/CRM/036_CRM_SystemGuideAccess.sql,175,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Read
+Database/CRM/037_CRM_SystemGuideBatchAccess.sql,3,CREATE OR ALTER,FUNCTION,dbo.SystemGuide_AccessTargets
+Database/CRM/037_CRM_SystemGuideBatchAccess.sql,13,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_AccessBatchState
+Database/CRM/037_CRM_SystemGuideBatchAccess.sql,42,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_SaveAccessBatch
+Database/CRM/038_CRM_SystemGuideRoles.sql,5,CREATE,TABLE,dbo.SystemGuideRoles
+Database/CRM/038_CRM_SystemGuideRoles.sql,9,CREATE,TABLE,dbo.SystemGuideRoleGrants
+Database/CRM/038_CRM_SystemGuideRoles.sql,26,CREATE OR ALTER,VIEW,dbo.SystemGuideRoleCatalog
+Database/CRM/038_CRM_SystemGuideRoles.sql,37,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Roles
+Database/CRM/038_CRM_SystemGuideRoles.sql,56,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_SaveRole
+Database/CRM/039_CRM_RetireSystemGuidePermissions.sql,4,DROP,PROCEDURE,dbo.SystemGuide_SaveRole
+Database/CRM/039_CRM_RetireSystemGuidePermissions.sql,7,DROP,VIEW,dbo.SystemGuideRoleCatalog
+Database/CRM/039_CRM_RetireSystemGuidePermissions.sql,8,DROP,FUNCTION,dbo.SystemGuide_AccessTargets
+Database/CRM/039_CRM_RetireSystemGuidePermissions.sql,9,DROP,TABLE,dbo.SystemGuideRoleGrants
+Database/CRM/040_CRM_SystemGuideCategoryBrand.sql,4,ALTER,TABLE,dbo.SystemGuideCategories
+Database/CRM/040_CRM_SystemGuideCategoryBrand.sql,7,ALTER,TABLE,dbo.SystemGuideCategories
+Database/CRM/040_CRM_SystemGuideCategoryBrand.sql,9,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Categories
+Database/CRM/040_CRM_SystemGuideCategoryBrand.sql,18,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_SaveCategory
+Database/CRM/040_CRM_SystemGuideCategoryBrand.sql,41,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Read
+Database/CRM/041_CRM_SystemGuideLevels.sql,5,CREATE,TABLE,dbo.SystemGuideLevels
+Database/CRM/041_CRM_SystemGuideLevels.sql,10,CREATE,TABLE,dbo.SystemGuideLevelLinks
+Database/CRM/041_CRM_SystemGuideLevels.sql,29,CREATE OR ALTER,VIEW,dbo.SystemGuideLevelTargets
+Database/CRM/041_CRM_SystemGuideLevels.sql,37,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_LevelTargets
+Database/CRM/041_CRM_SystemGuideLevels.sql,47,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Levels
+Database/CRM/041_CRM_SystemGuideLevels.sql,59,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_SaveLevel
+Database/CRM/041_CRM_SystemGuideLevels.sql,96,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_SetLevels
+Database/CRM/041_CRM_SystemGuideLevels.sql,131,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Read
+Database/CRM/042_CRM_SystemGuideBatchLevels.sql,3,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_SetAccountLevelsBatch
+Database/CRM/043_CRM_SystemGuideStandaloneReader.sql,3,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Read
+Database/CRM/044_CRM_SystemGuideSearch.sql,3,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Read
+Database/CRM/045_CRM_SystemGuideSectionReads.sql,3,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Read
+Database/CRM/046_CRM_SystemGuideConcurrentReads.sql,3,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Read
+Database/CRM/047_CRM_SystemGuideMediaRanges.sql,3,CREATE OR ALTER,FUNCTION,dbo.SystemGuide_MediaBounds
+Database/CRM/047_CRM_SystemGuideMediaRanges.sql,9,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_GetMedia
+Database/CRM/047_CRM_SystemGuideMediaRanges.sql,25,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Read
+Database/CRM/048_CRM_SystemGuideSearchCandidates.sql,3,CREATE OR ALTER,FUNCTION,dbo.SystemGuide_SearchCandidate
+Database/CRM/048_CRM_SystemGuideSearchCandidates.sql,18,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Read
+Database/CRM/049_CRM_SystemGuideIndexedReads.sql,4,ALTER,TABLE,dbo.SystemGuideSections
+Database/CRM/049_CRM_SystemGuideIndexedReads.sql,6,CREATE OR ALTER,FUNCTION,dbo.SystemGuide_SearchText
+Database/CRM/049_CRM_SystemGuideIndexedReads.sql,16,ALTER,TABLE,dbo.SystemGuideSections
+Database/CRM/049_CRM_SystemGuideIndexedReads.sql,18,CREATE OR ALTER,TRIGGER,dbo.SystemGuideSections_SearchText
+Database/CRM/049_CRM_SystemGuideIndexedReads.sql,33,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Read
+Database/CRM/050_CRM_SystemGuideMediaFiles.sql,4,ALTER,TABLE,dbo.SystemGuideMedia
+Database/CRM/050_CRM_SystemGuideMediaFiles.sql,8,ALTER,TABLE,dbo.SystemGuideMedia
+Database/CRM/050_CRM_SystemGuideMediaFiles.sql,9,ALTER,TABLE,dbo.SystemGuideMedia
+Database/CRM/050_CRM_SystemGuideMediaFiles.sql,15,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_GetMedia
+Database/CRM/050_CRM_SystemGuideMediaFiles.sql,32,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_AddSectionMediaFile
+Database/CRM/050_CRM_SystemGuideMediaFiles.sql,42,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_Read
+Database/CRM/051_CRM_SystemGuideCreateWithLevels.sql,1,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_CreateBasic
+Database/CRM/052_CRM_SystemGuideNotes.sql,5,CREATE,TABLE,dbo.SystemGuideNotes
+Database/CRM/052_CRM_SystemGuideNotes.sql,24,CREATE OR ALTER,VIEW,dbo.SystemGuide_NoteItems
+Database/CRM/052_CRM_SystemGuideNotes.sql,32,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_NoteCreate
+Database/CRM/052_CRM_SystemGuideNotes.sql,73,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_NoteCounts
+Database/CRM/052_CRM_SystemGuideNotes.sql,81,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_NoteList
+Database/CRM/052_CRM_SystemGuideNotes.sql,90,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_NoteAction
+Database/CRM/053_CRM_SystemGuideFileManager.sql,4,ALTER,TABLE,dbo.SystemGuideMedia
+Database/CRM/053_CRM_SystemGuideFileManager.sql,6,ALTER,TABLE,dbo.SystemGuideMedia
+Database/CRM/053_CRM_SystemGuideFileManager.sql,16,ALTER,TABLE,dbo.SystemGuideMedia
+Database/CRM/053_CRM_SystemGuideFileManager.sql,19,ALTER,TABLE,dbo.SystemGuideMedia
+Database/CRM/053_CRM_SystemGuideFileManager.sql,23,ALTER,PROCEDURE,dbo.SystemGuide_GetMedia
+Database/CRM/053_CRM_SystemGuideFileManager.sql,40,ALTER,PROCEDURE,dbo.SystemGuide_AddSectionMediaFile
+Database/CRM/053_CRM_SystemGuideFileManager.sql,51,ALTER,PROCEDURE,dbo.SystemGuide_Read
+Database/CRM/053_CRM_SystemGuideFileManager.sql,280,ALTER,PROCEDURE,dbo.SystemGuide_SectionMedia
+Database/CRM/053_CRM_SystemGuideFileManager.sql,285,ALTER,PROCEDURE,dbo.SystemGuide_UpdateSectionMedia
+Database/CRM/Deploy-SystemGuide-051.sql,17,CREATE OR ALTER,PROCEDURE,dbo.SystemGuide_CreateBasic
+Database/CRM/Deploy-SystemGuide-052.sql,39,CREATE,TABLE,dbo.SystemGuideNotes
+Database/Circulars/001_Schema.sql,4,CREATE,TABLE,dbo.Circulars
+Database/Circulars/001_Schema.sql,15,CREATE,TABLE,dbo.Circular_Targets
+Database/Circulars/001_Schema.sql,18,CREATE,TABLE,dbo.Circular_Reads
+Database/Circulars/001_Schema.sql,21,CREATE,TABLE,dbo.Circular_Logs
+Database/Circulars/001_Schema.sql,31,CREATE OR ALTER,FUNCTION,dbo.Circular_Visible
+Database/Circulars/002_Procedures.sql,1,CREATE OR ALTER,PROCEDURE,dbo.Circular_Identity
+Database/Circulars/002_Procedures.sql,8,CREATE OR ALTER,PROCEDURE,dbo.Circular_List
+Database/Circulars/002_Procedures.sql,27,CREATE OR ALTER,PROCEDURE,dbo.Circular_Detail
+Database/Circulars/002_Procedures.sql,47,CREATE OR ALTER,PROCEDURE,dbo.Circular_Lookups
+Database/Circulars/002_Procedures.sql,59,CREATE OR ALTER,PROCEDURE,dbo.Circular_Save
+Database/Circulars/002_Procedures.sql,106,CREATE OR ALTER,PROCEDURE,dbo.Circular_File
+Database/Circulars/002_Procedures.sql,143,CREATE OR ALTER,PROCEDURE,dbo.Circular_LogsPage
+Database/Circulars/003_BrandedAudiences.sql,3,ALTER,TABLE,dbo.Circulars
+Database/Circulars/003_BrandedAudiences.sql,6,CREATE,TABLE,dbo.Circular_CustomerTargets
+Database/Circulars/003_BrandedAudiences.sql,7,CREATE,TABLE,dbo.Circular_CustomerReads
+Database/Circulars/003_BrandedAudiences.sql,8,CREATE,TABLE,dbo.Circular_CustomerLogs
+Database/Circulars/003_BrandedAudiences.sql,9,CREATE,TABLE,dbo.Circular_Notices
+Database/Circulars/003_BrandedAudiences.sql,10,CREATE,TABLE,dbo.Circular_Mail
+Database/Circulars/003_BrandedAudiences.sql,18,ALTER,TABLE,dbo.Circulars
+Database/Circulars/003_BrandedAudiences.sql,19,ALTER,TABLE,dbo.Circulars
+Database/Circulars/003_BrandedAudiences.sql,21,CREATE OR ALTER,FUNCTION,dbo.Circular_Visible
+Database/Circulars/003_BrandedAudiences.sql,34,CREATE OR ALTER,FUNCTION,dbo.Circular_CustomerVisible
+Database/Circulars/003_BrandedAudiences.sql,42,CREATE OR ALTER,PROCEDURE,dbo.Circular_AdminSave
+Database/Circulars/003_BrandedAudiences.sql,86,CREATE OR ALTER,PROCEDURE,dbo.Customer_Circulars
+Database/Circulars/003_BrandedAudiences.sql,96,CREATE OR ALTER,PROCEDURE,dbo.Customer_CircularFile
+Database/Circulars/003_BrandedAudiences.sql,117,CREATE OR ALTER,VIEW,dbo.Circular_CurrentRecipients
+Database/Circulars/003_BrandedAudiences.sql,122,CREATE OR ALTER,PROCEDURE,dbo.Circular_Dispatch
+Database/Circulars/003_BrandedAudiences.sql,135,CREATE OR ALTER,PROCEDURE,dbo.Circular_MailClaim
+Database/Circulars/003_BrandedAudiences.sql,146,CREATE OR ALTER,PROCEDURE,dbo.Circular_MailComplete
+Database/Circulars/003_BrandedAudiences.sql,153,CREATE OR ALTER,PROCEDURE,dbo.Circular_Notifications
+Database/Circulars/003_BrandedAudiences.sql,160,CREATE OR ALTER,PROCEDURE,dbo.Customer_CircularNotifications
+Database/Circulars/003_BrandedAudiences.sql,169,CREATE OR ALTER,PROCEDURE,dbo.Circular_List
+Database/Circulars/003_BrandedAudiences.sql,189,CREATE OR ALTER,PROCEDURE,dbo.Circular_Detail
+Database/Circulars/003_BrandedAudiences.sql,211,CREATE OR ALTER,PROCEDURE,dbo.Circular_AdminData
+Database/Circulars/003_BrandedAudiences.sql,251,CREATE OR ALTER,PROCEDURE,dbo.Circular_AdminToggle
+Database/Circulars/003_BrandedAudiences.sql,265,CREATE OR ALTER,PROCEDURE,dbo.Circular_MailValidate
+Database/Circulars/004_ReaderVersion.sql,3,CREATE OR ALTER,PROCEDURE,dbo.Customer_CircularFile
+Database/Circulars/004_ReaderVersion.sql,25,CREATE OR ALTER,PROCEDURE,dbo.Circular_File
+Database/Circulars/005_ReadState.sql,1,CREATE OR ALTER,PROCEDURE,dbo.Circular_List
+Database/Circulars/006_VersionHistory.sql,4,CREATE,TABLE,dbo.Circular_VersionFiles
+Database/Circulars/006_VersionHistory.sql,11,CREATE,TABLE,dbo.Circular_Versions
+Database/Circulars/006_VersionHistory.sql,25,CREATE OR ALTER,TRIGGER,dbo.Circular_CaptureVersion
+Database/Circulars/006_VersionHistory.sql,59,CREATE OR ALTER,PROCEDURE,dbo.Circular_VersionHistory
+Database/Circulars/006_VersionHistory.sql,87,CREATE OR ALTER,PROCEDURE,dbo.Circular_RestoreVersion
+Database/Circulars/006_VersionHistory.sql,123,CREATE OR ALTER,PROCEDURE,dbo.Circular_VersionLogs
+Database/Circulars/007_RecipientAudiences.sql,12,ALTER,TABLE,dbo.Circular_Targets
+Database/Circulars/007_RecipientAudiences.sql,14,ALTER,TABLE,dbo.Circular_Targets
+Database/Circulars/007_RecipientAudiences.sql,18,ALTER,TABLE,dbo.Circulars
+Database/Circulars/007_RecipientAudiences.sql,19,ALTER,TABLE,dbo.Circulars
+Database/Circulars/007_RecipientAudiences.sql,22,CREATE OR ALTER,FUNCTION,dbo.Circular_Visible
+Database/Circulars/007_RecipientAudiences.sql,34,CREATE OR ALTER,FUNCTION,dbo.Circular_CustomerVisible
+Database/Circulars/007_RecipientAudiences.sql,42,CREATE OR ALTER,PROCEDURE,dbo.Circular_AdminSave
+Database/Circulars/007_RecipientAudiences.sql,88,CREATE OR ALTER,PROCEDURE,dbo.Circular_AdminData
+Database/Circulars/007_RecipientAudiences.sql,130,CREATE OR ALTER,PROCEDURE,dbo.Circular_Detail
+Database/Circulars/008_FileManagerStorage.sql,5,ALTER,TABLE,dbo.Circulars
+Database/Circulars/008_FileManagerStorage.sql,6,ALTER,TABLE,dbo.Circulars
+Database/Circulars/008_FileManagerStorage.sql,10,ALTER,TABLE,dbo.Circular_VersionFiles
+Database/Circulars/008_FileManagerStorage.sql,11,ALTER,TABLE,dbo.Circular_VersionFiles
+Database/Circulars/008_FileManagerStorage.sql,15,ALTER,TABLE,dbo.Circulars
+Database/Circulars/008_FileManagerStorage.sql,20,ALTER,TABLE,dbo.Circular_VersionFiles
+Database/Circulars/008_FileManagerStorage.sql,25,ALTER,TRIGGER,dbo.Circular_CaptureVersion
+Database/Circulars/008_FileManagerStorage.sql,47,ALTER,PROCEDURE,dbo.Circular_RestoreVersion
+Database/Circulars/008_FileManagerStorage.sql,84,ALTER,PROCEDURE,dbo.Circular_AdminSave
+Database/Circulars/008_FileManagerStorage.sql,141,ALTER,PROCEDURE,dbo.Circular_Save
+Database/Circulars/008_FileManagerStorage.sql,190,ALTER,PROCEDURE,dbo.Circular_File
+Database/Circulars/008_FileManagerStorage.sql,230,ALTER,PROCEDURE,dbo.Customer_CircularFile
+Database/Circulars/008_FileManagerStorage.sql,252,ALTER,PROCEDURE,dbo.Circular_Detail
+Database/Circulars/008_FileManagerStorage.sql,272,ALTER,PROCEDURE,dbo.Circular_List
+Database/Circulars/009_Archive.sql,3,ALTER,TABLE,dbo.Circulars
+Database/Circulars/009_Archive.sql,6,ALTER,TABLE,dbo.Circulars
+Database/Circulars/009_Archive.sql,8,ALTER,TABLE,dbo.Circular_Logs
+Database/Circulars/009_Archive.sql,10,CREATE,PROCEDURE,dbo.Circular_SetArchive
+Database/Circulars/009_Archive.sql,12,ALTER,PROCEDURE,dbo.Circular_SetArchive
+Database/Circulars/009_Archive.sql,38,CREATE,TRIGGER,dbo.Circular_ArchiveGuard
+Database/Circulars/009_Archive.sql,40,ALTER,TRIGGER,dbo.Circular_ArchiveGuard
+Database/Circulars/009_Archive.sql,47,ALTER,PROCEDURE,dbo.Circular_AdminData
+Database/Circulars/009_Archive.sql,90,ALTER,PROCEDURE,dbo.Circular_VersionLogs
+Database/Correspondence/001_Approved_Fields_And_Relationships.sql,5,ALTER,TABLE,dbo.Correspondence_Threads
+Database/Correspondence/001_Approved_Fields_And_Relationships.sql,7,ALTER,TABLE,dbo.Correspondence_Threads
+Database/Correspondence/001_Approved_Fields_And_Relationships.sql,44,ALTER,TABLE,dbo
+Database/Correspondence/002_Page_Operations.sql,3,CREATE OR ALTER,FUNCTION,dbo.Correspondence_AllowedRecipients
+Database/Correspondence/002_Page_Operations.sql,16,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_Page
+Database/Correspondence/003_Module_Procedures.sql,4,CREATE OR ALTER,FUNCTION,dbo.Correspondence_ThreadSummary
+Database/Correspondence/003_Module_Procedures.sql,17,CREATE OR ALTER,PROCEDURE,dbo.Select_Correspondence_Threads_ByUserID
+Database/Correspondence/003_Module_Procedures.sql,30,CREATE OR ALTER,PROCEDURE,dbo.Select_Correspondence_Thread_ByID
+Database/Correspondence/003_Module_Procedures.sql,38,CREATE OR ALTER,PROCEDURE,dbo.Select_Correspondence_Messages_ByThreadID
+Database/Correspondence/003_Module_Procedures.sql,47,CREATE OR ALTER,PROCEDURE,dbo.Select_Correspondence_Attachments_ByThreadID
+Database/Correspondence/003_Module_Procedures.sql,56,CREATE OR ALTER,PROCEDURE,dbo.Select_Correspondence_Recipients
+Database/Correspondence/003_Module_Procedures.sql,64,CREATE OR ALTER,PROCEDURE,dbo.Select_Correspondence_UnreadCount
+Database/Correspondence/003_Module_Procedures.sql,71,CREATE OR ALTER,PROCEDURE,dbo.Insert_Correspondence_Thread
+Database/Correspondence/003_Module_Procedures.sql,79,CREATE OR ALTER,PROCEDURE,dbo.Insert_Correspondence_Thread_Message
+Database/Correspondence/003_Module_Procedures.sql,86,CREATE OR ALTER,PROCEDURE,dbo.Update_Correspondence_Thread_Close
+Database/Correspondence/003_Module_Procedures.sql,93,CREATE OR ALTER,PROCEDURE,dbo.Update_Correspondence_Messages_Read
+Database/Correspondence/004_Independent_Procedures.sql,2,CREATE OR ALTER,PROCEDURE,dbo.Insert_Correspondence_Thread
+Database/Correspondence/004_Independent_Procedures.sql,43,CREATE OR ALTER,PROCEDURE,dbo.Insert_Correspondence_Thread_Message
+Database/Correspondence/004_Independent_Procedures.sql,67,CREATE OR ALTER,PROCEDURE,dbo.Update_Correspondence_Thread_Close
+Database/Correspondence/004_Independent_Procedures.sql,90,CREATE OR ALTER,PROCEDURE,dbo.Update_Correspondence_Messages_Read
+Database/Correspondence/004_Independent_Procedures.sql,109,CREATE OR ALTER,PROCEDURE,dbo.Select_Correspondence_Threads_ByUserID
+Database/Correspondence/004_Independent_Procedures.sql,137,CREATE OR ALTER,PROCEDURE,dbo.Select_Correspondence_UnreadCount
+Database/Correspondence/004_Independent_Procedures.sql,147,CREATE OR ALTER,PROCEDURE,dbo.Select_Correspondence_Thread_ByID
+Database/Correspondence/004_Independent_Procedures.sql,155,CREATE OR ALTER,PROCEDURE,dbo.Select_Correspondence_Messages_ByThreadID
+Database/Correspondence/004_Independent_Procedures.sql,164,CREATE OR ALTER,PROCEDURE,dbo.Select_Correspondence_Attachments_ByThreadID
+Database/Correspondence/004_Independent_Procedures.sql,180,DROP,PROCEDURE,dbo.Correspondence_Page
+Database/Correspondence/005_Search_Fields.sql,1,CREATE OR ALTER,PROCEDURE,dbo.Select_Correspondence_Threads_Search
+Database/Correspondence/006_Governance.sql,5,ALTER,TABLE,dbo.Correspondence_Threads
+Database/Correspondence/006_Governance.sql,10,CREATE,TABLE,dbo.Correspondence_Parties
+Database/Correspondence/006_Governance.sql,18,CREATE,TABLE,dbo.Correspondence_Audit
+Database/Correspondence/006_Governance.sql,24,CREATE OR ALTER,PROCEDURE,dbo.Insert_Correspondence_Thread
+Database/Correspondence/006_Governance.sql,77,CREATE OR ALTER,FUNCTION,dbo.Correspondence_Access
+Database/Correspondence/006_Governance.sql,84,CREATE OR ALTER,VIEW,dbo.Correspondence_Overview
+Database/Correspondence/006_Governance.sql,103,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_Browse
+Database/Correspondence/006_Governance.sql,135,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_Detail
+Database/Correspondence/006_Governance.sql,150,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_Messages
+Database/Correspondence/006_Governance.sql,161,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_Files
+Database/Correspondence/006_Governance.sql,169,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_Organization
+Database/Correspondence/006_Governance.sql,182,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_LogView
+Database/Correspondence/006_Governance.sql,195,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_AuditList
+Database/Correspondence/006_Governance.sql,203,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_Archive
+Database/Correspondence/006_Governance.sql,222,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_Related
+Database/Correspondence/006_Governance.sql,231,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_Options
+Database/Correspondence/006_Governance.sql,246,CREATE OR ALTER,PROCEDURE,dbo.Insert_Correspondence_Thread_Message
+Database/Correspondence/006_Governance.sql,270,CREATE OR ALTER,PROCEDURE,dbo.Update_Correspondence_Thread_Close
+Database/Correspondence/007_Catalogs.sql,6,CREATE,TABLE,dbo.Correspondence_Catalog
+Database/Correspondence/007_Catalogs.sql,20,CREATE,TABLE,dbo.Correspondence_CatalogAudit
+Database/Correspondence/007_Catalogs.sql,27,ALTER,TABLE,dbo.Correspondence_Threads
+Database/Correspondence/007_Catalogs.sql,28,ALTER,TABLE,dbo.Correspondence_Threads
+Database/Correspondence/007_Catalogs.sql,29,ALTER,TABLE,dbo.Correspondence_Threads
+Database/Correspondence/007_Catalogs.sql,32,ALTER,TABLE,dbo.Correspondence_Threads
+Database/Correspondence/007_Catalogs.sql,43,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_CatalogList
+Database/Correspondence/007_Catalogs.sql,55,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_CatalogSave
+Database/Correspondence/007_Catalogs.sql,87,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_CatalogState
+Database/Correspondence/007_Catalogs.sql,107,CREATE OR ALTER,PROCEDURE,dbo.Insert_Correspondence_Thread
+Database/Correspondence/007_Catalogs.sql,165,CREATE OR ALTER,PROCEDURE,dbo.Update_Correspondence_Thread_Close
+Database/Correspondence/008_MobileApi.sql,5,CREATE,TABLE,dbo.MobileApi_CorrespondenceEvents
+Database/Correspondence/008_MobileApi.sql,11,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_CorrespondenceActor
+Database/Correspondence/008_MobileApi.sql,20,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_CorrespondenceMessages
+Database/Correspondence/008_MobileApi.sql,41,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_CorrespondenceList
+Database/Correspondence/009_PortalFlow.sql,1,ALTER,TABLE,dbo.Correspondence_Notifications
+Database/Correspondence/009_PortalFlow.sql,2,ALTER,TABLE,dbo.Correspondence_Notifications
+Database/Correspondence/009_PortalFlow.sql,4,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_PublishNotice
+Database/Correspondence/009_PortalFlow.sql,16,CREATE OR ALTER,FUNCTION,dbo.Correspondence_AllowedRecipients
+Database/Correspondence/009_PortalFlow.sql,30,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_Detail
+Database/Correspondence/009_PortalFlow.sql,47,CREATE OR ALTER,PROCEDURE,dbo.Insert_Correspondence_Thread
+Database/Correspondence/009_PortalFlow.sql,105,CREATE OR ALTER,PROCEDURE,dbo.Insert_Correspondence_Thread_Message
+Database/Correspondence/009_PortalFlow.sql,131,CREATE OR ALTER,PROCEDURE,dbo.Update_Correspondence_Thread_Close
+Database/Correspondence/009_PortalFlow.sql,164,CREATE OR ALTER,PROCEDURE,dbo.Update_Correspondence_Messages_Read
+Database/Correspondence/009_PortalFlow.sql,186,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_Archive
+Database/Correspondence/009_PortalFlow.sql,207,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_PortalNotices
+Database/Correspondence/009_PortalFlow.sql,215,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_ReadNotice
+Database/Correspondence/009_PortalFlow.sql,222,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_AttachmentAccess
+Database/Correspondence/010_NoticePolicy.sql,2,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_PublishNotice
+Database/Correspondence/010_NoticePolicy.sql,15,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_PortalNotices
+Database/Correspondence/011_Permissions.sql,6,CREATE,TABLE,dbo.Correspondence_Policy
+Database/Correspondence/011_Permissions.sql,8,CREATE,TABLE,dbo.Correspondence_PolicyAudit
+Database/Correspondence/011_Permissions.sql,12,CREATE OR ALTER,FUNCTION,dbo.Correspondence_DefaultPolicy
+Database/Correspondence/011_Permissions.sql,20,CREATE OR ALTER,FUNCTION,dbo.Correspondence_Flags
+Database/Correspondence/011_Permissions.sql,30,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_MyFlags
+Database/Correspondence/011_Permissions.sql,33,CREATE OR ALTER,FUNCTION,dbo.Correspondence_RecipientsFor
+Database/Correspondence/011_Permissions.sql,51,CREATE OR ALTER,FUNCTION,dbo.Correspondence_AllowedRecipients
+Database/Correspondence/011_Permissions.sql,54,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_Policies
+Database/Correspondence/011_Permissions.sql,90,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_Detail
+Database/Correspondence/011_Permissions.sql,105,CREATE OR ALTER,PROCEDURE,dbo.Insert_Correspondence_Thread
+Database/Correspondence/011_Permissions.sql,165,CREATE OR ALTER,PROCEDURE,dbo.Insert_Correspondence_Thread_Message
+Database/Correspondence/011_Permissions.sql,190,CREATE OR ALTER,PROCEDURE,dbo.Update_Correspondence_Thread_Close
+Database/Correspondence/011_Permissions.sql,223,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_PublishNotice
+Database/Correspondence/011_Permissions.sql,242,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_PortalNotices
+Database/Correspondence/012_RecipientSwitches.sql,11,CREATE OR ALTER,FUNCTION,dbo.Correspondence_RecipientsFor
+Database/Correspondence/012_RecipientSwitches.sql,39,CREATE OR ALTER,PROCEDURE,dbo.Correspondence_Policies
+Database/Correspondence/013_ConversationState.sql,1,ALTER,PROCEDURE,dbo.Correspondence_Browse
+Database/CustomerPortal/001_Accounts.sql,4,CREATE,TABLE,dbo.Customer_Logins
+Database/CustomerPortal/001_Accounts.sql,9,CREATE,TABLE,dbo.Customer_Portal_Activity
+Database/CustomerPortal/001_Accounts.sql,12,ALTER,TABLE,dbo.Customer_Portal_Activity
+Database/CustomerPortal/001_Accounts.sql,14,ALTER,TABLE,dbo.Customer_Portal_Activity
+Database/CustomerPortal/001_Accounts.sql,16,CREATE OR ALTER,PROCEDURE,dbo.Customer_AdminCheck
+Database/CustomerPortal/001_Accounts.sql,22,CREATE OR ALTER,PROCEDURE,dbo.Customer_SaveLogin
+Database/CustomerPortal/001_Accounts.sql,48,CREATE OR ALTER,PROCEDURE,dbo.Customer_Credentials
+Database/CustomerPortal/001_Accounts.sql,55,CREATE OR ALTER,PROCEDURE,dbo.Customer_LoginResult
+Database/CustomerPortal/001_Accounts.sql,71,CREATE OR ALTER,PROCEDURE,dbo.Customer_Session
+Database/CustomerPortal/001_Accounts.sql,78,CREATE OR ALTER,PROCEDURE,dbo.Customer_AdminData
+Database/CustomerPortal/001_Accounts.sql,90,CREATE OR ALTER,TRIGGER,dbo.Customer_RetiredExternalType
+Database/CustomerPortal/002_Services.sql,2,CREATE OR ALTER,PROCEDURE,dbo.Insert_Customer_Feedback_Request
+Database/CustomerPortal/003_Portal.sql,1,CREATE OR ALTER,PROCEDURE,dbo.Customer_FeedbackOptions
+Database/CustomerPortal/003_Portal.sql,13,CREATE OR ALTER,PROCEDURE,dbo.Customer_SubmitFeedback
+Database/CustomerPortal/003_Portal.sql,33,CREATE OR ALTER,PROCEDURE,dbo.Customer_FeedbackDetail
+Database/CustomerPortal/004_MobileApi.sql,4,CREATE,TABLE,dbo.CustomerApi_Sessions
+Database/CustomerPortal/004_MobileApi.sql,6,CREATE,TABLE,dbo.CustomerApi_LoginRate
+Database/CustomerPortal/004_MobileApi.sql,9,CREATE OR ALTER,PROCEDURE,dbo.CustomerApi_CheckLoginRate
+Database/CustomerPortal/004_MobileApi.sql,21,CREATE OR ALTER,PROCEDURE,dbo.CustomerApi_CreateSession
+Database/CustomerPortal/004_MobileApi.sql,30,CREATE OR ALTER,PROCEDURE,dbo.CustomerApi_Authenticate
+Database/CustomerPortal/004_MobileApi.sql,39,CREATE OR ALTER,PROCEDURE,dbo.CustomerApi_Logout
+Database/CustomerPortal/006_Dashboard.sql,1,ALTER,TABLE,dbo.CRM_Accounts
+Database/CustomerPortal/006_Dashboard.sql,3,ALTER,TABLE,dbo.CRM_Contacts
+Database/CustomerPortal/006_Dashboard.sql,6,CREATE OR ALTER,PROCEDURE,dbo.Customer_Dashboard
+Database/CustomerPortal/007_SelfService.sql,2,ALTER,TABLE,dbo.CRM_Contacts
+Database/CustomerPortal/007_SelfService.sql,3,ALTER,TABLE,dbo.Customer_Portal_Activity
+Database/CustomerPortal/007_SelfService.sql,4,ALTER,TABLE,dbo.Customer_Portal_Activity
+Database/CustomerPortal/007_SelfService.sql,6,CREATE OR ALTER,PROCEDURE,dbo.Customer_WriteCheck
+Database/CustomerPortal/007_SelfService.sql,18,CREATE OR ALTER,PROCEDURE,dbo.Customer_SaveProfile
+Database/CustomerPortal/007_SelfService.sql,53,CREATE OR ALTER,PROCEDURE,dbo.Customer_SaveContact
+Database/CustomerPortal/007_SelfService.sql,88,CREATE OR ALTER,PROCEDURE,dbo.Customer_DeleteContact
+Database/CustomerPortal/007_SelfService.sql,102,CREATE OR ALTER,PROCEDURE,dbo.Customer_LogActivity
+Database/CustomerPortal/007_SelfService.sql,111,CREATE OR ALTER,PROCEDURE,dbo.Customer_LogLoginFailure
+Database/CustomerPortal/007_SelfService.sql,118,CREATE OR ALTER,VIEW,dbo.CRM_v_Activity
+Database/CustomerPortal/007_SelfService.sql,130,CREATE OR ALTER,PROCEDURE,dbo.CRM_Select_Logs
+Database/CustomerPortal/007_SelfService.sql,137,CREATE OR ALTER,PROCEDURE,dbo.Customer_AdminData
+Database/CustomerPortal/007_SelfService.sql,146,CREATE OR ALTER,PROCEDURE,dbo.CustomerApi_Logout
+Database/CustomerPortal/007_SelfService.sql,155,CREATE OR ALTER,PROCEDURE,dbo.Customer_SaveLogin
+Database/CustomerPortal/008_ContactJobTitles.sql,2,CREATE OR ALTER,PROCEDURE,dbo.Customer_Dashboard
+Database/CustomerPortal/008_ContactJobTitles.sql,22,CREATE OR ALTER,PROCEDURE,dbo.Customer_SaveContact
+Database/CustomerPortal/008_ContactJobTitles.sql,57,CREATE OR ALTER,PROCEDURE,dbo.Customer_DeleteContact
+Database/CustomerPortal/009_FileLogos.sql,2,CREATE OR ALTER,PROCEDURE,dbo.Customer_Dashboard
+Database/CustomerPortal/009_FileLogos.sql,22,CREATE OR ALTER,PROCEDURE,dbo.Customer_SaveProfile
+Database/CustomerPortal/010_BrandNews.sql,2,CREATE OR ALTER,PROCEDURE,dbo.Customer_News
+Database/CustomerPortal/012_FeedbackWorkspace.sql,5,CREATE OR ALTER,PROCEDURE,dbo.Customer_FeedbackOptions
+Database/CustomerPortal/012_FeedbackWorkspace.sql,17,CREATE OR ALTER,PROCEDURE,dbo.Customer_SubmitFeedback
+Database/CustomerPortal/012_FeedbackWorkspace.sql,41,CREATE OR ALTER,PROCEDURE,dbo.Customer_FeedbackDetail
+Database/Email_Notification/001_BrandGmail.sql,3,CREATE,TABLE,dbo.EmailNotificationSettings
+Database/Email_Notification/001_BrandGmail.sql,6,CREATE OR ALTER,PROCEDURE,dbo.EmailNotification_Admin
+Database/Email_Notification/001_BrandGmail.sql,12,CREATE OR ALTER,PROCEDURE,dbo.EmailNotification_AdminSecret
+Database/Email_Notification/001_BrandGmail.sql,18,CREATE OR ALTER,PROCEDURE,dbo.EmailNotification_Save
+Database/Email_Notification/001_BrandGmail.sql,33,CREATE OR ALTER,PROCEDURE,dbo.EmailNotification_Credentials
+Database/Employee_Feedback/001_Schema.sql,10,CREATE,TABLE,dbo.Employee_Feedback_Topics
+Database/Employee_Feedback/001_Schema.sql,29,CREATE,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/001_Schema.sql,55,CREATE,TABLE,dbo.Employee_Feedback_Employee_Data
+Database/Employee_Feedback/001_Schema.sql,79,CREATE,TABLE,dbo.Employee_Feedback_Stages
+Database/Employee_Feedback/001_Schema.sql,97,CREATE,TABLE,dbo.Employee_Feedback_Recipients
+Database/Employee_Feedback/001_Schema.sql,107,CREATE,TABLE,dbo.Employee_Feedback_Actions
+Database/Employee_Feedback/001_Schema.sql,127,CREATE,TABLE,dbo.Employee_Feedback_Attachments
+Database/Employee_Feedback/001_Schema.sql,144,CREATE,TABLE,dbo.Employee_Feedback_Notifications
+Database/Employee_Feedback/002_Simplify.sql,16,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/002_Simplify.sql,20,CREATE,TABLE,dbo.Employee_Feedback_Workflow
+Database/Employee_Feedback/002_Simplify.sql,37,ALTER,TABLE,dbo.Employee_Feedback_Attachments
+Database/Employee_Feedback/002_Simplify.sql,40,ALTER,TABLE,dbo.Employee_Feedback_Attachments
+Database/Employee_Feedback/002_Simplify.sql,46,ALTER,TABLE,dbo.Employee_Feedback_Notifications
+Database/Employee_Feedback/002_Simplify.sql,47,ALTER,TABLE,dbo.Employee_Feedback_Notifications
+Database/Employee_Feedback/002_Simplify.sql,50,DROP,TABLE,dbo.Employee_Feedback_Actions
+Database/Employee_Feedback/002_Simplify.sql,51,DROP,TABLE,dbo.Employee_Feedback_Recipients
+Database/Employee_Feedback/002_Simplify.sql,52,DROP,TABLE,dbo.Employee_Feedback_Stages
+Database/Employee_Feedback/002_Simplify.sql,53,DROP,TABLE,dbo.Employee_Feedback_Employee_Data
+Database/Employee_Feedback/004_Procedures.sql,1,CREATE OR ALTER,FUNCTION,dbo.Employee_Feedback_Access
+Database/Employee_Feedback/004_Procedures.sql,8,CREATE OR ALTER,FUNCTION,dbo.Employee_Feedback_Targets
+Database/Employee_Feedback/004_Procedures.sql,20,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Topics
+Database/Employee_Feedback/004_Procedures.sql,35,CREATE OR ALTER,PROCEDURE,dbo.Save_Employee_Feedback_Topic
+Database/Employee_Feedback/004_Procedures.sql,57,CREATE OR ALTER,PROCEDURE,dbo.Delete_Employee_Feedback_Topic
+Database/Employee_Feedback/004_Procedures.sql,65,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Recipients
+Database/Employee_Feedback/004_Procedures.sql,73,CREATE OR ALTER,PROCEDURE,dbo.Insert_Employee_Feedback_Request
+Database/Employee_Feedback/004_Procedures.sql,101,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Requests
+Database/Employee_Feedback/004_Procedures.sql,124,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Request
+Database/Employee_Feedback/004_Procedures.sql,147,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Workflow
+Database/Employee_Feedback/004_Procedures.sql,159,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Attachments
+Database/Employee_Feedback/004_Procedures.sql,167,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Download
+Database/Employee_Feedback/004_Procedures.sql,174,CREATE OR ALTER,PROCEDURE,dbo.Update_Employee_Feedback_Read
+Database/Employee_Feedback/004_Procedures.sql,191,CREATE OR ALTER,PROCEDURE,dbo.Update_Employee_Feedback_Action
+Database/Employee_Feedback/004_Procedures.sql,228,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_UnreadCount
+Database/Employee_Feedback/004_Procedures.sql,237,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Notifications
+Database/Employee_Feedback/005_PermissionDefaults.sql,12,CREATE,TABLE,dbo.Employee_Feedback_Permissions
+Database/Employee_Feedback/005_PermissionDefaults.sql,27,CREATE,TABLE,dbo.Employee_Feedback_AllowedRecipients
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,2,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,3,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,5,CREATE,TABLE,dbo.Employee_Feedback_Views
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,9,CREATE OR ALTER,FUNCTION,dbo.Employee_Feedback_Access
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,16,CREATE OR ALTER,FUNCTION,dbo.Employee_Feedback_RoutedTargets
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,28,CREATE OR ALTER,FUNCTION,dbo.Employee_Feedback_Targets
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,40,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Topics
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,55,CREATE OR ALTER,PROCEDURE,dbo.Save_Employee_Feedback_Topic
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,77,CREATE OR ALTER,PROCEDURE,dbo.Delete_Employee_Feedback_Topic
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,85,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Recipients
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,93,CREATE OR ALTER,PROCEDURE,dbo.Insert_Employee_Feedback_Request
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,123,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Requests
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,147,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Request
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,170,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Workflow
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,182,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Attachments
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,190,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Download
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,197,CREATE OR ALTER,PROCEDURE,dbo.Update_Employee_Feedback_Read
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,215,CREATE OR ALTER,PROCEDURE,dbo.Update_Employee_Feedback_Action
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,253,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_UnreadCount
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,262,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Notifications
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,273,ALTER,TABLE,dbo.Employee_Feedback_Permissions
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,275,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Permissions
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,285,CREATE OR ALTER,PROCEDURE,dbo.Save_Employee_Feedback_Permissions
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,307,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_TargetTypes
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,314,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_TransferTargets
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,323,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Logs
+Database/Employee_Feedback/006_ConfigurableWorkflow.sql,338,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Statistics
+Database/Employee_Feedback/007_TypesAndApplicant.sql,4,CREATE,TABLE,dbo.Employee_Feedback_Types
+Database/Employee_Feedback/007_TypesAndApplicant.sql,11,ALTER,TABLE,dbo.Employee_Feedback_Topics
+Database/Employee_Feedback/007_TypesAndApplicant.sql,12,ALTER,TABLE,dbo.Employee_Feedback_Topics
+Database/Employee_Feedback/007_TypesAndApplicant.sql,13,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,14,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,15,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,16,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,17,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,18,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,19,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,20,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,21,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,22,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,23,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,24,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,25,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,26,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,27,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,28,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,29,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,30,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,31,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,32,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,33,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,35,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,48,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Topics
+Database/Employee_Feedback/007_TypesAndApplicant.sql,63,CREATE OR ALTER,PROCEDURE,dbo.Save_Employee_Feedback_Topic
+Database/Employee_Feedback/007_TypesAndApplicant.sql,86,CREATE OR ALTER,PROCEDURE,dbo.Insert_Employee_Feedback_Request
+Database/Employee_Feedback/007_TypesAndApplicant.sql,126,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Requests
+Database/Employee_Feedback/007_TypesAndApplicant.sql,151,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Request
+Database/Employee_Feedback/007_TypesAndApplicant.sql,174,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Statistics
+Database/Employee_Feedback/007_TypesAndApplicant.sql,193,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Types
+Database/Employee_Feedback/007_TypesAndApplicant.sql,201,CREATE OR ALTER,PROCEDURE,dbo.Save_Employee_Feedback_Type
+Database/Employee_Feedback/007_TypesAndApplicant.sql,221,CREATE OR ALTER,PROCEDURE,dbo.Delete_Employee_Feedback_Type
+Database/Employee_Feedback/007_TypesAndApplicant.sql,235,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Applicant
+Database/Employee_Feedback/007_TypesAndApplicant.sql,245,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_ApplicantSummary
+Database/Employee_Feedback/007_TypesAndApplicant.sql,253,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Contact
+Database/Employee_Feedback/007_TypesAndApplicant.sql,268,CREATE OR ALTER,FUNCTION,dbo.Employee_Feedback_RequestTargets
+Database/Employee_Feedback/007_TypesAndApplicant.sql,279,CREATE OR ALTER,PROCEDURE,dbo.Update_Employee_Feedback_Action
+Database/Employee_Feedback/007_TypesAndApplicant.sql,317,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_TransferTargets
+Database/Employee_Feedback/008_DashboardDailyActivity.sql,2,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Statistics
+Database/Employee_Feedback/009_CustomerSupport.sql,4,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/009_CustomerSupport.sql,5,ALTER,TABLE,dbo.Employee_Feedback_Workflow
+Database/Employee_Feedback/009_CustomerSupport.sql,6,ALTER,TABLE,dbo.Employee_Feedback_Workflow
+Database/Employee_Feedback/009_CustomerSupport.sql,8,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/009_CustomerSupport.sql,14,ALTER,TABLE,dbo.Employee_Feedback_Workflow
+Database/Employee_Feedback/009_CustomerSupport.sql,19,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Requests
+Database/Employee_Feedback/009_CustomerSupport.sql,44,CREATE OR ALTER,PROCEDURE,dbo.Select_Customer_Feedback_Options
+Database/Employee_Feedback/009_CustomerSupport.sql,59,CREATE OR ALTER,PROCEDURE,dbo.Insert_Customer_Feedback_Request
+Database/Employee_Feedback/009_CustomerSupport.sql,98,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Request
+Database/Employee_Feedback/009_CustomerSupport.sql,121,CREATE OR ALTER,FUNCTION,dbo.Employee_Feedback_RequestTargets
+Database/Employee_Feedback/009_CustomerSupport.sql,132,CREATE OR ALTER,PROCEDURE,dbo.Update_Employee_Feedback_Action
+Database/Employee_Feedback/009_CustomerSupport.sql,170,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Workflow
+Database/Employee_Feedback/009_CustomerSupport.sql,182,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Logs
+Database/Employee_Feedback/010_WorkspaceNotifications.sql,2,ALTER,TABLE,dbo.Employee_Feedback_Notifications
+Database/Employee_Feedback/010_WorkspaceNotifications.sql,7,CREATE,TABLE,dbo.Customer_Feedback_Notifications
+Database/Employee_Feedback/010_WorkspaceNotifications.sql,9,CREATE OR ALTER,PROCEDURE,dbo.Feedback_PublishNotifications
+Database/Employee_Feedback/010_WorkspaceNotifications.sql,33,CREATE OR ALTER,PROCEDURE,dbo.Feedback_WorkspaceNotifications
+Database/Employee_Feedback/010_WorkspaceNotifications.sql,44,CREATE OR ALTER,PROCEDURE,dbo.Customer_FeedbackNotifications
+Database/Employee_Feedback/010_WorkspaceNotifications.sql,56,CREATE OR ALTER,PROCEDURE,dbo.Customer_Feedback_NoticeRead
+Database/Employee_Feedback/010_WorkspaceNotifications.sql,66,CREATE OR ALTER,PROCEDURE,dbo.Insert_Employee_Feedback_Request
+Database/Employee_Feedback/010_WorkspaceNotifications.sql,106,CREATE OR ALTER,PROCEDURE,dbo.Insert_Customer_Feedback_Request
+Database/Employee_Feedback/010_WorkspaceNotifications.sql,145,CREATE OR ALTER,PROCEDURE,dbo.Update_Employee_Feedback_Action
+Database/Employee_Feedback/010_WorkspaceNotifications.sql,183,CREATE OR ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Logs
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,7,CREATE,TABLE,dbo.Employee_Feedback_TypeBrands
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,21,ALTER,TABLE,dbo.Employee_Feedback_Workflow
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,23,ALTER,TABLE,dbo.Employee_Feedback_Attachments
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,26,ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Types
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,43,ALTER,PROCEDURE,dbo.Save_Employee_Feedback_Type
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,76,ALTER,PROCEDURE,dbo.Save_Employee_Feedback_Topic
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,102,ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Topics
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,118,ALTER,FUNCTION,dbo.Employee_Feedback_Access
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,126,ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Requests
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,152,ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Request
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,176,ALTER,PROCEDURE,dbo.Feedback_PublishNotifications
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,199,ALTER,PROCEDURE,dbo.Insert_Employee_Feedback_Request
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,244,ALTER,PROCEDURE,dbo.Insert_Customer_Feedback_Request
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,286,ALTER,PROCEDURE,dbo.Update_Employee_Feedback_Action
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,330,ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Workflow
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,344,ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Attachments
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,353,ALTER,PROCEDURE,dbo.Select_Employee_Feedback_Download
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,361,ALTER,PROCEDURE,dbo.Customer_FeedbackOptions
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,379,ALTER,PROCEDURE,dbo.Customer_FeedbackDetail
+Database/Employee_Feedback/011_BrandTypesAndPrivateReplies.sql,398,ALTER,PROCEDURE,dbo.Select_Customer_Feedback_Options
+Database/Employee_Feedback/012_OptionalCustomerBranch.sql,5,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/012_OptionalCustomerBranch.sql,6,ALTER,TABLE,dbo.Employee_Feedback_Requests
+Database/Employee_Feedback/012_OptionalCustomerBranch.sql,12,ALTER,PROCEDURE,dbo.Insert_Customer_Feedback_Request
+Database/Employee_Feedback/012_OptionalCustomerBranch.sql,55,ALTER,PROCEDURE,dbo.Customer_SubmitFeedback
+Database/HR_Requests/001_Requests.sql,4,ALTER,TABLE,dbo.HR_Vacations_Types
+Database/HR_Requests/001_Requests.sql,6,ALTER,TABLE,dbo.HR_Leaves_Types
+Database/HR_Requests/001_Requests.sql,9,CREATE,TABLE,dbo.HR_Requests
+Database/HR_Requests/001_Requests.sql,22,CREATE,TABLE,dbo.HR_Request_Steps
+Database/HR_Requests/001_Requests.sql,23,CREATE,TABLE,dbo.HR_Request_Recipients
+Database/HR_Requests/001_Requests.sql,24,CREATE,TABLE,dbo.HR_Request_Actions
+Database/HR_Requests/001_Requests.sql,25,CREATE,TABLE,dbo.HR_Request_Files
+Database/HR_Requests/001_Requests.sql,26,CREATE,TABLE,dbo.HR_Request_Notices
+Database/HR_Requests/002_TypePolicies.sql,4,CREATE,TABLE,dbo.HR_BrandHolidays
+Database/HR_Requests/002_TypePolicies.sql,8,ALTER,TABLE,dbo.HR_Vacations_Types
+Database/HR_Requests/002_TypePolicies.sql,24,ALTER,TABLE,dbo.HR_Leaves_Types
+Database/HR_Requests/003_Routing.sql,5,CREATE,TABLE,dbo.HR_Request_Routing
+Database/HR_Types/001_Create_HR_Types.sql,10,CREATE,TABLE,dbo.vacations
+Database/HR_Types/001_Create_HR_Types.sql,29,CREATE,PROCEDURE,dbo.Insert_vacations
+Database/HR_Types/001_Create_HR_Types.sql,45,CREATE,PROCEDURE,dbo.Select_vacations_All
+Database/HR_Types/001_Create_HR_Types.sql,55,CREATE,PROCEDURE,dbo.Select_vacations_ByID
+Database/HR_Types/001_Create_HR_Types.sql,65,CREATE,PROCEDURE,dbo.Select_vacations_Filter
+Database/HR_Types/001_Create_HR_Types.sql,81,CREATE,PROCEDURE,dbo.Select_vacations_ForDDL
+Database/HR_Types/001_Create_HR_Types.sql,91,CREATE,PROCEDURE,dbo.Update_vacations_ByID
+Database/HR_Types/001_Create_HR_Types.sql,111,CREATE,PROCEDURE,dbo.Update_vacations_IsActive_ByID
+Database/HR_Types/001_Create_HR_Types.sql,125,CREATE,PROCEDURE,dbo.Update_vacations_IsDeleted_ByID
+Database/HR_Types/001_Create_HR_Types.sql,138,CREATE,TABLE,dbo.HR_Departure_Types
+Database/HR_Types/001_Create_HR_Types.sql,157,CREATE,PROCEDURE,dbo.Insert_HR_Departure_Types
+Database/HR_Types/001_Create_HR_Types.sql,173,CREATE,PROCEDURE,dbo.Select_HR_Departure_Types_All
+Database/HR_Types/001_Create_HR_Types.sql,183,CREATE,PROCEDURE,dbo.Select_HR_Departure_Types_ByID
+Database/HR_Types/001_Create_HR_Types.sql,193,CREATE,PROCEDURE,dbo.Select_HR_Departure_Types_Filter
+Database/HR_Types/001_Create_HR_Types.sql,209,CREATE,PROCEDURE,dbo.Select_HR_Departure_Types_ForDDL
+Database/HR_Types/001_Create_HR_Types.sql,219,CREATE,PROCEDURE,dbo.Update_HR_Departure_Types_ByID
+Database/HR_Types/001_Create_HR_Types.sql,239,CREATE,PROCEDURE,dbo.Update_HR_Departure_Types_IsActive_ByID
+Database/HR_Types/001_Create_HR_Types.sql,253,CREATE,PROCEDURE,dbo.Update_HR_Departure_Types_IsDeleted_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,12,DROP,PROCEDURE,dbo.Insert_vacations
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,14,DROP,PROCEDURE,dbo.Select_vacations_All
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,16,DROP,PROCEDURE,dbo.Select_vacations_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,18,DROP,PROCEDURE,dbo.Select_vacations_Filter
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,20,DROP,PROCEDURE,dbo.Select_vacations_ForDDL
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,22,DROP,PROCEDURE,dbo.Update_vacations_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,24,DROP,PROCEDURE,dbo.Update_vacations_IsActive_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,26,DROP,PROCEDURE,dbo.Update_vacations_IsDeleted_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,28,DROP,PROCEDURE,dbo.Insert_HR_Departure_Types
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,30,DROP,PROCEDURE,dbo.Select_HR_Departure_Types_All
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,32,DROP,PROCEDURE,dbo.Select_HR_Departure_Types_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,34,DROP,PROCEDURE,dbo.Select_HR_Departure_Types_Filter
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,36,DROP,PROCEDURE,dbo.Select_HR_Departure_Types_ForDDL
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,38,DROP,PROCEDURE,dbo.Update_HR_Departure_Types_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,40,DROP,PROCEDURE,dbo.Update_HR_Departure_Types_IsActive_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,42,DROP,PROCEDURE,dbo.Update_HR_Departure_Types_IsDeleted_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,61,CREATE,PROCEDURE,dbo.Insert_HR_Vacations_Types
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,75,CREATE,PROCEDURE,dbo.Select_HR_Vacations_Types_All
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,83,CREATE,PROCEDURE,dbo.Select_HR_Vacations_Types_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,91,CREATE,PROCEDURE,dbo.Select_HR_Vacations_Types_Filter
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,105,CREATE,PROCEDURE,dbo.Select_HR_Vacations_Types_ForDDL
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,113,CREATE,PROCEDURE,dbo.Update_HR_Vacations_Types_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,131,CREATE,PROCEDURE,dbo.Update_HR_Vacations_Types_IsActive_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,143,CREATE,PROCEDURE,dbo.Update_HR_Vacations_Types_IsDeleted_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,154,CREATE,PROCEDURE,dbo.Insert_HR_Leaves_Types
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,168,CREATE,PROCEDURE,dbo.Select_HR_Leaves_Types_All
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,176,CREATE,PROCEDURE,dbo.Select_HR_Leaves_Types_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,184,CREATE,PROCEDURE,dbo.Select_HR_Leaves_Types_Filter
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,198,CREATE,PROCEDURE,dbo.Select_HR_Leaves_Types_ForDDL
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,206,CREATE,PROCEDURE,dbo.Update_HR_Leaves_Types_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,224,CREATE,PROCEDURE,dbo.Update_HR_Leaves_Types_IsActive_ByID
+Database/HR_Types/003_Rename_Tables_Recreate_Procedures.sql,236,CREATE,PROCEDURE,dbo.Update_HR_Leaves_Types_IsDeleted_ByID
+Database/HR_Types/004_Order_Optional_Max.sql,5,ALTER,TABLE,dbo.HR_Vacations_Types
+Database/HR_Types/004_Order_Optional_Max.sql,10,ALTER,TABLE,dbo.HR_Leaves_Types
+Database/HR_Types/004_Order_Optional_Max.sql,13,ALTER,TABLE,dbo.HR_Vacations_Types
+Database/HR_Types/004_Order_Optional_Max.sql,14,ALTER,TABLE,dbo.HR_Leaves_Types
+Database/HR_Types/004_Order_Optional_Max.sql,15,ALTER,TABLE,dbo.HR_Vacations_Types
+Database/HR_Types/004_Order_Optional_Max.sql,16,ALTER,TABLE,dbo.HR_Leaves_Types
+Database/HR_Types/004_Order_Optional_Max.sql,18,CREATE OR ALTER,PROCEDURE,dbo.Insert_HR_Vacations_Types
+Database/HR_Types/004_Order_Optional_Max.sql,34,CREATE OR ALTER,PROCEDURE,dbo.Select_HR_Vacations_Types_All
+Database/HR_Types/004_Order_Optional_Max.sql,43,CREATE OR ALTER,PROCEDURE,dbo.Select_HR_Vacations_Types_ByID
+Database/HR_Types/004_Order_Optional_Max.sql,52,CREATE OR ALTER,PROCEDURE,dbo.Select_HR_Vacations_Types_Filter
+Database/HR_Types/004_Order_Optional_Max.sql,67,CREATE OR ALTER,PROCEDURE,dbo.Select_HR_Vacations_Types_ForDDL
+Database/HR_Types/004_Order_Optional_Max.sql,76,CREATE OR ALTER,PROCEDURE,dbo.Update_HR_Vacations_Types_ByID
+Database/HR_Types/004_Order_Optional_Max.sql,96,CREATE OR ALTER,PROCEDURE,dbo.Update_HR_Vacations_Types_IsActive_ByID
+Database/HR_Types/004_Order_Optional_Max.sql,109,CREATE OR ALTER,PROCEDURE,dbo.Update_HR_Vacations_Types_IsDeleted_ByID
+Database/HR_Types/004_Order_Optional_Max.sql,121,CREATE OR ALTER,PROCEDURE,dbo.Insert_HR_Leaves_Types
+Database/HR_Types/004_Order_Optional_Max.sql,137,CREATE OR ALTER,PROCEDURE,dbo.Select_HR_Leaves_Types_All
+Database/HR_Types/004_Order_Optional_Max.sql,146,CREATE OR ALTER,PROCEDURE,dbo.Select_HR_Leaves_Types_ByID
+Database/HR_Types/004_Order_Optional_Max.sql,155,CREATE OR ALTER,PROCEDURE,dbo.Select_HR_Leaves_Types_Filter
+Database/HR_Types/004_Order_Optional_Max.sql,170,CREATE OR ALTER,PROCEDURE,dbo.Select_HR_Leaves_Types_ForDDL
+Database/HR_Types/004_Order_Optional_Max.sql,179,CREATE OR ALTER,PROCEDURE,dbo.Update_HR_Leaves_Types_ByID
+Database/HR_Types/004_Order_Optional_Max.sql,199,CREATE OR ALTER,PROCEDURE,dbo.Update_HR_Leaves_Types_IsActive_ByID
+Database/HR_Types/004_Order_Optional_Max.sql,212,CREATE OR ALTER,PROCEDURE,dbo.Update_HR_Leaves_Types_IsDeleted_ByID
+Database/HR_Workflows/001_Workflows.sql,4,ALTER,TABLE,dbo.UsersMembers
+Database/HR_Workflows/001_Workflows.sql,7,CREATE,TABLE,dbo.HR_Workflows
+Database/HR_Workflows/001_Workflows.sql,15,CREATE,TABLE,dbo.HR_Workflow_Branches
+Database/HR_Workflows/001_Workflows.sql,16,CREATE,TABLE,dbo.HR_Workflow_Types
+Database/HR_Workflows/001_Workflows.sql,21,CREATE,TABLE,dbo.HR_Workflow_Audit
+Database/HR_Workflows/001_Workflows.sql,22,CREATE,TABLE,dbo.HR_EmployeeFlag_Audit
+Database/Information_Pages/001_Schema.sql,3,CREATE,TABLE,dbo.Information_Pages
+Database/Information_Pages/001_Schema.sql,25,CREATE,TABLE,dbo.Information_Page_Versions
+Database/Information_Pages/001_Schema.sql,40,CREATE,TABLE,dbo.Information_Page_Logs
+Database/Information_Pages/002_Procedures.sql,1,CREATE OR ALTER,PROCEDURE,dbo.Select_Information_Pages
+Database/Information_Pages/002_Procedures.sql,28,CREATE OR ALTER,PROCEDURE,dbo.Save_Information_Page
+Database/Information_Pages/002_Procedures.sql,94,CREATE OR ALTER,PROCEDURE,dbo.Delete_Information_Page
+Database/Information_Pages/002_Procedures.sql,120,CREATE OR ALTER,PROCEDURE,dbo.Select_Information_Page
+Database/Information_Pages/002_Procedures.sql,153,CREATE OR ALTER,PROCEDURE,dbo.Select_Information_Page_History
+Database/Information_Pages/002_Procedures.sql,166,CREATE OR ALTER,PROCEDURE,dbo.Select_Information_Page_Logs
+Database/Information_Pages/003_Access_Restore_Schema.sql,2,ALTER,TABLE,dbo.Information_Pages
+Database/Information_Pages/003_Access_Restore_Schema.sql,6,CREATE,TABLE,dbo.Information_Page_Roles
+Database/Information_Pages/003_Access_Restore_Schema.sql,13,ALTER,TABLE,dbo.Information_Page_Versions
+Database/Information_Pages/003_Access_Restore_Schema.sql,15,ALTER,TABLE,dbo.Information_Page_Logs
+Database/Information_Pages/003_Access_Restore_Schema.sql,25,ALTER,TABLE,dbo.Information_Page_Logs
+Database/Information_Pages/003_Access_Restore_Schema.sql,30,ALTER,TABLE,dbo.Information_Page_Logs
+Database/Information_Pages/004_Access_Restore_Procedures.sql,1,CREATE OR ALTER,PROCEDURE,dbo.Select_Information_Page_Roles
+Database/Information_Pages/004_Access_Restore_Procedures.sql,14,CREATE OR ALTER,PROCEDURE,dbo.Save_Information_Page_Access
+Database/Information_Pages/004_Access_Restore_Procedures.sql,83,CREATE OR ALTER,PROCEDURE,dbo.Restore_Information_Page
+Database/Information_Pages/005_Brand_Access_Schema.sql,13,CREATE,TABLE,dbo.Information_Page_Brands
+Database/Information_Pages/006_Brand_Access_Procedures.sql,1,CREATE OR ALTER,FUNCTION,dbo.Information_Pages_ForBrand
+Database/Information_Pages/006_Brand_Access_Procedures.sql,8,CREATE OR ALTER,PROCEDURE,dbo.Select_Information_Page_Brands
+Database/Information_Pages/007_Audience_Schema.sql,3,ALTER,TABLE,dbo.Information_Pages
+Database/Information_Pages/007_Audience_Schema.sql,6,ALTER,TABLE,dbo.Information_Pages
+Database/Information_Pages/007_Audience_Schema.sql,8,CREATE,TABLE,dbo.Information_Page_Customers
+Database/Information_Pages/007_Audience_Schema.sql,10,ALTER,TABLE,dbo.Information_Page_Logs
+Database/Information_Pages/007_Audience_Schema.sql,13,CREATE OR ALTER,FUNCTION,dbo.Information_Pages_ForBrand
+Database/Information_Pages/008_Audience_Procedures.sql,1,CREATE OR ALTER,PROCEDURE,dbo.Select_Information_Page_Customers
+Database/Information_Pages/008_Audience_Procedures.sql,13,CREATE OR ALTER,PROCEDURE,dbo.Save_Information_Page_Access
+Database/Information_Pages/008_Audience_Procedures.sql,77,CREATE OR ALTER,PROCEDURE,dbo.Customer_InformationPages
+Database/Information_Pages/008_Audience_Procedures.sql,103,CREATE OR ALTER,PROCEDURE,dbo.Save_Information_Page
+Database/Information_Pages/008_Audience_Procedures.sql,172,CREATE OR ALTER,PROCEDURE,dbo.Select_Information_Page
+Database/Information_Pages/008_Audience_Procedures.sql,206,CREATE OR ALTER,PROCEDURE,dbo.Select_Information_Pages
+Database/Information_Pages/009_Unlimited_Details.sql,2,ALTER,PROCEDURE,dbo.Save_Information_Page
+Database/Mobile_API/001_Sessions.sql,4,CREATE,TABLE,dbo.MobileApi_Sessions
+Database/Mobile_API/002_Procedures.sql,1,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_Login
+Database/Mobile_API/002_Procedures.sql,35,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_Authenticate
+Database/Mobile_API/002_Procedures.sql,53,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_Logout
+Database/Mobile_API/002_Procedures.sql,60,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_News
+Database/Mobile_API/002_Procedures.sql,69,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_InfoPages
+Database/Mobile_API/003_Feedback.sql,7,CREATE,TABLE,dbo.MobileApi_FeedbackEvents
+Database/Mobile_API/003_Feedback.sql,22,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_FeedbackActor
+Database/Mobile_API/003_Feedback.sql,30,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_FeedbackRequests
+Database/Mobile_API/004_CustomerFeedback.sql,5,CREATE,TABLE,dbo.Customer_Feedback_Submissions
+Database/Mobile_API/004_CustomerFeedback.sql,16,CREATE,TABLE,dbo.Customer_Feedback_RateLimits
+Database/Mobile_API/004_CustomerFeedback.sql,21,CREATE OR ALTER,PROCEDURE,dbo.Customer_Feedback_CheckRate
+Database/Mobile_API/005_DeviceSessions.sql,4,ALTER,TABLE,dbo.MobileApi_Sessions
+Database/Mobile_API/005_DeviceSessions.sql,5,ALTER,TABLE,dbo.MobileApi_Sessions
+Database/Mobile_API/005_DeviceSessions.sql,6,ALTER,TABLE,dbo.MobileApi_Sessions
+Database/Mobile_API/005_DeviceSessions.sql,7,ALTER,TABLE,dbo.MobileApi_Sessions
+Database/Mobile_API/005_DeviceSessions.sql,8,ALTER,TABLE,dbo.MobileApi_Sessions
+Database/Mobile_API/005_DeviceSessions.sql,9,ALTER,TABLE,dbo.MobileApi_Sessions
+Database/Mobile_API/005_DeviceSessions.sql,10,ALTER,TABLE,dbo.MobileApi_Sessions
+Database/Mobile_API/005_DeviceSessions.sql,11,ALTER,TABLE,dbo.MobileApi_Sessions
+Database/Mobile_API/005_DeviceSessions.sql,12,ALTER,TABLE,dbo.MobileApi_Sessions
+Database/Mobile_API/005_DeviceSessions.sql,14,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_Login
+Database/Mobile_API/006_DeviceAccess.sql,5,CREATE,TABLE,dbo.MobileApi_DevicePolicy
+Database/Mobile_API/006_DeviceAccess.sql,6,CREATE,TABLE,dbo.MobileApi_Devices
+Database/Mobile_API/006_DeviceAccess.sql,13,CREATE,TABLE,dbo.MobileApi_DeviceRequests
+Database/Mobile_API/006_DeviceAccess.sql,19,CREATE,TABLE,dbo.MobileApi_DeviceHistory
+Database/Mobile_API/006_DeviceAccess.sql,26,ALTER,TABLE,dbo.MobileApi_Sessions
+Database/Mobile_API/006_DeviceAccess.sql,46,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_DeviceAccess
+Database/Mobile_API/006_DeviceAccess.sql,89,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_ManageDevices
+Database/Mobile_API/006_DeviceAccess.sql,130,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_DeviceAdminView
+Database/Mobile_API/006_DeviceAccess.sql,147,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_Login
+Database/Mobile_API/006_DeviceAccess.sql,212,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_Authenticate
+Database/Mobile_API/008_BIOLogin.sql,5,CREATE,TABLE,dbo.MobileApi_BIOCredentials
+Database/Mobile_API/008_BIOLogin.sql,14,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_Login
+Database/Mobile_API/008_BIOLogin.sql,87,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_LoginViaBIO
+Database/Mobile_API/Rollback-BrandApiCredentials.sql,2,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_DeviceAccess
+Database/Mobile_API/Rollback-BrandApiCredentials.sql,45,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_Login
+Database/Mobile_API/Rollback-BrandApiCredentials.sql,110,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_Authenticate
+Database/Mobile_API/Rollback-BrandApiCredentials.sql,124,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_News
+Database/News/001_BrandNews.sql,2,ALTER,TABLE,dbo.News
+Database/News/001_BrandNews.sql,5,ALTER,TABLE,dbo.News
+Database/News/001_BrandNews.sql,9,CREATE OR ALTER,PROCEDURE,dbo.News_AdminSave
+Database/News/001_BrandNews.sql,32,CREATE OR ALTER,PROCEDURE,dbo.News_AdminList
+Database/News/001_BrandNews.sql,42,CREATE OR ALTER,PROCEDURE,dbo.MobileApi_News
+Database/News/002_BilingualDetails.sql,2,ALTER,TABLE,dbo.News
+Database/News/002_BilingualDetails.sql,4,CREATE OR ALTER,PROCEDURE,dbo.News_AdminSave
+Database/News/003_ScheduledPublishingAndHistory.sql,6,ALTER,TABLE,dbo.News
+Database/News/003_ScheduledPublishingAndHistory.sql,8,ALTER,TABLE,dbo.News
+Database/News/003_ScheduledPublishingAndHistory.sql,11,ALTER,TABLE,dbo.News
+Database/News/003_ScheduledPublishingAndHistory.sql,15,CREATE,TABLE,dbo.News_Versions
+Database/News/003_ScheduledPublishingAndHistory.sql,24,CREATE,TABLE,dbo.News_Audit
+Database/News/003_ScheduledPublishingAndHistory.sql,39,CREATE,PROCEDURE,dbo.News_RecordChange
+Database/News/003_ScheduledPublishingAndHistory.sql,41,ALTER,PROCEDURE,dbo.News_RecordChange
+Database/News/003_ScheduledPublishingAndHistory.sql,58,CREATE,VIEW,dbo.News_Published
+Database/News/003_ScheduledPublishingAndHistory.sql,60,ALTER,VIEW,dbo.News_Published
+Database/News/003_ScheduledPublishingAndHistory.sql,67,CREATE,PROCEDURE,dbo.Customer_News
+Database/News/003_ScheduledPublishingAndHistory.sql,69,ALTER,PROCEDURE,dbo.Customer_News
+Database/News/003_ScheduledPublishingAndHistory.sql,87,CREATE,PROCEDURE,dbo.EmployeePortal_News
+Database/News/003_ScheduledPublishingAndHistory.sql,89,ALTER,PROCEDURE,dbo.EmployeePortal_News
+Database/News/003_ScheduledPublishingAndHistory.sql,102,CREATE,PROCEDURE,dbo.MobileApi_News
+Database/News/003_ScheduledPublishingAndHistory.sql,104,ALTER,PROCEDURE,dbo.MobileApi_News
+Database/Password_Reset/001_PasswordReset.sql,4,CREATE,TABLE,dbo.PasswordReset_Challenges
+Database/Password_Reset/001_PasswordReset.sql,16,CREATE,TABLE,dbo.PasswordReset_AccountEpoch
+Database/Password_Reset/001_PasswordReset.sql,18,CREATE OR ALTER,PROCEDURE,dbo.PasswordReset_Request
+Database/Password_Reset/001_PasswordReset.sql,43,CREATE OR ALTER,PROCEDURE,dbo.PasswordReset_Delivery
+Database/Password_Reset/001_PasswordReset.sql,48,CREATE OR ALTER,PROCEDURE,dbo.PasswordReset_Verify
+Database/Password_Reset/001_PasswordReset.sql,72,CREATE OR ALTER,PROCEDURE,dbo.PasswordReset_Complete
+Database/PolicyExecution_Retirement/001_Remove.sql,1,CREATE OR ALTER,PROCEDURE,dbo.Select_Brands_All
+Database/PolicyExecution_Retirement/001_Remove.sql,22,CREATE OR ALTER,PROCEDURE,dbo.Select_Brands_ByID
+Database/PolicyExecution_Retirement/001_Remove.sql,46,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_All
+Database/PolicyExecution_Retirement/001_Remove.sql,110,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_Filter
+Database/PolicyExecution_Retirement/001_Remove.sql,151,CREATE OR ALTER,PROCEDURE,dbo.Select_JobTitle_Items_Filter_V2
+Database/PolicyExecution_Retirement/001_Remove.sql,223,CREATE OR ALTER,PROCEDURE,dbo.Update_Branches_ByID
+Database/PolicyExecution_Retirement/001_Remove.sql,246,CREATE OR ALTER,PROCEDURE,dbo.Update_Brands_ByID
+Database/PolicyExecution_Retirement/001_Remove.sql,270,CREATE OR ALTER,PROCEDURE,dbo.Update_Departments_ByID
+Database/PolicyExecution_Retirement/001_Remove.sql,293,CREATE OR ALTER,PROCEDURE,dbo.Insert_Branches
+Database/PolicyExecution_Retirement/001_Remove.sql,332,CREATE OR ALTER,PROCEDURE,dbo.Insert_Brands
+Database/PolicyExecution_Retirement/001_Remove.sql,367,CREATE OR ALTER,PROCEDURE,dbo.Insert_Departments
+Database/PolicyExecution_Retirement/001_Remove.sql,406,CREATE OR ALTER,PROCEDURE,dbo.Update_JobTitle_Items_ByID
+Database/PolicyExecution_Retirement/001_Remove.sql,453,CREATE OR ALTER,PROCEDURE,dbo.Insert_JobTitle_Items
+Database/PolicyExecution_Retirement/001_Remove.sql,512,CREATE OR ALTER,PROCEDURE,dbo.Insert_JobTitles
+Database/PolicyExecution_Retirement/001_Remove.sql,550,CREATE OR ALTER,PROCEDURE,dbo.Update_JobTitles_ByID
+Database/PolicyExecution_Retirement/001_Remove.sql,576,ALTER,TABLE,dbo
+Database/PolicyExecution_Retirement/001_Remove.sql,577,ALTER,TABLE,dbo
+Database/PolicyExecution_Retirement/001_Remove.sql,579,ALTER,TABLE,dbo
+Database/Splash/001_Splash.sql,4,CREATE,TABLE,dbo.SplashScreens
+Database/Splash/001_Splash.sql,14,CREATE,TABLE,dbo.SplashViews
+Database/Splash/001_Splash.sql,31,ALTER,TABLE,dbo.SplashScreens
+Database/Splash/001_Splash.sql,34,ALTER,TABLE,dbo.SplashScreens
+Database/Splash/001_Splash.sql,40,CREATE OR ALTER,PROCEDURE,dbo.SplashSave
+Database/Splash/001_Splash.sql,86,CREATE OR ALTER,PROCEDURE,dbo.SplashClaim
+Database/Splash/001_Splash.sql,123,CREATE OR ALTER,PROCEDURE,dbo.SplashBeforeLogin
+Database/SupportDesk/001_Schema.sql,4,CREATE,TABLE,dbo.SupportTypes
+Database/SupportDesk/001_Schema.sql,9,CREATE,TABLE,dbo.SupportTopics
+Database/SupportDesk/001_Schema.sql,14,CREATE,TABLE,dbo.SupportRequests
+Database/SupportDesk/001_Schema.sql,26,CREATE,TABLE,dbo.SupportEvents
+Database/SupportDesk/001_Schema.sql,32,CREATE,TABLE,dbo.SupportAttachments
+Database/SupportDesk/001_Schema.sql,37,CREATE,TABLE,dbo.SupportNotices
+Database/SupportDesk/001_Schema.sql,44,CREATE,TABLE,dbo.SupportCatalogEvents
+Database/SupportDesk/002_CatalogSoftDelete.sql,5,ALTER,TABLE,dbo.SupportTypes
+Database/SupportDesk/002_CatalogSoftDelete.sql,7,ALTER,TABLE,dbo.SupportTopics
+Database/SupportDesk/002_RetireLegacy.sql,44,DROP,TABLE,dbo
+Database/SystemAdministration/001_AdminEvents.sql,6,CREATE,TABLE,dbo.SystemAdminEvents
+Database/WorkGuide_Retirement/001_Remove.sql,39,ALTER,TABLE,dbo
+Database/WorkGuide_Retirement/001_Remove.sql,43,DROP,TABLE,dbo
+Database/WorkGuide_Retirement/001_Remove.sql,49,ALTER,TABLE,dbo.Customer_Portal_Activity
