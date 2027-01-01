@@ -68,3 +68,19 @@ packages/
 
 # Local diagnostics, browser evidence and temporary test artifacts
 /tmp/
+
+# Local workspaces, generated caches and release staging
+.idea/
+.DS_Store
+__pycache__/
+/.local-development/
+/artifacts/
+/Modern/**/appsettings.Local.json
+/Modern/**/node_modules/
+
+# Local configuration left by the layered ERP checkout
+/src/Portal/Web.config
+/src/ProstoERP.Api/Web.config
+/src/ProstoERP.Infrastructure/app.config
+/src/ProstoERP.Infrastructure/My Project/Settings.Designer.vb
+/src/ProstoERP.Infrastructure/My Project/Settings.settings
