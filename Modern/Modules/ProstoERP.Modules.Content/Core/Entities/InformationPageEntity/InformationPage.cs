@@ -4,7 +4,10 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using ProstoERP.Contracts.Common.Constants;
 using ProstoERP.Contracts.Common.Interfaces;
 using ProstoERP.Contracts.Content.Contracts.InformationPage.Response;
+using ProstoERP.Contracts.SystemManagement.Enums;
 using ProstoERP.Framework.Data.Core.Interfaces;
+using ProstoERP.Modules.Content.Core.Entities.SystemManagement.Lookup.Audiences;
+using ProstoERP.Modules.Content.Core.Entities.SystemManagement.Lookup.PublishModes;
 
 namespace ProstoERP.Modules.Content.Core.Entities.InformationPageEntity;
 
@@ -15,12 +18,14 @@ public sealed class InformationPage : IBaseEntity<int>, ISoftDelete, IModularEnt
     public Guid ObjectKey { get; set; } = Guid.NewGuid();
     public int ItemOrder { get; set; }
     public bool IsPublished { get; set; }
-    public string PublishMode { get; set; } = "immediate";
+    public PublishModeEnum PublishModeId { get; set; } = PublishModeEnum.Immediate;
+    public PublishMode PublishMode { get; set; } = null!;
     public DateTime? StartUtc { get; set; }
     public DateTime? EndUtc { get; set; }
     public int VersionNumber { get; set; } = 1;
     public int AccessRevision { get; set; }
-    public string Audience { get; set; } = "employees";
+    public AudienceEnum AudienceId { get; set; } = AudienceEnum.Employees;
+    public Audience Audience { get; set; } = null!;
     public bool AllUserTypes { get; set; }
     public bool AllCustomers { get; set; }
     public string? CreatedBy { get; set; }
@@ -36,7 +41,9 @@ public sealed class InformationPage : IBaseEntity<int>, ISoftDelete, IModularEnt
     public ICollection<InformationPageRole> InformationPageRoles { get; set; } = [];
 
     public void Mapping(Profile profile) =>
-        profile.CreateMap<InformationPage, InformationPageContentResponse>();
+        profile.CreateMap<InformationPage, InformationPageContentResponse>()
+            .ForMember(dto => dto.PublishMode, opt => opt.MapFrom(page => page.PublishModeId.ToCode()))
+            .ForMember(dto => dto.Audience, opt => opt.MapFrom(page => page.AudienceId.ToCode()));
 
     public void Configure(ModelBuilder modelBuilder)
     {
@@ -45,11 +52,9 @@ public sealed class InformationPage : IBaseEntity<int>, ISoftDelete, IModularEnt
             entity.ToTable("InformationPages", ModulesSchemaConstants.Content, table =>
             {
                 table.HasCheckConstraint("CK_InformationPages_Order", "[ItemOrder] >= 0");
-                table.HasCheckConstraint("CK_InformationPages_Audience",
-                    "[Audience] IN ('employees', 'customers', 'all')");
                 table.HasCheckConstraint("CK_InformationPages_Schedule",
-                    "([PublishMode] = 'immediate' AND [StartUtc] IS NULL AND [EndUtc] IS NULL) OR " +
-                    "([PublishMode] = 'scheduled' AND [StartUtc] IS NOT NULL AND [EndUtc] IS NOT NULL " +
+                    $"([PublishModeId] = {PublishModeEnum.Immediate.ToId()} AND [StartUtc] IS NULL AND [EndUtc] IS NULL) OR " +
+                    $"([PublishModeId] = {PublishModeEnum.Scheduled.ToId()} AND [StartUtc] IS NOT NULL AND [EndUtc] IS NOT NULL " +
                     "AND [EndUtc] > [StartUtc])");
             });
             entity.HasKey(page => page.Id);
@@ -57,8 +62,14 @@ public sealed class InformationPage : IBaseEntity<int>, ISoftDelete, IModularEnt
             entity.HasIndex(page => page.ObjectKey).IsUnique();
             entity.HasIndex(page => new { page.IsDeleted, page.IsPublished, page.ItemOrder, page.Id });
 
-            entity.Property(page => page.PublishMode).IsRequired().IsUnicode(false).HasMaxLength(10);
-            entity.Property(page => page.Audience).IsRequired().IsUnicode(false).HasMaxLength(10);
+            entity.Property(page => page.PublishModeId)
+                .HasConversion(value => value.ToId(), id => id.ToPublishModeEnum());
+            entity.HasOne(page => page.PublishMode).WithMany()
+                .HasForeignKey(page => page.PublishModeId).OnDelete(DeleteBehavior.Restrict);
+            entity.Property(page => page.AudienceId)
+                .HasConversion(value => value.ToId(), id => id.ToAudienceEnum());
+            entity.HasOne(page => page.Audience).WithMany()
+                .HasForeignKey(page => page.AudienceId).OnDelete(DeleteBehavior.Restrict);
             entity.Property(page => page.VersionNumber).IsConcurrencyToken();
             entity.Property(page => page.AccessRevision).IsConcurrencyToken();
             entity.Property(page => page.IsDeleted).IsConcurrencyToken();

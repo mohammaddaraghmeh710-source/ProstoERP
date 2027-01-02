@@ -2,8 +2,8 @@ using System.Data;
 using ProstoERP.Contracts.Content.Contracts.InformationPage.Request;
 using ProstoERP.Framework.Data.Contexts;
 using ProstoERP.Framework.Data.Persistence.Repositories;
-using ProstoERP.Modules.Content.Persistence.Legacy;
 using ProstoERP.Modules.Content.Persistence.Interfaces;
+using ProstoERP.Modules.Content.Persistence.Legacy;
 
 namespace ProstoERP.Modules.Content.Persistence.Repositories;
 

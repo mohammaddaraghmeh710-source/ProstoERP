@@ -10,6 +10,9 @@ public static class SharedResource
     private static string Get(string key) =>
         Manager.GetString(key, CultureInfo.CurrentUICulture) ?? throw new MissingManifestResourceException(key);
 
+    public static string LookupTranslations => Get(nameof(LookupTranslations));
+    public static string LookupMissing => Get(nameof(LookupMissing));
+    public static string LookupForbidden => Get(nameof(LookupForbidden));
     public static string OrganizationName => Get(nameof(OrganizationName));
     public static string AllRightsReserved => Get(nameof(AllRightsReserved));
     public static string CreatedAt => Get(nameof(CreatedAt));

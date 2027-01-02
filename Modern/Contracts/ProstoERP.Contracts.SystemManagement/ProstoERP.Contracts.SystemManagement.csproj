@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <ProjectReference Include="../ProstoERP.Contracts.Common/ProstoERP.Contracts.Common.csproj" />
+  </ItemGroup>
+</Project>

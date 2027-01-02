@@ -1,12 +1,12 @@
 # Modern Framework
 
-The .NET 11 solution adapts MOE's 17 Framework project areas to ProstoERP. Reuse the shared implementation before adding a helper. See [R01–R18](ARCHITECTURE_RULES.md#mandatory-feature-rules).
+The .NET 11 solution adapts MOE's 17 Framework project areas to ProstoERP. Reuse the shared implementation before adding a helper. See [R01–R27](ARCHITECTURE_RULES.md#mandatory-feature-rules).
 
 | Projects | Responsibility |
 | --- | --- |
 | Common, Data | API localization, validation filters, module discovery, security helpers, optional rate limiting, EF contexts, grid queries and units of work |
 | ApiClient, HttpClient | Typed Refit client for information pages and the outgoing language handler. Register with AddProstoApiClient and supply the trusted API URL and caller authorization explicitly. |
-| Communication | Scoped subscriptions, an in-memory queue and optional RabbitMQ. In-memory delivery can drop events under load. Configure durable delivery, failure handling and idempotency before using it for business synchronization. |
+| Communication | Awaited scoped delivery via `ScopedEsbClient` for owner-managed snapshots, scoped subscriptions, an in-memory queue and optional RabbitMQ. In-memory delivery can drop events under load. Configure durable delivery, failure handling and idempotency before using it for business synchronization. |
 | Email, Sms, SignalRClients, ReCaptcha | SMTP, SMS abstractions, notifications and optional verification. No SMS gateway is configured. |
 | Storage, StringUtils, QrCode | File storage, formatting and QR generation |
 | Docs, Pdf, Spreadsheet, Templates | Pandoc, HTML to PDF conversion, spreadsheets, resource-backed templates and layouts |

@@ -32,9 +32,27 @@ These mappings describe a proposed `Content` schema. No tables or migrations hav
 | [InformationPageBrand](../Modules/ProstoERP.Modules.Content/Core/Entities/InformationPageEntity/InformationPageBrand.cs) | `Content.InformationPageBrands (InformationPageId, BrandId)` | Explicit brand assignments |
 | [InformationPageRole](../Modules/ProstoERP.Modules.Content/Core/Entities/InformationPageEntity/InformationPageRole.cs) | `Content.InformationPageRoles (InformationPageId, UserTypeId)` | Explicit legacy user-type assignments |
 
-All four entities use soft-delete filters. Children also exclude deleted parents. Locale filtering applies to translations only. Object keys and assignment soft-delete flags are additions to the legacy design. The common audit fields retain integer actor IDs through conversion. Supply UTC schedule values and preserve UTC audit timestamps at second precision. Future writes must maintain both revision counters and provide the required creation audit values.
+All four page entities and all lookup rows use soft-delete filters. Children also exclude deleted parents. Locale filtering applies to translations only. Object keys and assignment soft-delete flags are additions to the legacy design. The common audit fields retain integer actor IDs through conversion. Supply UTC schedule values and preserve UTC audit timestamps at second precision. Future writes must maintain both revision counters and provide the required creation audit values.
 
 The [normalized response](../Contracts/ProstoERP.Contracts.Content/Contracts/InformationPage/Response/InformationPageContentResponse.cs) exposes the loaded translations and assignments. The legacy response keeps both languages and the effective user types computed by SQL. Never use explicit links alone to grant access. Customer assignments, history, access logs and authorization changes remain outside this model update.
+
+### Lookup synchronization
+
+SystemManagement owns the global catalogs below. Content stores a local copy of each ID, object key, activation and deletion flags, event ID and revision. Each snapshot includes Arabic and English details and applicable codes or ordering. Lookup data grants no employee permissions.
+
+| Owner table | Event | Content relationship |
+|---|---|---|
+| Brands | BrandEvent | InformationPageBrands.BrandId → Brands.Id |
+| UserTypes | UserTypeEvent | InformationPageRoles.UserTypeId → UserTypes.Id |
+| PublishModes | PublishModeEvent | InformationPages.PublishModeId → PublishModes.Id |
+| Audiences | AudienceEvent | InformationPages.AudienceId → Audiences.Id |
+
+The target model assigns immediate = 1, scheduled = 2, employees = 1, customers = 2 and all = 3. Verify these IDs before migration. Keep legacy brand and user-type IDs. Use the owner conversion extensions to backfill legacy strings and restore lowercase response codes. The audience foreign key replaces the list of allowed strings. The order and schedule checks still enforce nonnegative ordering and valid publication windows.
+
+1. After separate schema approval, provision the owner tables and local projections. Load verified owner identities and enum rows. Write through the [SystemManagement Unit of Work](../Modules/ProstoERP.Modules.SystemManagement/Persistence/UnitOfWorks/SystemManagementUnitOfWork.cs). It commits a new revision and event ID with each changed row. Superseded revisions collapse into the latest complete snapshot.
+2. In an authorized maintenance scope call `ISystemManagementUnitOfWork.PublishAsync(replay: true)` for initial sync or reconciliation. Compare IDs, keys, revisions and lifecycle flags on both sides before loading assignments. No sync job runs at startup.
+3. After commit, the scoped publisher waits for handlers before acknowledging the matching revision. Failed deliveries remain pending. Retry with `PublishAsync()` in a fresh scope or on the next owner commit. Avoid repeating an already committed command. Retain deleted rows as tombstones. Consumers ignore older and duplicate revisions and reject reused identities. Investigate mismatched keys before retrying.
+4. Confirm inactive and deleted assignments are excluded. Validate active employee access independently. Reconcile revocations before enabling the new read path.
 
 Before a separately approved transition, reconcile source page IDs, generate stable object keys, and backfill one translation each for `ar` and `en`. Verify both texts, order, schedules, audit fields, version and access revisions, and explicit brand and role links. Compare effective permissions independently. Keep the existing procedure as the read path until parity is established. Preserve the original tables and restore the legacy route on rollback before allowing new writes.
 

@@ -128,4 +128,7 @@
   <data name="TooManyRequests">
     <value>طلبات كثيرة جدًا. يرجى المحاولة لاحقًا.</value>
   </data>
+  <data name="LookupTranslations"><value>أدخل اسماً بالعربية وآخر بالإنجليزية بحد أقصى 250 حرفاً لكل اسم.</value></data>
+  <data name="LookupMissing"><value>لم يتم العثور على القيمة المطلوبة.</value></data>
+  <data name="LookupForbidden"><value>لا تملك صلاحية الوصول إلى هذه القائمة.</value></data>
 </root>

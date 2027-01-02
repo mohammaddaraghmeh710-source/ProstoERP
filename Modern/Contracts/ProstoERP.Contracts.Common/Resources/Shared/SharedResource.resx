@@ -128,4 +128,7 @@
   <data name="TooManyRequests">
     <value>Too many requests. Please try again later.</value>
   </data>
+  <data name="LookupTranslations"><value>Provide one Arabic and one English name, each up to 250 characters.</value></data>
+  <data name="LookupMissing"><value>The lookup was not found.</value></data>
+  <data name="LookupForbidden"><value>You do not have permission to access this catalog.</value></data>
 </root>

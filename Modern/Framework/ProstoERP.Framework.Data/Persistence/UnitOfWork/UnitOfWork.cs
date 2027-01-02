@@ -7,19 +7,29 @@ namespace ProstoERP.Framework.Data.Persistence.UnitOfWork;
 
 public abstract class UnitOfWork(ProstoERPDbContext context) : IUnitOfWork
 {
-    public Task<int> SaveChangesAsync(CancellationToken cancellationToken) =>
+    protected virtual Task<int> PersistAsync(CancellationToken cancellationToken) =>
         context.SaveChangesAsync(cancellationToken);
+
+    protected virtual Task OnCommittedAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+
+    public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
+    {
+        var count = await PersistAsync(cancellationToken);
+        if (context.Database.CurrentTransaction == null && System.Transactions.Transaction.Current == null)
+            await OnCommittedAsync(cancellationToken);
+        return count;
+    }
 
     public async Task<TResult> ExecuteAsync<TResult>(IsolationLevel isolation,
         Func<CancellationToken, Task<TResult>> operation, CancellationToken cancellationToken)
     {
+        TResult result;
         await using var transaction = await context.Database.BeginTransactionAsync(isolation, cancellationToken);
         try
         {
-            var result = await operation(cancellationToken);
-            await context.SaveChangesAsync(cancellationToken);
+            result = await operation(cancellationToken);
+            await PersistAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
-            return result;
         }
         catch
         {
@@ -27,5 +37,9 @@ public abstract class UnitOfWork(ProstoERPDbContext context) : IUnitOfWork
             context.ChangeTracker.Clear();
             throw;
         }
+
+        // Delivery failures after commit cannot roll back the completed transaction.
+        await OnCommittedAsync(cancellationToken);
+        return result;
     }
 }

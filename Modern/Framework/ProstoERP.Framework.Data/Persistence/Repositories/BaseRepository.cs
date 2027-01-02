@@ -1,9 +1,11 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query;
+using ProstoERP.Contracts.Common.Contracts.Data;
 using ProstoERP.Framework.Data.Contexts;
 using ProstoERP.Framework.Data.Core.Interfaces;
 using ProstoERP.Framework.Data.Persistence.Interfaces;
+using ProstoERP.Framework.Data.Utilities;
 
 namespace ProstoERP.Framework.Data.Persistence.Repositories;
 
@@ -11,6 +13,22 @@ public class BaseRepository<TEntity>(ProstoERPDbContext context) : IBaseReposito
     where TEntity : class, ISoftDelete
 {
     protected DbSet<TEntity> Entities => context.Set<TEntity>();
+
+    // Tracked pages are for operations that need the write transaction's view of the data.
+    public async Task<PagedResult<TEntity>> GetByIncludePagedResult(
+        Expression<Func<TEntity, bool>> predicate, DataGridRequest request,
+        Func<IQueryable<TEntity>, IOrderedQueryable<TEntity>>? orderBy = null,
+        Func<IQueryable<TEntity>, IIncludableQueryable<TEntity, object>>? includes = null,
+        bool asSplitQuery = false, CancellationToken token = default)
+    {
+        var filtered = Entities.AsTracking().Where(predicate).ApplyFilters(request, Entities.EntityType);
+        var page = filtered.ApplySorting(request.Sort, Entities.EntityType, orderBy).ApplyPaging(request);
+        if (includes is not null) page = includes(page);
+        if (asSplitQuery) page = page.AsSplitQuery();
+
+        var total = await filtered.CountAsync(token);
+        return new PagedResult<TEntity>(await page.ToListAsync(token), total);
+    }
 
     public Task<TEntity?> GetSingleOrDefaultAsync(Expression<Func<TEntity, bool>> predicate,
         Func<IQueryable<TEntity>, IIncludableQueryable<TEntity, object>>? includes = null,

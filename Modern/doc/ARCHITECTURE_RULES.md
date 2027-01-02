@@ -45,7 +45,7 @@ Use file-scoped namespaces, PascalCase for public symbols, camelCase for paramet
 
 ## Mandatory feature rules
 
-Use MOE as the primary reference. Apply R01–R18 in every relevant feature, including changes to existing modules. These are mandatory review checks, including where a build guard exists.
+Use MOE as the primary reference. Apply R01–R27 in every relevant feature, including changes to existing modules. These are mandatory review checks, including where a build guard exists.
 
 ### R01 — MagicMapper
 
@@ -77,7 +77,7 @@ Keep one active owner for background side effects. Before replacing a legacy wor
 4. Coordinate publication with the owner's transaction. Prevent events for rolled-back writes and provide durable recovery for failed delivery. Make local updates idempotent. Define retry, initial synchronization, replay and reconciliation procedures.
 5. Verify delivery to every consumer, including duplicates, out-of-order changes and deletion. Confirm that replay cannot revive deleted records or leak data across brands.
 
-For example, Organization owns Brand. It publishes BrandEvent. Employee and Attendance each register their own BrandEventHandler and update their own local brand records. The names illustrate the intended design. These modules have not been provisioned.
+SystemManagement owns Brand, UserType, PublishMode and Audience. Its [startup](../Modules/ProstoERP.Modules.SystemManagement/Startup.cs) registers four typed publishers. [Content](../Modules/ProstoERP.Modules.Content/Startup.cs) registers a handler for each event. It stores its own lookup projections and references them through local foreign keys.
 
 ### R05 — React MVVM and Framework HTTP clients
 
@@ -124,6 +124,15 @@ Every persisted entity in a module implements the following interfaces, directly
 | `IModularEntityProvider` | Implement `Configure(ModelBuilder modelBuilder)` to declare the owning schema, table, keys, indexes, constraints and relationships. Keep database execution in Persistence. |
 | `IMapTo<TResponse>` | Supply the entity’s `Mapping(Profile profile)` declarations for its actual contracts. Keep entity references out of Contracts. |
 
+Interface ownership follows both MOE and JordanChangeMakers:
+
+| Namespace | Interfaces |
+|---|---|
+| `ProstoERP.Framework.Data.Core.Interfaces` | `IBaseEntity`, `IBaseEntity<TKey>`, `ISoftDelete`, `ILocalization`, `IDeleteLocalization` |
+| `ProstoERP.Contracts.Common.Interfaces` | `IModularEntityProvider`, `IMapTo<T>`, `IModularStartup`, `IModularEndpoint`, `IEvent`, `IDetails`, `IOrder` |
+
+Import these namespaces explicitly where needed. Keep persistence interfaces in Framework.Data and reuse the Common modular and mapping interfaces. Keep one declaration per file under R07. Follow MOE’s `IDetails` for localized name and locale fields. Use `IOrder` for order contracts with a serial number and process instance ID. Lookup parents declare the standard entity interfaces directly. Shared lookup operations receive the concrete details navigation, search predicate and activation operation.
+
 Use MOE’s `IBaseEntity<TKey>` pattern for primary entities with a single key and common audit fields. Preserve existing key types and audit semantics during migration. A DTO, transport envelope or stored-procedure result alone is not a persisted entity.
 
 Discover concrete providers in each registered module assembly. Apply each provider's `Configure` exactly once during model creation in both `ProstoERPDbContext` and `ProstoERPReadOnlyDbContext`. Do not maintain a separate hand-written list of entity types in the API or register the same configuration twice. Apply global filters after configuring the entities. Compose soft deletion, locale selection and applicable ownership constraints so one filter cannot replace another. Retain read-only protections.
@@ -132,7 +141,7 @@ Discover concrete providers in each registered module assembly. Apply each provi
 
 - Group each aggregate under `Core/Entities/<Name>Entity/`. Use one public, parameterless, concrete type per file. Keep EF configuration in the entity’s `Configure` method and its MagicMapper definitions in `Mapping`. Register each relationship once. The [Information Page entities](../Modules/ProstoERP.Modules.Content/Core/Entities/InformationPageEntity) are the Modern example.
 - Use [ModulesSchemaConstants](../Contracts/ProstoERP.Contracts.Common/Constants/ModulesSchemaConstants.cs) for module schema names. Declare table names, identity strategy, unique object keys, primary and foreign keys, indexes, lengths, nullability, timestamp precision, constraints and concurrency tokens explicitly where relevant. Preserve source IDs, audit actors and UTC semantics across conversions. Document any planned schema differences.
-- Apply R09 to persisted association rows too. Key a unique assignment by parent ID and assigned ID. Keep foreign keys and navigations within the owner module. Reference external identities by stable scalar IDs. Follow R03 and R04 when another owner’s data must be synchronized. Stored assignments alone do not determine effective permissions.
+- Apply R09 to persisted association rows too. Key a unique assignment by parent ID and assigned ID. Keep foreign keys and navigations within the owner module. Use stable external IDs as keys of local projections synchronized under R03 and R04. Map foreign keys and navigations to these local records. Stored assignments alone do not determine effective permissions.
 - Configure restrictive delete behavior for soft-deleted aggregates. Set `IsDeleted` for normal deletes and restore the existing composite-key row when reassigning it. EF query filters control reads. They do not turn `Remove` into an update. Protect child queries with a separate named parent filter so deleted parents hide their details and assignments even when queried directly.
 - A target model may be reviewed offline before tables exist. Keep it separate from active legacy readers and wire contracts. Confirm both context models, mapping configuration, generated query SQL and filter composition without opening a connection. Entity modeling alone does not authorize migrations, database changes or switching a live repository.
 
@@ -195,15 +204,68 @@ Modern list operations accept `DataGridRequest` or a derived request with its ow
 
 Expose [IReadOnlyRepository<TEntity>](../Framework/ProstoERP.Framework.Data/Persistence/Interfaces/IReadOnlyRepository.cs) on the owning read-only Unit of Work and [IBaseRepository<TEntity>](../Framework/ProstoERP.Framework.Data/Persistence/Interfaces/IBaseRepository.cs) on the write Unit of Work. Share one scoped context per Unit of Work. Use no-tracking reads for lists and exports. Load an authorized tracked entity before changing or soft-deleting it. Preserve original concurrency values. Keep commits and transaction boundaries in the write Unit of Work. Reserve specialized persistence adapters for behavior such as multi-result stored procedures.
 
-### R17 — Query composition and execution
+### R17 — MOE query composition and execution
 
-- Services supply a mandatory access predicate and a [GridDefinition](../Framework/ProstoERP.Framework.Data/Grid/GridDefinition.cs) with SQL-translatable search, allowed filters and sorts, default ordering and a unique tie-breaker. Supply includes when relationships are needed. Use one clock value across the count and page for time-based visibility.
-- [GetByIncludePagedResult](../Framework/ProstoERP.Framework.Data/Persistence/Repositories/ReadOnlyBaseRepository.cs) applies scope and grid expressions, counts matches, pages the ordered query and uses MagicMapper `ProjectTo<TResponse>` before materializing. The mapping controls the projected navigation fields. Keep global filters enabled. Pass cancellation through every I/O operation.
-- Client sorting replaces the default order and retains the unique tie-breaker. Reject unsupported fields. Never interpret arbitrary client strings as property paths. Reuse the same scope, filters, order and projection for exports without page truncation. Keep query execution, DbContexts and database commands outside services.
+1. Follow [InformationPageService](../Modules/ProstoERP.Modules.Content/Services/InformationPage/InformationPageService.cs). In the service method, combine the required authorization predicate with optional search using AND. Search the relevant localized details. Keep verified membership separate from client input and sample the clock once for time-based access.
+2. Pass `predicate`, the validated `DataGridRequest` or its feature subtype, `orderBy`, `includes`, `projection` and the cancellation token directly to [GetByIncludePagedResult](../Framework/ProstoERP.Framework.Data/Persistence/Repositories/ReadOnlyBaseRepository.cs). Use a deterministic default order ending in a unique key. Include the navigations required by the projection. Use `projection: entity => mapper.Map<TResponse>(entity)` with MagicMapper. Keep field dictionaries, grid configuration objects and query execution out of services.
+3. Contracts validators allow only supported fields, operators, directions and value types. The [Framework query helpers](../Framework/ProstoERP.Framework.Data/Utilities/QueryableUtilities.cs) resolve mapped scalar fields and unambiguous localized text fields. Reject unsupported names and arbitrary navigation paths. When client sorting is present, respect its priority and add missing primary keys for stable paging.
+4. Repositories apply the predicate and filters before counting, order and page in SQL, then apply the supplied projection. A MagicMapper method call runs on the selected rows. The repository uses `ProjectTo<TResponse>` when no explicit projection is supplied. Preserve EF deletion and locale filters. Use the same predicate, filters, ordering and projection for unpaged exports. Reserve tracked pages for operations requiring the write transaction. Verify SQL translation, filtered totals, page boundaries, localized search and denied cases.
 
 ### R18 — Legacy compatibility adapters
 
 Isolate legacy-only reads in named adapters. Preserve the original route, method, authenticated identity, permission checks, result sets, order, casing, nulls, errors and session behavior. Use MagicMapper for conversions and the shared repository or procedure adapter through the owning Unit of Work. Keep the full authorized list on unpaged legacy routes. Never substitute the first page or expose a target schema before its data and authorization paths have been verified. Document both paths and the outstanding cutover checks in the feature guide.
+
+### R19 — Table-backed enums and conversions
+
+- Define every enum in its owning module’s Contracts project. Use one type per file and assign explicit, permanent integer values. Preserve existing IDs and wire codes. Never renumber or reuse a retired ID.
+- Model one lookup table per enum with one stable key per member. Use R09–R11 for modular configuration, mappings, lifecycle and localized display details. Store foreign keys on business entities. Keep order and schedule invariants separate from lookup membership.
+- Provide checked extension methods in both directions between the enum and its table ID. Provide both code conversions for existing string contracts. Reject unknown values. Use the extensions in mapping profiles and predicates. Avoid numeric literals, string comparisons and unchecked casts in services.
+- Use owner events and consumer-local lookup tables under R03–R04 whenever another module needs these rows. Avoid cross-schema relationships and independent consumer seeds. Verify round trips, row coverage and replay before cutover.
+- [PublishMode and Audience](../Contracts/ProstoERP.Contracts.SystemManagement/Enums) belong to SystemManagement. The shared grid contract owns the technical SortDirection and OperatorFilter enums in Contracts.Common. SystemManagement catalogs their existing IDs. Query processing continues to use the shared contract with no runtime database dependency.
+
+### R20 — Explicit lookup entities
+
+Group lookup entities under `Core/Entities/<PluralName>`. Declare `IBaseEntity<TKey>`, `ISoftDelete`, `IModularEntityProvider` and `IMapTo<TResponse>` on each parent. Use an explicit detail type with `IDetails`, `ILocalization`, `ISoftDelete`, a parent key, normalized locale and a unique composite key. Keep EF configuration in each provider. Use restrictive local foreign keys and named soft-delete, parent and locale filters.
+
+Give editable owner rows generated IDs. Reserve all legacy IDs, including retired IDs, before allocating new values. Replicas and fixed catalogs use owner-assigned IDs. Keep publication tracking in Persistence. Do not introduce a common mapped entity hierarchy for unrelated tables.
+
+### R21 — Lookup contracts
+
+Use `Contracts/Lookup/<PluralName>` for each catalog. Define a concrete response containing its key, object key, activation flag, localized display name, details and relevant catalog fields. Editable catalogs also own a request, a detail request and a validator. Validate all translations before invoking services. The current bilingual editors require a single nonblank name of at most 250 characters for each of ar and en.
+
+Use the route object key for mutations. Exclude IDs, actor, audit fields, lifecycle flags, event state and parent keys from request binding. Keep fixed catalogs read-only. Keep message text in bilingual resources.
+
+### R22 — Shared lookup interfaces and results
+
+Use [IReadOnlyLookupService](../Framework/ProstoERP.Framework.Common/Services/Interfaces/IReadOnlyLookupService.cs) for paged lists and object-key reads. Extend [ILookupService](../Framework/ProstoERP.Framework.Common/Services/Interfaces/ILookupService.cs) for create, update, soft delete, activation and deactivation. Return `BaseResponse<T>` and use R15–R17 for paging.
+
+Reuse [LookupItemResult, LookupDetailsResult and LookupTreeResult](../Contracts/ProstoERP.Contracts.Common/Contracts/Results/Lookups) for selections, translations and hierarchies. Keep full management responses specific to each catalog.
+
+### R23 — Enum keys and localization
+
+Apply R19 to both business enums and technical grid catalogs. Use the enum type in the owning entity key, local projections and dependent foreign keys. Persist numeric values with checked conversion extensions. Provide `ToGuid`, throwing and try-style reverse conversions, and preserve all existing wire codes and GUIDs.
+
+Generate the owner rows from enum members. Give every member a unique code and two localized detail rows. Check member coverage, unknown value rejection and round trips. Consumer tables receive events. Never seed them separately.
+
+### R24 — Lookup mapping
+
+Use the module profile and entity mapping discovery under R11. Select the display name using the request UI culture. Include all translations for an authorized editor or synchronization operation. Merge translated changes into tracked rows by normalized locale, including restoration of retired rows. Protect parent identity and audit fields. Do not clear and recreate tracked collections or construct responses in services.
+
+### R25 — Publishing lookup events
+
+Place each event and detail event in its own file under the owner’s `Events/Lookup`. Register each shared catalog and publisher. Include stable identity, scope, activation, deletion, revision, event ID, relevant catalog fields and localized details. Increment the owner revision for translation-only edits too.
+
+Commit the pending revision with the change. Use `IESBClient.ProduceAsync` and acknowledge only after every handler succeeds for that revision. Preserve pending work on failure. Retry in a fresh scope or on a later owner commit. Follow [lookup synchronization](INFORMATION_PAGES.md#lookup-synchronization) for initial sync and reconciliation. Registration alone must never access the database.
+
+### R26 — Consumer lookup handlers
+
+Use `Handlers/SystemManagement/Lookup` in each consumer. Each handler implements the relevant `IEventHandler<TEvent>` through a typed registration. Use the consumer’s scoped Unit of Work, MagicMapper and local repositories. Never access the owner’s tables. Only the synchronization path may load deleted parent records to match tombstones. Reject identity conflicts and ignore duplicate or older revisions. Load all locales and commit the local aggregate once.
+
+### R27 — Lookup services and endpoints
+
+Keep implementations in `Services/Lookup`, their interfaces in `Services/Lookup/Interfaces` and modular routes in `Endpoints/Lookup`. Use scoped dependencies and stateless endpoints. Separate read-only and write repositories. Validate before calling services and authorize before resolving database-backed services.
+
+[SystemManagement routes](../Modules/ProstoERP.Modules.SystemManagement/Endpoints/Lookup/LookupEndpoints.cs) use `/SystemManagementApi/{catalog}`. Require a server-authenticated Portal identity with a name identifier and the matching global `SystemManagement.{catalog}.Read` or `.Write` permission. Never derive authorization from headers, submitted IDs or mobile sessions. The host has no portal sign-in provider yet. Leave these routes closed until the trusted identity, scope and database rollout are verified. Fixed enum catalogs expose only reads.
 
 ## 3. Database and transactions
 
@@ -232,7 +294,7 @@ Follow the [database guide](DATABASE.md) for the current EF Core foundation. Sch
 | Documentation | Check relative links, examples and consistency with the current implementation. |
 | Project, package or C# changes | From Modern, run `dotnet build ProstoERP.slnx -c Release` and inspect warnings. For module changes confirm discovery, DI and route registration. |
 | Host or orchestration | Use the [run guide](../README.md). Verify API health through Aspire and the environment restrictions on diagnostics. Shut down verification processes. |
-| Feature review | Check R01–R18 where applicable. Confirm modular entity registration in both contexts, localization and deletion behavior, module profile discovery, validators, events, file boundaries, grid ownership and the portal request path. |
+| Feature review | Check R01–R27 where applicable. Confirm modular entity registration in both contexts, localization and deletion behavior, module profile discovery, validators, events, file boundaries, grid ownership and the portal request path. |
 | Existing business behavior | Compare legacy and new responses, denied cases, database side effects, audit history, files and notifications as relevant. Use existing checks and isolated fixtures. Do not create test projects. |
 | Database work | Review generated SQL and rollback. Verify on an approved isolated database within the requested scope. Report any unverified database behavior. |
 | Portal work | Use the [screen quality gates](../../docs/enterprise-cms/patterns.md) and check the actual affected screens when available. |

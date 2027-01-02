@@ -9,11 +9,13 @@
     <File Path="doc/ARCHITECTURE_RULES.md" />
   </Folder>
   <Folder Name="/Contracts/">
+    <Project Path="Contracts/ProstoERP.Contracts.SystemManagement/ProstoERP.Contracts.SystemManagement.csproj" />
     <Project Path="Contracts/ProstoERP.Contracts.Content/ProstoERP.Contracts.Content.csproj" />
     <Project Path="Contracts/ProstoERP.Contracts.Common/ProstoERP.Contracts.Common.csproj" />
   </Folder>
   <Folder Name="/Databases/">
     <File Path="Databases/InspectLegacyCatalog.sql" />
+    <File Path="Databases\prosto.bak" />
   </Folder>
   <Folder Name="/Framework/">
     <Project Path="Framework/ProstoERP.Framework.Communication/ProstoERP.Framework.Communication.csproj" />
