@@ -34,6 +34,12 @@ MOE is the primary architecture reference. The ProstoERP decisions below take pr
 | R06 | Use DataGridRequest for all grid, list, search and export queries. Shared repositories handle query operations via the read-only Unit of Work. Use the write Unit of Work for mutations. |
 | R07 | Declare one type per hand-written C# file. Match the file name to the type. |
 | R08 | Put FluentValidation validators in the owning Contracts project and run them before the service. Services contain no validation logic. |
+| R09 | Every persisted entity implements `ISoftDelete`, `IModularEntityProvider` and `IMapTo<TResponse>`. Both EF contexts must discover and apply the module's entity providers and soft-delete filters. |
+| R10 | Store localized names and descriptions in a separate `<Entity>Details` table. The `<Entity>Detail` type also implements `ILocalization`. Key each translation by parent ID and normalized locale. |
+| R11 | Each module with mappings owns a single `Core/Mapping/MappingProfile.cs`. Discover and apply its `IMapTo<T>` mappings from the module assembly using MagicMapper. |
+| R12 | Translate all user-facing messages through Arabic and English resources. Use the request culture chosen by middleware from `Accept-Language`. The fallback is Arabic. |
+
+MOE's SystemManager `Area`, `AreaDetail` and `MappingProfile` are the reference examples. Follow R09–R11 in [the architecture rules](ARCHITECTURE_RULES.md#mandatory-feature-rules) for new or migrated entities. These rules take precedence over older examples using standalone EF configurations or feature-specific mapper profiles.
 
 ## Migration status
 
@@ -42,10 +48,14 @@ MOE is the primary architecture reference. The ProstoERP decisions below take pr
 | 0 — Baseline | Source inventories and 33 in-memory HTTP checks exist. IIS rendering, the restored SQL catalog and authorized business flows still need comparison. |
 | 1 — Foundation | The original foundation comprised six projects. Contracts.Common defines module startup. Framework.Common discovers modules. SystemManagement provides a development diagnostic. Services.Api composes modules. AppHost and ServiceDefaults provide orchestration and observability. Debug, Release and Aspire startup were verified locally. |
 | 2 — Database foundation | In progress. [Framework.Data](../Framework/ProstoERP.Framework.Data) adds EF Core SQL Server, read/write and read-only contexts, repository and Unit of Work bases, procedure support and DataGrid processing. See the [database guide](DATABASE.md) for verification and pending catalog work. |
-| 3 — First business slice | Proposed pilot is Information Pages. Use IP01–IP07 in the [behavior matrix](../../docs/architecture/phase-0/behavior.md). Confirm the session and brand filters, both result sets, UTC boundaries, role expansion, response ordering and empty result behavior. |
+| 3 — First business slice | The [employee Information Pages pilot](INFORMATION_PAGES.md) is implemented locally. Synthetic HTTP and reader checks passed. Database and portal comparisons remain pending. Use IP01–IP07 in the [behavior matrix](../../docs/architecture/phase-0/behavior.md). Confirm the session and brand filters, both result sets, UTC boundaries, role expansion, response ordering and empty result behavior. |
 | Later | Migrate remaining domains and portals incrementally. Verify before traffic changes. Complete legacy retirement and move Modern contents to the repository root only after final approval. |
 
-The API registers database access lazily. No database credentials, mapped ERP entities, production authentication, business endpoints or delivery worker are included. Health checks currently cover the process. Keep production traffic on existing hosts. Check current code if this summary and the working tree disagree.
+The API registers database access lazily. The Content module uses the legacy employee authentication procedure and read-only page procedure. No database credentials, new ERP tables or delivery worker are included. Health checks currently cover the process. Keep production traffic on existing hosts. Check current code if this summary and the working tree disagree.
+
+**Framework.** The [Framework guide](FRAMEWORK.md) covers the 17 adapted projects and excluded integrations. Keep Sanad and government integrations out of ProstoERP. [Program.cs](../Services/ProstoERP.Services.Api/Program.cs) selects the request language before endpoint filters. Use [SharedResource](../Contracts/ProstoERP.Contracts.Common/Resources/Shared) or the owning project's resources. Keep error codes stable.
+
+Both EF contexts [discover module entity providers](../Framework/ProstoERP.Framework.Data/Contexts/ModelBuilderExtensions.cs) and apply separate soft-delete and locale filters. Automatic `IMapTo<T>` application in the module profiles remains pending. The [Content profile](../Modules/ProstoERP.Modules.Content/Mappings/InformationPagesProfile.cs) predates R11. Its [InformationPage](../Modules/ProstoERP.Modules.Content/Core/InformationPage.cs) represents stored-procedure output. Preserve that bilingual wire format when introducing a normalized persisted model.
 
 ## Finding the source of behavior
 

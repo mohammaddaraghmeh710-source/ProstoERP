@@ -1,3 +1,4 @@
+using ProstoERP.Framework.Data.Security;
 using System.Reflection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -13,6 +14,7 @@ public static class DataExtensions
     {
         // MagicMapper 14.0.2 ships its DI extension under this compatibility name.
         services.AddAutoMapper(moduleAssemblies);
+        services.AddScoped<IObjectKeyResolver, ObjectKeyResolver>();
         services.AddDbContext<ProstoERPDbContext>(options =>
             options.UseSqlServer(RequiredConnection(configuration, nameof(ProstoERPDbContext))));
         services.AddDbContext<ProstoERPReadOnlyDbContext>(options =>

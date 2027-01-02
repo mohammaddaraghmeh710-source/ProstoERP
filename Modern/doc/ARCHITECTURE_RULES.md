@@ -31,8 +31,8 @@ Extend an existing owner when possible. Introduce a module for a distinct busine
 | `Modules/ProstoERP.Modules.<Name>/Core` | Domain entities, value types and business invariants. |
 | `Endpoints` | Minimal API routes, binding, authorization requirements, input handling and HTTP responses. |
 | `Services` | Orchestrate validated operations, mapper calls, repositories, transactions and event publication. Keep module-local service interfaces here. |
-| `Mappings` | MagicMapper profiles for the owning module. |
-| `Persistence` | EF configurations, repository interfaces and implementations, unit of work and procedure adapters. |
+| `Core/Mapping/MappingProfile.cs` | One MagicMapper profile per module with mappings. Apply the module’s `IMapTo<T>` registrations under R11. |
+| `Persistence` | Repositories, Units of Work and procedure adapters. Entity model configuration belongs to the modular provider under R09. |
 | `Handlers` and `Jobs` | Event handling and background work with explicit retry and duplicate processing behavior. |
 | `Startup.cs` | Module registrations and endpoint mapping. |
 | `Framework` | Reusable technical capabilities. Keep HR, CRM and other ERP policies in their owner modules. |
@@ -45,7 +45,7 @@ Use file-scoped namespaces, PascalCase for public symbols, camelCase for paramet
 
 ## Mandatory feature rules
 
-Use MOE as the primary reference. Apply R01–R08 in every relevant feature, including changes to existing modules. These are mandatory review checks, including where a build guard exists.
+Use MOE as the primary reference. Apply R01–R12 in every relevant feature, including changes to existing modules. These are mandatory review checks, including where a build guard exists.
 
 ### R01 — MagicMapper
 
@@ -53,7 +53,7 @@ Use the NuGet package [MagicMapper](https://www.nuget.org/packages/MagicMapper/)
 
 The [NuGet version index](https://api.nuget.org/v3-flatcontainer/magicmapper/index.json) and [14.0.2 manifest](https://api.nuget.org/v3-flatcontainer/magicmapper/14.0.2/magicmapper.nuspec) confirm the package ID and version. The manifest lists a net8.0 dependency group. Phase 2 verified restore, compilation, runtime mapping and SQL projection on net11.0. MagicMapper 14.0.2 supplies AutoMapper.dll, the AutoMapper namespace and AddAutoMapper. These compatibility names belong to the approved package. Verify package identity in the resolved NuGet graph.
 
-Define profiles in the owning module's `Mappings/` directory. Register them through the composition root. Keep entity references out of Contracts. Explicitly configure differing names, nested objects, nullable values and collection behavior. Exclude server-owned identity, tenant scope, permissions and audit fields from client-driven writes.
+Use the owning module’s `Core/Mapping/MappingProfile.cs` and the assembly discovery process in R11. Keep entity references out of Contracts. Explicitly configure differing names, nested objects, nullable values and collection behavior. Exclude server-owned identity, tenant scope, permissions and audit fields from client-driven writes.
 
 ### R02 — No manual mapping in services
 
@@ -114,6 +114,56 @@ Services must not contain manual validation branches, repeat validator rules or 
 
 Enforce authenticated identity, authorization and resource scope on the server. Keep concurrency guarantees, uniqueness constraints and transactional invariants in the domain and database. A successful request validation cannot guarantee that persisted state will remain unchanged until commit.
 
+### R09 — Modular entities and soft deletion
+
+Every persisted entity in a module implements the following interfaces, directly or through a base type. MOE calls its modular entity interface `IModularEntityProvider`. Use that name consistently.
+
+| Interface | Required behavior |
+|---|---|
+| `ISoftDelete` | Expose `bool IsDeleted`. Normal deletes set this flag. Exclude deleted rows from ordinary reads and writes. |
+| `IModularEntityProvider` | Implement `Configure(ModelBuilder modelBuilder)` to declare the owning schema, table, keys, indexes, constraints and relationships. Keep database execution in Persistence. |
+| `IMapTo<TResponse>` | Supply the entity’s `Mapping(Profile profile)` declarations for its actual contracts. Keep entity references out of Contracts. |
+
+Use MOE’s `IBaseEntity<TKey>` pattern for primary entities with a single key and common audit fields. Preserve existing key types and audit semantics during migration. A DTO, transport envelope or stored-procedure result alone is not a persisted entity.
+
+Discover concrete providers in each registered module assembly. Apply each provider's `Configure` exactly once during model creation in both `ProstoERPDbContext` and `ProstoERPReadOnlyDbContext`. Do not maintain a separate hand-written list of entity types in the API or register the same configuration twice. Apply global filters after configuring the entities. Compose soft deletion, locale selection and applicable ownership constraints so one filter cannot replace another. Retain read-only protections.
+
+### R10 — Localized names and descriptions
+
+Whenever an entity has a name or description string, store that text in the owning module’s separate details table. Keep language-independent values on the parent. Use one row per locale even when only one translation exists. Avoid language-suffixed columns in new schemas. Preserve legacy response names through mapping.
+
+Follow MOE’s `Area` and `AreaDetail` structure, using the singular interface name `ILocalization`. For example:
+
+| Type and table | Contents |
+|---|---|
+| `Area` → `Areas` | `Id`, common audit fields, `IsActive`, `IsDeleted` and the `AreaDetails` collection navigation. |
+| `AreaDetail` → `AreaDetails` | `AreaId` foreign key, required `Locale`, `Name`, `Description` when used, `IsDeleted` and the parent navigation. |
+
+- The detail entity implements `ILocalization` in addition to R09. MOE’s example uses the parent lifecycle. ProstoERP also requires soft deletion on persisted detail rows.
+- Configure the one-to-many relationship and composite key `(AreaId, Locale)`. Trim and lowercase locale codes consistently before comparison and storage. Prevent duplicate locales per parent. Match updates by normalized locale and handle restoration without inserting a duplicate key.
+- Apply the request locale to ordinary queries in both contexts. Keep details of deleted parents hidden. For an authorized multilingual editor, synchronization operation or legacy bilingual response, explicitly select the required locales while preserving deletion and access restrictions.
+- Use Contracts validators for translation requirements. Include the relevant translations in registered synchronization events when consumers need them. Map detail collections through MagicMapper. Keep one declared type per file.
+- For existing bilingual tables, document the translation backfill, reconciliation and rollback plan before changing schema. Preserve existing SQL and external fields until the migration is approved and verified.
+
+### R11 — Module-owned MagicMapper profile
+
+Follow MOE’s `MOE.Modules.SystemManager/Core/Mapping/MappingProfile.cs` pattern with ProstoERP’s MagicMapper package. Keep one public `MappingProfile : Profile` in `Modules/ProstoERP.Modules.<Name>/Core/Mapping/MappingProfile.cs` for each module that owns mappings.
+
+1. The composition root supplies registered module assemblies to MagicMapper. Each module profile calls `ApplyMappingsFromAssembly(typeof(MappingProfile).Assembly)` in its constructor.
+2. Scan that module’s assembly for concrete `IMapTo<>` implementations. Ensure participating types are discoverable and constructible. MOE uses exported types and parameterless construction. Invoke each applicable `Mapping(Profile)` once, including default interface mappings when applicable. Surface missing or ambiguous registrations during verification.
+3. Declare request, entity, detail, response and event maps with their owning type. Keep any compatibility-only maps in the owning module profile. Do not create one profile per feature, register duplicate maps, scan other modules from a profile or copy properties in services.
+4. Use reverse maps only where both directions are intended. Protect IDs, audit fields, deletion state, authorization scope and parent keys from client writes. Verify configuration validity, locale-aware collection updates and database projection translation.
+
+**Verification.** Inspect both EF models for the expected tables, composite keys and filters. Check Arabic and English reads, deleted parents and details, duplicate locales, protected fields and mapping discovery. These are review requirements. The current build guards do not enforce R09–R12. The [database guide](DATABASE.md) describes the earlier foundation. R09–R11 govern entity configuration and profile placement going forward.
+
+### R12 — Resource messages and request language
+
+- Translate every user-facing message, including success, error, authentication, validation, notification, template and UI text. Use matching Arabic and English resource keys with identical format placeholders. Shared messages belong in [SharedResource.resx](../Contracts/ProstoERP.Contracts.Common/Resources/Shared/SharedResource.resx) (English) and [SharedResource.ar.resx](../Contracts/ProstoERP.Contracts.Common/Resources/Shared/SharedResource.ar.resx). Keep feature-specific messages with their owner.
+- Resolve text when the operation runs. Use `.WithMessage(_ => SharedResource.Key)` in Contracts validators. Keep literals, language branches and manual header parsing out of services, endpoints and validators. Never return internal logs or exception text. Preserve machine codes, field names, HTTP status and legacy bilingual payloads.
+- Follow MOE, SDVM and JordanChangeMakers. Run request localization before exception handling, rate limiting, authentication, validation and endpoints. [The provider](../Framework/ProstoERP.Framework.Common/Api/AcceptedLanguageHeaderRequestCultureProvider.cs) chooses the highest-quality supported language from `Accept-Language`, normalizes regional tags to `ar` or `en`, ignores zero-quality entries and defaults to Arabic. Cookies and query parameters cannot override it. Set both request cultures, return `Content-Language` and vary cached responses by `Accept-Language`.
+- Both EF contexts use the selected locale for ordinary detail queries. Preserve access and deletion filters when selecting other locales. The React client sends the selected language and Framework HTTP clients forward it. For background messages use the recipient's locale explicitly. Never set a process-wide culture to serve one request.
+- Verify key and placeholder parity, both languages, regional tags, quality weights, unsupported and missing headers, stable codes and concurrent requests. Exclude Sanad, ministry-specific code and government integrations from all Framework imports.
+
 ## 3. Database and transactions
 
 Follow the [database guide](DATABASE.md) for the current EF Core foundation. Schema mapping and live database verification remain pending.
@@ -141,7 +191,7 @@ Follow the [database guide](DATABASE.md) for the current EF Core foundation. Sch
 | Documentation | Check relative links, examples and consistency with the current implementation. |
 | Project, package or C# changes | From Modern, run `dotnet build ProstoERP.slnx -c Release` and inspect warnings. For module changes confirm discovery, DI and route registration. |
 | Host or orchestration | Use the [run guide](../README.md). Verify API health through Aspire and the environment restrictions on diagnostics. Shut down verification processes. |
-| Feature review | Check R01–R08 where applicable. Confirm mapper and validator registrations, event delivery, file boundaries, grid ownership and the portal request path. |
+| Feature review | Check R01–R12 where applicable. Confirm modular entity registration in both contexts, localization and deletion behavior, module profile discovery, validators, events, file boundaries, grid ownership and the portal request path. |
 | Existing business behavior | Compare legacy and new responses, denied cases, database side effects, audit history, files and notifications as relevant. Use existing checks and isolated fixtures. Do not create test projects. |
 | Database work | Review generated SQL and rollback. Verify on an approved isolated database within the requested scope. Report any unverified database behavior. |
 | Portal work | Use the [screen quality gates](../../docs/enterprise-cms/patterns.md) and check the actual affected screens when available. |

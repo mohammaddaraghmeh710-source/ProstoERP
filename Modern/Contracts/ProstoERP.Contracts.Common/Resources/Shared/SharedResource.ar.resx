@@ -1,0 +1,131 @@
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="OrganizationName">
+    <value>ProstoERP</value>
+  </data>
+  <data name="AllRightsReserved">
+    <value>جميع الحقوق محفوظة</value>
+  </data>
+  <data name="CreatedAt">
+    <value>تاريخ الإنشاء</value>
+  </data>
+  <data name="For">
+    <value>لـ</value>
+  </data>
+  <data name="ElapsedTime">
+    <value>منذ {0} و{1}</value>
+  </data>
+  <data name="DateAndTime">
+    <value>{0:dd-MM-yyyy} الساعة {0:HH:mm}</value>
+  </data>
+  <data name="Hour_One">
+    <value>{0} ساعة</value>
+  </data>
+  <data name="Hour_Other">
+    <value>{0} ساعات</value>
+  </data>
+  <data name="Minute_One">
+    <value>{0} دقيقة</value>
+  </data>
+  <data name="Minute_Other">
+    <value>{0} دقائق</value>
+  </data>
+  <data name="Hour_One_Ago">
+    <value>منذ {0} ساعة</value>
+  </data>
+  <data name="Hour_Other_Ago">
+    <value>منذ {0} ساعات</value>
+  </data>
+  <data name="Minute_One_Ago">
+    <value>منذ {0} دقيقة</value>
+  </data>
+  <data name="Minute_Other_Ago">
+    <value>منذ {0} دقائق</value>
+  </data>
+  <data name="BrandAccessDenied">
+    <value>العلامة المطلوبة غير متاحة أو لا تطابق علامة الموظف الحالية.</value>
+  </data>
+  <data name="DeviceApprovalRequired">
+    <value>لا يمكنك تسجيل الدخول من جهاز غير معتمد. يمكنك إرسال طلب للسماح بهذا الجهاز إلى مدير النظام.</value>
+  </data>
+  <data name="DeviceRequestLimit">
+    <value>لديك طلبات أجهزة قيد المراجعة. يرجى انتظار قرار مدير النظام.</value>
+  </data>
+  <data name="ServerError">
+    <value>تعذّر إكمال الطلب.</value>
+  </data>
+  <data name="AuthenticationFailed">
+    <value>تعذّر التحقق من هوية المستخدم.</value>
+  </data>
+  <data name="HttpsRequired">
+    <value>استخدم HTTPS لطلبات تطبيق الهاتف.</value>
+  </data>
+  <data name="SessionInvalid">
+    <value>يرجى تسجيل الدخول مجددًا. الجلسة مفقودة أو منتهية الصلاحية أو ملغاة.</value>
+  </data>
+  <data name="InvalidRequest">
+    <value>يرجى التحقق من البيانات المرسلة.</value>
+  </data>
+  <data name="PageIndex">
+    <value>يجب أن يكون رقم الصفحة أكبر من صفر.</value>
+  </data>
+  <data name="PageSize">
+    <value>يجب أن يكون حجم الصفحة بين 1 و200.</value>
+  </data>
+  <data name="PageOffset">
+    <value>يتجاوز رقم الصفحة المطلوبة الحد المسموح به.</value>
+  </data>
+  <data name="SearchUnsupported">
+    <value>البحث غير متاح لهذا الطلب.</value>
+  </data>
+  <data name="Required">
+    <value>هذه القيمة مطلوبة.</value>
+  </data>
+  <data name="FilterUnsupported">
+    <value>حقل التصفية أو العامل أو القيمة غير مدعومة.</value>
+  </data>
+  <data name="SortUnsupported">
+    <value>حقل الفرز أو اتجاهه غير مدعوم.</value>
+  </data>
+  <data name="UserId">
+    <value>يجب أن يكون معرّف المستخدم أكبر من صفر.</value>
+  </data>
+  <data name="SignedDocumentRequired">
+    <value>المستند الموقّع مطلوب.</value>
+  </data>
+  <data name="NoSignatures">
+    <value>لم يتم العثور على توقيعات في المستند.</value>
+  </data>
+  <data name="PartialSignature">
+    <value>التوقيع «{0}» لا يشمل المستند بالكامل.</value>
+  </data>
+  <data name="InvalidSignature">
+    <value>التوقيع «{0}» غير صالح.</value>
+  </data>
+  <data name="InvalidCertificate">
+    <value>لم تكن شهادة «{0}» صالحة وقت التوقيع.</value>
+  </data>
+  <data name="VerificationError">
+    <value>تعذّر التحقق من التوقيع.</value>
+  </data>
+  <data name="DocumentRequired">
+    <value>يجب إرفاق مستند غير فارغ.</value>
+  </data>
+  <data name="HashError">
+    <value>تعذّر حساب بصمة المستند.</value>
+  </data>
+  <data name="TooManyRequests">
+    <value>طلبات كثيرة جدًا. يرجى المحاولة لاحقًا.</value>
+  </data>
+</root>

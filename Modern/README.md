@@ -35,7 +35,7 @@ dotnet run --project Services/ProstoERP.Services.Api -c Release --no-build
 | /openapi/v1.json | Development only. API description |
 | /swagger/index.html | Development only. Interactive documentation |
 
-ServiceDefaults configures logging, service discovery, tracing and metrics. OTLP export starts when an endpoint is configured by Aspire or the environment. The [SQL Server foundation](doc/DATABASE.md) resolves connection strings only when a context is requested. There are no mapped ERP tables, delivery worker or business routes yet. Keep existing ERP traffic on the legacy hosts.
+ServiceDefaults configures logging, service discovery, tracing and metrics. OTLP export starts when an endpoint is configured by Aspire or the environment. The [SQL Server foundation](doc/DATABASE.md) resolves connection strings only when a context is requested. The first business route is [employee Information Pages](doc/INFORMATION_PAGES.md). Its session check refreshes expiry through the write connection. Keep existing ERP traffic on the legacy hosts.
 
 ## Adding a module
 

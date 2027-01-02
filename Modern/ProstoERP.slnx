@@ -4,19 +4,38 @@
     <File Path="README.md" />
     <File Path="doc/AI_CONTEXT.md" />
     <File Path="doc/DATABASE.md" />
+    <File Path="doc/FRAMEWORK.md" />
+    <File Path="doc/INFORMATION_PAGES.md" />
     <File Path="doc/ARCHITECTURE_RULES.md" />
   </Folder>
   <Folder Name="/Contracts/">
+    <Project Path="Contracts/ProstoERP.Contracts.Content/ProstoERP.Contracts.Content.csproj" />
     <Project Path="Contracts/ProstoERP.Contracts.Common/ProstoERP.Contracts.Common.csproj" />
   </Folder>
   <Folder Name="/Databases/">
     <File Path="Databases/InspectLegacyCatalog.sql" />
   </Folder>
   <Folder Name="/Framework/">
+    <Project Path="Framework/ProstoERP.Framework.Communication/ProstoERP.Framework.Communication.csproj" />
+    <Project Path="Framework/ProstoERP.Framework.DigitalSignature/ProstoERP.Framework.DigitalSignature.csproj" />
+    <Project Path="Framework/ProstoERP.Framework.Docs/ProstoERP.Framework.Docs.csproj" />
+    <Project Path="Framework/ProstoERP.Framework.Email/ProstoERP.Framework.Email.csproj" />
+    <Project Path="Framework/ProstoERP.Framework.HttpClient/ProstoERP.Framework.HttpClient.csproj" />
+    <Project Path="Framework/ProstoERP.Framework.ApiClient/ProstoERP.Framework.ApiClient.csproj" />
+    <Project Path="Framework/ProstoERP.Framework.Pdf/ProstoERP.Framework.Pdf.csproj" />
+    <Project Path="Framework/ProstoERP.Framework.QrCode/ProstoERP.Framework.QrCode.csproj" />
+    <Project Path="Framework/ProstoERP.Framework.ReCaptcha/ProstoERP.Framework.ReCaptcha.csproj" />
+    <Project Path="Framework/ProstoERP.Framework.SignalRClients/ProstoERP.Framework.SignalRClients.csproj" />
+    <Project Path="Framework/ProstoERP.Framework.Sms/ProstoERP.Framework.Sms.csproj" />
+    <Project Path="Framework/ProstoERP.Framework.Spreadsheet/ProstoERP.Framework.Spreadsheet.csproj" />
+    <Project Path="Framework/ProstoERP.Framework.Storage/ProstoERP.Framework.Storage.csproj" />
+    <Project Path="Framework/ProstoERP.Framework.StringUtils/ProstoERP.Framework.StringUtils.csproj" />
+    <Project Path="Framework/ProstoERP.Framework.Templates/ProstoERP.Framework.Templates.csproj" />
     <Project Path="Framework/ProstoERP.Framework.Data/ProstoERP.Framework.Data.csproj" />
     <Project Path="Framework/ProstoERP.Framework.Common/ProstoERP.Framework.Common.csproj" />
   </Folder>
   <Folder Name="/Modules/">
+    <Project Path="Modules/ProstoERP.Modules.Content/ProstoERP.Modules.Content.csproj" />
     <Project Path="Modules/ProstoERP.Modules.SystemManagement/ProstoERP.Modules.SystemManagement.csproj" />
   </Folder>
   <Folder Name="/Orchestration/">

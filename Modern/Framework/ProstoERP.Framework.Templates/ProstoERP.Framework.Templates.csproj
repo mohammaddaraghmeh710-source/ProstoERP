@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Handlebars.Net" />
+    <ProjectReference Include="../../Contracts/ProstoERP.Contracts.Common/ProstoERP.Contracts.Common.csproj" />
+    <EmbeddedResource Include="Templates/**/*.hbs" />
+  </ItemGroup>
+</Project>

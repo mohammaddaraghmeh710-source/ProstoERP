@@ -2,5 +2,7 @@
   <ItemGroup>
     <PackageReference Include="FluentValidation" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="MagicMapper" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
   </ItemGroup>
 </Project>

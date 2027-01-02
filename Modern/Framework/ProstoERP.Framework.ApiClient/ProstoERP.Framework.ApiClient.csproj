@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Contracts/ProstoERP.Contracts.Content/ProstoERP.Contracts.Content.csproj" />
+    <ProjectReference Include="../ProstoERP.Framework.HttpClient/ProstoERP.Framework.HttpClient.csproj" />
+  </ItemGroup>
+</Project>

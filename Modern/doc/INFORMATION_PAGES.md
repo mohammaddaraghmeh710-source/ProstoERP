@@ -1,0 +1,20 @@
+# Phase 3 — Employee Information Pages
+
+The pilot implements the employee JSON route `GET /api/Get_InfoPages`. It leaves existing traffic on Web API 2. The customer reader and administrator preview have separate authorization paths and remain in the legacy portal.
+
+## Execution path
+
+1. [EmployeeSessionFilter](../Framework/ProstoERP.Framework.Common/Mobile/EmployeeSessionFilter.cs) requires HTTPS by default, checks the canonical bearer token and supplies its 32-byte hash to the [legacy session adapter](../Services/ProstoERP.Services.Api/Persistence/LegacyEmployeeSessionStore.cs). Avoid sending real tokens over the HTTP development profile. The legacy compatibility setting `MobileApi:AllowHttp` defaults to false. The default idle interval is 480 minutes.
+2. The write connection executes [dbo.MobileApi_Authenticate](../../Database/Mobile_API/006_DeviceAccess.sql#L212). It refreshes the idle expiry and last-seen timestamp. This GET therefore has a side effect. Do not shadow live requests. The deployed procedure must enforce employee, approved-device, revocation, expiry and password-change checks.
+3. [The endpoint](../Modules/ProstoERP.Modules.Content/Endpoints/InformationPagesEndpoints.cs) maps the authenticated session to the [Contracts request](../Contracts/ProstoERP.Contracts.Content/InformationPages/InformationPagesRequest.cs) via MagicMapper. The request filter runs FluentValidation before resolving the service. Caller-provided identity, brand and paging parameters are ignored.
+4. Content uses its read-only Unit of Work and [repository](../Modules/ProstoERP.Modules.Content/Persistence/Repositories/InformationPagesRepository.cs). [dbo.MobileApi_InfoPages](../../Database/Mobile_API/002_Procedures.sql#L69) takes only the authenticated actor ID. The procedure owns brand, active role, deletion, publication and time-window checks. Both connections must see the same current authorization data. Do not route permission-sensitive reads to a lagging replica.
+5. The reader preserves the first result set's order and associates effective role IDs from the second result by PageID. Missing audience results fail closed. The [mapping profile](../Modules/ProstoERP.Modules.Content/Mappings/InformationPagesProfile.cs) maps rows to the public contract. The response retains Success, Count, Data, Session, bilingual column names, nulls and UTC timestamps.
+
+The request derives from DataGridRequest. This legacy list returns the full authorized result from SQL, so the generic default page size is never applied. There is no new client-controlled grid or cross-module data replica. The compatibility adapter reuses the existing stored procedure without adding SQL joins. If ownership later splits, use registered events to synchronize shared records under R03 and R04.
+
+## Verification and cutover gates
+
+- Verified in local API processes that HTTP is rejected by default, malformed credentials return 401 with HTTP explicitly enabled, and OpenAPI includes the route only in Development.
+- In-memory checks with synthetic sessions and two result sets covered missing, malformed and invalid tokens, the bearer challenge, no-store headers, attempted actor overrides, 13 rows without truncation, role grouping, bilingual fields, UTC and null values, empty results and incomplete result sets. These checks substituted the database boundary.
+- Before routing any traffic, compare the deployed SQL signatures and permissions on an approved restored database. See [database configuration](DATABASE.md). Check the current deployment against the device-access version of authentication and the Information Pages brand and audience upgrades. Do not replay historical scripts.
+- Run [IP01–IP07](../../docs/architecture/phase-0/behavior.md) with synthetic users and compare status, payload, expiry updates and access after brand reassignment or revocation. Include admin and customer visibility comparisons. Record the database revision before approving parity. Database execution and portal comparisons are pending.

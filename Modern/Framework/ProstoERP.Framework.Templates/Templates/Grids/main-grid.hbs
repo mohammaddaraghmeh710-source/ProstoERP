@@ -1,0 +1,55 @@
+{{#if Data.rows}}
+    {{#if Data.hasGroups}}
+        {{#each Data.groups}}
+            <table class="group-info-table">
+                <thead>
+                <tr class="group-header">
+                    <th class="group-label">{{../Data.groupBy}}</th>
+                    <th class="group-value" colspan="{{../Data.filteredHeadersColspan}}">{{this.groupName}}</th>
+                </tr>
+                </thead>
+            </table>
+            <table class="grouped-table">
+                <thead>
+                <tr>
+                    {{#each ../Data.filteredHeaders}}
+                        <th>{{this}}</th>
+                    {{/each}}
+                </tr>
+                </thead>
+                <tbody>
+                {{#each this.rows}}
+                    <tr>
+                        {{#each this}}
+                            <td>{{this}}</td>
+                        {{/each}}
+                    </tr>
+                {{/each}}
+                </tbody>
+            </table>
+        {{/each}}
+    {{else}}
+        <table>
+            <thead>
+            <tr>
+                {{#each Data.headers}}
+                    <th>{{this}}</th>
+                {{/each}}
+            </tr>
+            </thead>
+            <tbody>
+            {{#each Data.rows}}
+                <tr>
+                    {{#each this}}
+                        <td>{{this}}</td>
+                    {{/each}}
+                </tr>
+            {{/each}}
+            </tbody>
+        </table>
+    {{/if}}
+{{else}}
+    <div class="highlight">
+        <p>{{Resources.NoRecordsFound}}</p>
+    </div>
+{{/if}}

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html {{#if IsRtl}}dir="rtl" class="rtl" {{else}}dir="ltr" {{/if}}>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{Title}}</title>
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif !important;
+        }
+        table {
+            /* Undoes `table { overflow: hidden }` from Layouts/pdf-layout.hbs. */
+            overflow: visible !important;
+        }
+        :root {
+            --page-margin: 5mm;
+            --footer-height: 18mm;
+            /* visible footer bar height */
+            --footer-padding-x: 20mm;
+            /* left/right padding inside footer */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Arial', 'Microsoft Sans Serif', sans-serif;
+            line-height: 1.5;
+            background-color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        .document {
+            margin: 0 auto;
+            background: white;
+            min-height: 360mm;
+            padding: 0 10mm 10mm 10mm;
+            position: relative;
+        }
+
+        @media print {
+            @page {
+                margin: var(--page-margin);
+                size: A4;
+            }
+        }
+
+        .header {
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #000;
+            font-size: 24px;
+            font-weight: semi-bold;
+            margin: 16px 0 5px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .header h2 {
+            color: #6c757d;
+            font-size: 18px;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .header-logo {
+            height: 100px;
+            max-width: 100%;
+            margin-bottom: 12px;
+            object-fit: contain;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .header-title {
+            text-align: left;
+        }
+
+        .rtl .header-title {
+            text-align: right;
+        }
+
+        .meta-info {
+            margin-bottom: 40px;
+            padding: 20px 24px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #004D79;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .meta-info .date {
+            color: #495057;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .content {
+            margin-bottom: 48px;
+            min-height: 400px;
+            padding-bottom: calc(var(--footer-height) + 10mm);
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: var(--footer-height);
+            padding: 0 var(--footer-padding-x);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #000;
+            font-size: 16px;
+            /* avoids transparency artifacts in wkhtmltopdf */
+            page-break-inside: avoid;
+        }
+
+        html[dir="rtl"] .footer {
+            direction: rtl;
+            text-align: center;
+        }
+
+        .rtl {
+            direction: rtl;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            margin: 24px 0 32px 0;
+            background: white;
+            overflow: hidden;
+            border: 1px solid black;
+            page-break-inside: auto;
+        }
+
+        .grouped-table {
+            margin: 0 0 24px 0;
+        }
+
+        .group-info-table {
+            margin: 24px 0 0 0;
+        }
+
+        .group-info-table + .grouped-table {
+            margin: 0 0 24px 0;
+        }
+
+        .group-header th {
+            background-color: #004D79;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            text-align: center;
+            padding: 12px;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        .group-header .group-label {
+            background-color: #004D79;
+            color: white;
+            width: 150px;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .group-header .group-value {
+            background-color: white;
+            color: #333;
+            text-align: left;
+        }
+
+        .rtl .group-header .group-value {
+            text-align: right;
+        }
+
+        th,
+        td {
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+            border: 1px solid black;
+            page-break-inside: avoid;
+        }
+
+        tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+
+        th {
+            background-color: #004D79;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .rtl th,
+        .rtl td {
+            text-align: right;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #004D79;
+            margin: 40px 0 20px 0;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #dee2e6;
+            font-weight: 600;
+        }
+
+        .highlight {
+            background-color: #f0f8fc;
+            padding: 20px 24px;
+            border-left: 4px solid #018BDA;
+            margin: 24px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .phone-number {
+            direction: ltr;
+            unicode-bidi: embed;
+            display: inline-block;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .mb-32 {
+            margin-bottom: 32px;
+        }
+
+        .mt-24 {
+            margin-top: 24px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        ul,
+        ol {
+            margin: 16px 0;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        @media print {
+            body {
+                background: white;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .document {
+                max-width: none;
+                margin: 0;
+                padding: 15mm;
+                min-height: auto;
+            }
+
+            .footer {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: var(--footer-height);
+                padding: 0 var(--footer-padding-x);
+                border-top: 1px solid #dee2e6;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                color: #6c757d;
+                font-size: 12px;
+                background: #fff;
+                /* avoids transparency artifacts in wkhtmltopdf */
+                page-break-inside: avoid;
+            }
+
+            .content {
+                padding-bottom: calc(var(--footer-height) + 10mm);
+            }
+
+            table {
+                page-break-inside: auto;
+            }
+
+            tr {
+                page-break-inside: avoid;
+                page-break-after: auto;
+            }
+
+            thead {
+                display: table-header-group;
+            }
+
+            @page {
+                margin: var(--page-margin);
+                size: A4;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="document">
+    <div class="header">
+
+        <div class="header-title">
+            <h1>{{Title}}</h1>
+            {{#if SubTitle}}
+                <h2>{{SubTitle}}</h2>
+            {{/if}}
+        </div>
+    </div>
+
+    <div class="content">
+        {{{Data.content}}}
+    </div>
+
+    <div class="footer">
+        <p>{{Resources.AllRightsReserved}} ©{{Year}} {{Resources.For}}{{Resources.OrganizationName}}</p>
+    </div>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,131 @@
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="OrganizationName">
+    <value>ProstoERP</value>
+  </data>
+  <data name="AllRightsReserved">
+    <value>All rights reserved</value>
+  </data>
+  <data name="CreatedAt">
+    <value>Created at</value>
+  </data>
+  <data name="For">
+    <value>For</value>
+  </data>
+  <data name="ElapsedTime">
+    <value>{0} and {1} ago</value>
+  </data>
+  <data name="DateAndTime">
+    <value>{0:dd-MM-yyyy} at {0:HH:mm}</value>
+  </data>
+  <data name="Hour_One">
+    <value>{0} hour</value>
+  </data>
+  <data name="Hour_Other">
+    <value>{0} hours</value>
+  </data>
+  <data name="Minute_One">
+    <value>{0} minute</value>
+  </data>
+  <data name="Minute_Other">
+    <value>{0} minutes</value>
+  </data>
+  <data name="Hour_One_Ago">
+    <value>{0} hour ago</value>
+  </data>
+  <data name="Hour_Other_Ago">
+    <value>{0} hours ago</value>
+  </data>
+  <data name="Minute_One_Ago">
+    <value>{0} minute ago</value>
+  </data>
+  <data name="Minute_Other_Ago">
+    <value>{0} minutes ago</value>
+  </data>
+  <data name="BrandAccessDenied">
+    <value>The requested brand is unavailable or does not match your current brand.</value>
+  </data>
+  <data name="DeviceApprovalRequired">
+    <value>This device is not approved. You can request approval from your administrator.</value>
+  </data>
+  <data name="DeviceRequestLimit">
+    <value>Device requests are pending. Please wait for your administrator’s decision.</value>
+  </data>
+  <data name="ServerError">
+    <value>Unable to complete the request.</value>
+  </data>
+  <data name="AuthenticationFailed">
+    <value>Unable to authenticate the request.</value>
+  </data>
+  <data name="HttpsRequired">
+    <value>Use HTTPS for mobile API requests.</value>
+  </data>
+  <data name="SessionInvalid">
+    <value>Sign in again. The session is missing, expired, or revoked.</value>
+  </data>
+  <data name="InvalidRequest">
+    <value>Please check the submitted information.</value>
+  </data>
+  <data name="PageIndex">
+    <value>Page number must be greater than zero.</value>
+  </data>
+  <data name="PageSize">
+    <value>Page size must be between 1 and 200.</value>
+  </data>
+  <data name="PageOffset">
+    <value>The requested page exceeds the supported offset.</value>
+  </data>
+  <data name="SearchUnsupported">
+    <value>Search is unavailable for this request.</value>
+  </data>
+  <data name="Required">
+    <value>This value is required.</value>
+  </data>
+  <data name="FilterUnsupported">
+    <value>Unsupported filter field, operator or value.</value>
+  </data>
+  <data name="SortUnsupported">
+    <value>Unsupported sort field or direction.</value>
+  </data>
+  <data name="UserId">
+    <value>User ID must be greater than zero.</value>
+  </data>
+  <data name="SignedDocumentRequired">
+    <value>A signed document is required.</value>
+  </data>
+  <data name="NoSignatures">
+    <value>No signatures were found in the document.</value>
+  </data>
+  <data name="PartialSignature">
+    <value>Signature ‘{0}’ does not cover the whole document.</value>
+  </data>
+  <data name="InvalidSignature">
+    <value>Signature ‘{0}’ is invalid.</value>
+  </data>
+  <data name="InvalidCertificate">
+    <value>The certificate for ‘{0}’ was invalid at signing time.</value>
+  </data>
+  <data name="VerificationError">
+    <value>Unable to verify the signature.</value>
+  </data>
+  <data name="DocumentRequired">
+    <value>A nonempty document is required.</value>
+  </data>
+  <data name="HashError">
+    <value>Unable to calculate the document hash.</value>
+  </data>
+  <data name="TooManyRequests">
+    <value>Too many requests. Please try again later.</value>
+  </data>
+</root>

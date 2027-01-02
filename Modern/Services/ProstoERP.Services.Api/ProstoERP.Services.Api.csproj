@@ -6,6 +6,7 @@
   <ItemGroup>
     <ProjectReference Include="../../Framework/ProstoERP.Framework.Common/ProstoERP.Framework.Common.csproj" />
     <ProjectReference Include="../../Framework/ProstoERP.Framework.Data/ProstoERP.Framework.Data.csproj" />
+    <ProjectReference Include="../../Modules/ProstoERP.Modules.Content/ProstoERP.Modules.Content.csproj" />
     <ProjectReference Include="../../Modules/ProstoERP.Modules.SystemManagement/ProstoERP.Modules.SystemManagement.csproj" />
     <ProjectReference Include="../../Orchestration/ProstoERP.Orchestration.ServiceDefaults/ProstoERP.Orchestration.ServiceDefaults.csproj" />
   </ItemGroup>

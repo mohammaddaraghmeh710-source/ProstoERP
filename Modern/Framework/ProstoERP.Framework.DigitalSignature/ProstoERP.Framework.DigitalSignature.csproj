@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="itext7" />
+    <PackageReference Include="itext7.bouncy-castle-adapter" />
+    <PackageReference Include="BouncyCastle.Cryptography" />
+    <ProjectReference Include="../../Contracts/ProstoERP.Contracts.Common/ProstoERP.Contracts.Common.csproj" />
+  </ItemGroup>
+</Project>

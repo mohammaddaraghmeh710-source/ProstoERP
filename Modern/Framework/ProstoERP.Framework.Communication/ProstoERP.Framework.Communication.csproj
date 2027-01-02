@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Scrutor" />
+    <PackageReference Include="RabbitMQ.Client" />
+    <ProjectReference Include="../../Contracts/ProstoERP.Contracts.Common/ProstoERP.Contracts.Common.csproj" />
+  </ItemGroup>
+</Project>
