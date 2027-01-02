@@ -6,7 +6,7 @@ The .NET 11 solution adapts MOE's 17 Framework project areas to ProstoERP. Reuse
 | --- | --- |
 | Common, Data | API localization, validation filters, module discovery, security helpers, optional rate limiting, EF contexts, grid queries and units of work |
 | ApiClient, HttpClient | Typed Refit client for information pages and the outgoing language handler. Register with AddProstoApiClient and supply the trusted API URL and caller authorization explicitly. |
-| Communication | Awaited scoped delivery via `ScopedEsbClient` for owner-managed snapshots, scoped subscriptions, an in-memory queue and optional RabbitMQ. In-memory delivery can drop events under load. Configure durable delivery, failure handling and idempotency before using it for business synchronization. |
+| Communication | MOE-style explicit `SubscribeToEvent<TEvent>()` subscriptions through the host bus builder. The singleton `ScopedEsbClient` awaits all handler scopes for owner-managed snapshots. The existing in-memory queue and optional RabbitMQ are available. In-memory delivery can drop events under load. Configure durable delivery, failure handling and idempotency before using it for business synchronization. |
 | Email, Sms, SignalRClients, ReCaptcha | SMTP, SMS abstractions, notifications and optional verification. No SMS gateway is configured. |
 | Storage, StringUtils, QrCode | File storage, formatting and QR generation |
 | Docs, Pdf, Spreadsheet, Templates | Pandoc, HTML to PDF conversion, spreadsheets, resource-backed templates and layouts |

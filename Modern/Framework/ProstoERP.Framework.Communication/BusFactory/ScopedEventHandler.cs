@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using ProstoERP.Contracts.Common.Interfaces;
 using ProstoERP.Framework.Communication.Interfaces;
@@ -18,7 +17,7 @@ internal sealed class ScopedEventHandler<TEvent> : IEventHandler<TEvent> where T
 
     public async Task HandleAsync(TEvent @event)
     {
-        using var scope = _services.CreateScope();
+        await using var scope = _services.CreateAsyncScope();
         await _resolve(scope.ServiceProvider).HandleAsync(@event);
     }
 }

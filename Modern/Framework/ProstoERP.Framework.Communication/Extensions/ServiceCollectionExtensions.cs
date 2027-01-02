@@ -19,6 +19,12 @@ public static class ServiceCollectionExtensions
     //     return services;
     // }
 
+    public static IServiceCollection AddScopedEsbClient(this IServiceCollection services)
+    {
+        services.AddSingleton<IESBClient, ScopedEsbClient>();
+        return services;
+    }
+
     public static IServiceCollection AddInMemoryClient(this IServiceCollection services)
     {
         // Bound from the "InMemoryBus" section of appsettings.json (MaxConcurrency defaults to 50).

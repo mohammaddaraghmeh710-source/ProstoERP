@@ -1,32 +1,42 @@
-using Microsoft.Extensions.DependencyInjection;
+using System.Collections.Concurrent;
 using ProstoERP.Contracts.Common.Interfaces;
 using ProstoERP.Framework.Communication.Interfaces;
 
 namespace ProstoERP.Framework.Communication;
 
-// Each message uses a fresh scope. Acknowledgement requires every subscribed handler to complete.
-public sealed class ScopedEsbClient(IServiceScopeFactory scopes) : IESBClient
+// The host subscribes scoped handler proxies through BusBuilder.
+// Delivery completes only after all consumers acknowledge the event.
+public sealed class ScopedEsbClient : IESBClient
 {
-    private readonly Dictionary<Type, List<object>> _subscriptions = [];
+    private readonly ConcurrentDictionary<Type, List<object>> _subscriptions = new();
 
     public async Task ProduceAsync<T>(T value) where T : IEvent
     {
-        await using var scope = scopes.CreateAsyncScope();
-        var handlers = scope.ServiceProvider.GetServices<IEventHandler<T>>().ToList();
-        if (_subscriptions.TryGetValue(typeof(T), out var additional))
-            handlers.AddRange(additional.Cast<IEventHandler<T>>());
-        if (handlers.Count == 0)
+        if (!_subscriptions.TryGetValue(typeof(T), out var subscribers))
             throw new InvalidOperationException(typeof(T).FullName);
 
-        foreach (var handler in handlers.Distinct())
-            await handler.HandleAsync(value);
+        IEventHandler<T>[] handlers;
+        lock (subscribers)
+            handlers = subscribers.Cast<IEventHandler<T>>().ToArray();
+
+        if (handlers.Length == 0)
+            throw new InvalidOperationException(typeof(T).FullName);
+
+        await Task.WhenAll(handlers.Select(handler => InvokeAsync(handler, value)));
     }
 
     public Task WithEventHandlerAsync<T>(IEventHandler<T> handler) where T : IEvent
     {
-        if (!_subscriptions.TryGetValue(typeof(T), out var handlers))
-            _subscriptions[typeof(T)] = handlers = [];
-        handlers.Add(handler);
+        var subscribers = _subscriptions.GetOrAdd(typeof(T), _ => []);
+        lock (subscribers)
+        {
+            if (!subscribers.Contains(handler))
+                subscribers.Add(handler);
+        }
+
         return Task.CompletedTask;
     }
+
+    private static async Task InvokeAsync<T>(IEventHandler<T> handler, T value) where T : IEvent =>
+        await handler.HandleAsync(value);
 }

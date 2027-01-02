@@ -1,3 +1,6 @@
+using ProstoERP.Contracts.SystemManagement.Events.Lookup;
+using ProstoERP.Framework.Communication.BusFactory;
+using ProstoERP.Framework.Communication.Extensions;
 using ProstoERP.Framework.Common.Api;
 using ProstoERP.Contracts.Common.Resources.Shared;
 using ProstoERP.Framework.Common.Extensions;
@@ -36,7 +39,14 @@ builder.Services.AddOpenApi();
 var moduleAssemblies = builder.AddAllModules();
 builder.Services.AddProstoData(builder.Configuration, moduleAssemblies);
 
-var app = builder.Build();
+builder.Services.AddScopedEsbClient();
+var busBuilder = BusFactory.CreateHostBuilder(builder).CreateBusBuilder()
+    .SubscribeToEvent<BrandEvent>()
+    .SubscribeToEvent<UserTypeEvent>()
+    .SubscribeToEvent<PublishModeEvent>()
+    .SubscribeToEvent<AudienceEvent>();
+
+var app = busBuilder.Build();
 app.UseRequestLocalization(options =>
 {
     options.SetDefaultCulture("ar").AddSupportedCultures("ar", "en").AddSupportedUICultures("ar", "en");

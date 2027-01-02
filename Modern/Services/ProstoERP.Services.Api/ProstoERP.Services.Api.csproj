@@ -4,6 +4,8 @@
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="../../Contracts/ProstoERP.Contracts.SystemManagement/ProstoERP.Contracts.SystemManagement.csproj" />
+    <ProjectReference Include="../../Framework/ProstoERP.Framework.Communication/ProstoERP.Framework.Communication.csproj" />
     <ProjectReference Include="../../Framework/ProstoERP.Framework.Common/ProstoERP.Framework.Common.csproj" />
     <ProjectReference Include="../../Framework/ProstoERP.Framework.Data/ProstoERP.Framework.Data.csproj" />
     <ProjectReference Include="../../Modules/ProstoERP.Modules.Content/ProstoERP.Modules.Content.csproj" />

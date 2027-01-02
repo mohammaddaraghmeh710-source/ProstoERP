@@ -8,8 +8,6 @@ using ProstoERP.Contracts.Common.Interfaces;
 using ProstoERP.Contracts.SystemManagement.Contracts.Lookup;
 using ProstoERP.Contracts.SystemManagement.Enums;
 using ProstoERP.Contracts.SystemManagement.Events.Lookup;
-using ProstoERP.Framework.Communication;
-using ProstoERP.Framework.Communication.Interfaces;
 using ProstoERP.Modules.SystemManagement.Core.Entities.Audiences;
 using ProstoERP.Modules.SystemManagement.Core.Entities.Brands;
 using ProstoERP.Modules.SystemManagement.Core.Entities.PublishModes;
@@ -26,7 +24,6 @@ public sealed class Startup : IModularStartup
 {
     public void ConfigureServices(IServiceCollection services, IConfiguration configuration)
     {
-        services.AddScoped<IESBClient, ScopedEsbClient>();
         services.AddScoped<ISystemManagementUnitOfWork, SystemManagementUnitOfWork>();
         services.AddScoped<ISystemManagementReadOnlyUnitOfWork, SystemManagementReadOnlyUnitOfWork>();
         services.AddScoped<ILookupPublisher, LookupPublisher<Brand, int, BrandDetail, BrandEvent>>();

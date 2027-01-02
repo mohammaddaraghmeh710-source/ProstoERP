@@ -29,7 +29,7 @@ Extend an existing owner when possible. Introduce a module for a distinct busine
 |---|---|
 | `Contracts/ProstoERP.Contracts.<Name>` | Shared requests, responses, DTOs, events, enums, identifiers and FluentValidation validators. Keep persistence and workflow execution outside Contracts. |
 | `Modules/ProstoERP.Modules.<Name>/Core` | Domain entities, value types and business invariants. |
-| `Endpoints` | Minimal API routes, binding, authorization requirements, input handling and HTTP responses. |
+| `Endpoints` | Minimal API route declarations, parameter binding, filter and authorization registration, service calls and HTTP response delegation. |
 | `Services` | Orchestrate validated operations, mapper calls, repositories, transactions and event publication. Keep module-local service interfaces here. |
 | `Core/Mapping/MappingProfile.cs` | One MagicMapper profile per module with mappings. Apply the module’s `IMapTo<T>` registrations under R11. |
 | `Persistence` | Repositories, Units of Work and procedure adapters. Entity model configuration belongs to the modular provider under R09. |
@@ -72,12 +72,12 @@ Keep one active owner for background side effects. Before replacing a legacy wor
 ### R04 — Register every shared data type
 
 1. Identify the owner and every consumer. Define a new named event in the owner's Contracts project for each newly shared business data type. Reuse its registered event when adding a consumer of that same data.
-2. Register the event and publisher with Framework communication infrastructure. Register a handler in every consuming module and verify that startup actually wires each subscription. A class declaration alone is insufficient.
+2. Register the event and publisher with Framework communication infrastructure. Register a handler in every consuming module and explicitly subscribe to each shared event once in the API host using MOE’s `BusFactory.CreateHostBuilder(builder).CreateBusBuilder().SubscribeToEvent<TEvent>()` chain, followed by `Build()`. Register the singleton ESB in the host. Resolve subscriptions from the live application provider and create a fresh dependency injection scope for each handler invocation. Verify that startup actually wires each subscription. A class declaration alone is insufficient.
 3. Cover creation, updates, activation, deactivation and deletion as applicable. Include a stable entity ID, scope, event ID, change kind and revision so consumers can reject stale or duplicate deliveries.
 4. Coordinate publication with the owner's transaction. Prevent events for rolled-back writes and provide durable recovery for failed delivery. Make local updates idempotent. Define retry, initial synchronization, replay and reconciliation procedures.
 5. Verify delivery to every consumer, including duplicates, out-of-order changes and deletion. Confirm that replay cannot revive deleted records or leak data across brands.
 
-SystemManagement owns Brand, UserType, PublishMode and Audience. Its [startup](../Modules/ProstoERP.Modules.SystemManagement/Startup.cs) registers four typed publishers. [Content](../Modules/ProstoERP.Modules.Content/Startup.cs) registers a handler for each event. It stores its own lookup projections and references them through local foreign keys.
+SystemManagement owns Brand, UserType, PublishMode and Audience. Its [startup](../Modules/ProstoERP.Modules.SystemManagement/Startup.cs) registers four typed publishers. [Content](../Modules/ProstoERP.Modules.Content/Startup.cs) registers a handler for each event. It stores its own lookup projections and references them through local foreign keys. The [API host](../Services/ProstoERP.Services.Api/Program.cs) subscribes to all four events. When adding another module that needs an already shared entity, register its local handler in that module and reuse the existing host subscription. Replay the owner snapshots to initialize that consumer.
 
 ### R05 — React MVVM and Framework HTTP clients
 
@@ -255,7 +255,7 @@ Use the module profile and entity mapping discovery under R11. Select the displa
 
 Place each event and detail event in its own file under the owner’s `Events/Lookup`. Register each shared catalog and publisher. Include stable identity, scope, activation, deletion, revision, event ID, relevant catalog fields and localized details. Increment the owner revision for translation-only edits too.
 
-Commit the pending revision with the change. Use `IESBClient.ProduceAsync` and acknowledge only after every handler succeeds for that revision. Preserve pending work on failure. Retry in a fresh scope or on a later owner commit. Follow [lookup synchronization](INFORMATION_PAGES.md#lookup-synchronization) for initial sync and reconciliation. Registration alone must never access the database.
+Commit the pending revision with the change. Use `IESBClient.ProduceAsync` and acknowledge only after every handler succeeds for that revision. The internal `ScopedEsbClient` uses MOE’s explicit host subscriptions with awaited delivery so handler failures propagate to the pending-revision publisher. The existing in-memory queue is available for workloads with suitable delivery requirements. Preserve pending work on failure. Retry in a fresh scope or on a later owner commit. Follow [lookup synchronization](INFORMATION_PAGES.md#lookup-synchronization) for initial sync and reconciliation. Registration alone must never access the database.
 
 ### R26 — Consumer lookup handlers
 
@@ -263,7 +263,7 @@ Use `Handlers/SystemManagement/Lookup` in each consumer. Each handler implements
 
 ### R27 — Lookup services and endpoints
 
-Keep implementations in `Services/Lookup`, their interfaces in `Services/Lookup/Interfaces` and modular routes in `Endpoints/Lookup`. Use scoped dependencies and stateless endpoints. Separate read-only and write repositories. Validate before calling services and authorize before resolving database-backed services.
+Keep implementations in `Services/Lookup`, their interfaces in `Services/Lookup/Interfaces` and modular routes in `Endpoints/Lookup`. Use scoped dependencies and stateless endpoints. Endpoint files contain only route registration, binding, filter registration and delegation to a service and HTTP response helper. Put permission evaluation in reusable authorization filters, request validation in Contracts and workflow logic in services. Keep data access in repositories and Units of Work. Separate read-only and write repositories. Validate before calling services and authorize before resolving database-backed services.
 
 [SystemManagement routes](../Modules/ProstoERP.Modules.SystemManagement/Endpoints/Lookup/LookupEndpoints.cs) use `/SystemManagementApi/{catalog}`. Require a server-authenticated Portal identity with a name identifier and the matching global `SystemManagement.{catalog}.Read` or `.Write` permission. Never derive authorization from headers, submitted IDs or mobile sessions. The host has no portal sign-in provider yet. Leave these routes closed until the trusted identity, scope and database rollout are verified. Fixed enum catalogs expose only reads.
 

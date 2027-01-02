@@ -26,6 +26,7 @@ namespace ProstoERP.Framework.Communication.BusFactory;
 public class BusBuilder
 {
     private readonly List<Action<IServiceProvider>> _subscriptions = new();
+    private readonly HashSet<Type> _internalEvents = new();
     private readonly WebApplicationBuilder _webHost;
 
     public BusBuilder(WebApplicationBuilder webHost)
@@ -35,13 +36,18 @@ public class BusBuilder
 
     public BusBuilder SubscribeToEvent<TEvent>() where TEvent : IEvent
     {
+        if (!_internalEvents.Add(typeof(TEvent)))
+            return this;
+
         _subscriptions.Add(services =>
         {
-            var bus = services.GetService<IESBClient>();
-            if (bus == null) return;
+            var bus = services.GetRequiredService<IESBClient>();
+            var handlers = BuildHandlers<TEvent>(services);
+            if (handlers.Count == 0)
+                throw new InvalidOperationException(typeof(TEvent).FullName);
 
-            foreach (var handler in BuildHandlers<TEvent>(services))
-                bus.WithEventHandlerAsync(handler);
+            foreach (var handler in handlers)
+                bus.WithEventHandlerAsync(handler).GetAwaiter().GetResult();
         });
 
         return this;
