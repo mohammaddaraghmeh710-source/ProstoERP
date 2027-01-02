@@ -7,5 +7,5 @@ namespace ProstoERP.Contracts.Common.Interfaces;
 public interface IModularStartup
 {
     void ConfigureServices(IServiceCollection services, IConfiguration configuration);
-    void Configure(WebApplication app);
+    void Configure(WebApplication app) { }
 }

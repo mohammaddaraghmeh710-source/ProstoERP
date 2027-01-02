@@ -1,9 +1,9 @@
-using ProstoERP.Contracts.Content.InformationPages;
-using ProstoERP.Modules.Content.Core;
+using ProstoERP.Contracts.Content.Contracts.InformationPage.Request;
+using ProstoERP.Modules.Content.Persistence.Legacy;
 
 namespace ProstoERP.Modules.Content.Persistence.Interfaces;
 
 internal interface IInformationPagesRepository
 {
-    Task<IReadOnlyList<InformationPage>> GetVisibleAsync(InformationPagesRequest request, CancellationToken token);
+    Task<IReadOnlyList<InformationPageRow>> GetVisibleAsync(InformationPagesRequest request, CancellationToken token);
 }

@@ -29,6 +29,14 @@ public static class ModuleExtensions
                 throw new InvalidOperationException($"{startup.FullName} must implement IModularStartup.");
 
             instance.ConfigureServices(builder.Services, builder.Configuration);
+            foreach (var endpoint in assembly.GetTypes()
+                         .Where(type => type.IsClass && !type.IsAbstract && !type.ContainsGenericParameters
+                             && typeof(IModularEndpoint).IsAssignableFrom(type))
+                         .OrderBy(type => type.FullName, StringComparer.Ordinal))
+            {
+                builder.Services.AddSingleton(typeof(IModularEndpoint), endpoint);
+            }
+
             builder.Services.AddSingleton(instance);
         }
 
@@ -46,5 +54,8 @@ public static class ModuleExtensions
             module.Configure(app);
             app.Logger.LogInformation("Registered {Module}", module.GetType().Namespace);
         }
+
+        foreach (var endpoint in app.Services.GetServices<IModularEndpoint>())
+            endpoint.ConfigureEndpoint(app);
     }
 }

@@ -4,21 +4,26 @@ using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using ProstoERP.Contracts.Common.Mobile;
 
 namespace ProstoERP.Framework.Common.Mobile;
 
-public sealed class EmployeeSessionFilter(IConfiguration configuration, ILogger<EmployeeSessionFilter> logger)
+public sealed class EmployeeSessionFilter(IOptions<MobileApiOptions> options, ILogger<EmployeeSessionFilter> logger)
     : IEndpointFilter
 {
     public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext invocation, EndpointFilterDelegate next)
     {
         var http = invocation.HttpContext;
-        http.Response.Headers.CacheControl = "private, no-store";
-        if (!http.Request.IsHttps && !configuration.GetValue<bool>("MobileApi:AllowHttp"))
+        // Run after the exception middleware's cache callback, including on error responses.
+        http.Response.OnStarting(() =>
+        {
+            http.Response.Headers.CacheControl = "private, no-store";
+            return Task.CompletedTask;
+        });
+        if (!http.Request.IsHttps && !options.Value.AllowHttp)
             return MobileResponse.Error(403, "HTTPS_REQUIRED", SharedResource.HttpsRequired);
 
         var hash = GetTokenHash(http.Request);
@@ -28,12 +33,8 @@ public sealed class EmployeeSessionFilter(IConfiguration configuration, ILogger<
         EmployeeSession? session;
         try
         {
-            var idleMinutes = configuration.GetValue("MobileApi:IdleMinutes", 480);
-            if (idleMinutes is < 1 or > 525600)
-                throw new InvalidOperationException("Invalid MobileApi:IdleMinutes.");
-
             var store = http.RequestServices.GetRequiredService<IEmployeeSessionStore>();
-            session = await store.AuthenticateAsync(hash, idleMinutes, http.RequestAborted);
+            session = await store.AuthenticateAsync(hash, options.Value.IdleMinutes, http.RequestAborted);
         }
         catch (Exception ex) when (!http.RequestAborted.IsCancellationRequested)
         {

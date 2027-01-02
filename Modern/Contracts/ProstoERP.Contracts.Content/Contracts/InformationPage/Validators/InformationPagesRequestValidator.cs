@@ -1,8 +1,9 @@
-using ProstoERP.Contracts.Common.Resources.Shared;
 using FluentValidation;
 using ProstoERP.Contracts.Common.Contracts.Data.Validators;
+using ProstoERP.Contracts.Common.Resources.Shared;
+using ProstoERP.Contracts.Content.Contracts.InformationPage.Request;
 
-namespace ProstoERP.Contracts.Content.InformationPages.Validators;
+namespace ProstoERP.Contracts.Content.Contracts.InformationPage.Validators;
 
 public sealed class InformationPagesRequestValidator : AbstractValidator<InformationPagesRequest>
 {

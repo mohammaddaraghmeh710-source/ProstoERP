@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 using ProstoERP.Contracts.Common.Mobile;
 
-namespace ProstoERP.Contracts.Content.InformationPages;
+namespace ProstoERP.Contracts.Content.Contracts.InformationPage.Response;
 
 public sealed record InformationPagesResponse(
     [property: JsonPropertyName("Data")] IReadOnlyList<InformationPageResponse> Data,

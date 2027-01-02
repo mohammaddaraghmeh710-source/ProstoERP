@@ -1,4 +1,4 @@
-using ProstoERP.Contracts.Content.InformationPages;
+using ProstoERP.Contracts.Content.Contracts.InformationPage.Response;
 using Refit;
 
 namespace ProstoERP.Framework.ApiClient.Services;

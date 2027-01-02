@@ -1,6 +1,6 @@
 # Modern Framework
 
-The .NET 11 solution adapts MOE's 17 Framework project areas to ProstoERP. Reuse the shared implementation before adding a helper. See [R01–R12](ARCHITECTURE_RULES.md#mandatory-feature-rules).
+The .NET 11 solution adapts MOE's 17 Framework project areas to ProstoERP. Reuse the shared implementation before adding a helper. See [R01–R18](ARCHITECTURE_RULES.md#mandatory-feature-rules).
 
 | Projects | Responsibility |
 | --- | --- |

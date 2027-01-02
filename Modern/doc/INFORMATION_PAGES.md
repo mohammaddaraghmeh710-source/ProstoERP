@@ -1,16 +1,42 @@
-# Phase 3 — Employee Information Pages
+# Employee Information Pages compatibility checkpoint
 
-The pilot implements the employee JSON route `GET /api/Get_InfoPages`. It leaves existing traffic on Web API 2. The customer reader and administrator preview have separate authorization paths and remain in the legacy portal.
+Phase 3 remains paused. The existing pilot implements the employee JSON route `GET /api/Get_InfoPages`. It leaves existing traffic on Web API 2. The customer reader and administrator preview have separate authorization paths and remain in the legacy portal.
 
 ## Execution path
 
 1. [EmployeeSessionFilter](../Framework/ProstoERP.Framework.Common/Mobile/EmployeeSessionFilter.cs) requires HTTPS by default, checks the canonical bearer token and supplies its 32-byte hash to the [legacy session adapter](../Services/ProstoERP.Services.Api/Persistence/LegacyEmployeeSessionStore.cs). Avoid sending real tokens over the HTTP development profile. The legacy compatibility setting `MobileApi:AllowHttp` defaults to false. The default idle interval is 480 minutes.
 2. The write connection executes [dbo.MobileApi_Authenticate](../../Database/Mobile_API/006_DeviceAccess.sql#L212). It refreshes the idle expiry and last-seen timestamp. This GET therefore has a side effect. Do not shadow live requests. The deployed procedure must enforce employee, approved-device, revocation, expiry and password-change checks.
-3. [The endpoint](../Modules/ProstoERP.Modules.Content/Endpoints/InformationPagesEndpoints.cs) maps the authenticated session to the [Contracts request](../Contracts/ProstoERP.Contracts.Content/InformationPages/InformationPagesRequest.cs) via MagicMapper. The request filter runs FluentValidation before resolving the service. Caller-provided identity, brand and paging parameters are ignored.
+3. [The endpoint](../Modules/ProstoERP.Modules.Content/Endpoints/InformationPageEndpoint.cs) uses [MapEmployeeGet](../Framework/ProstoERP.Framework.Common/Mobile/EmployeeEndpointExtensions.cs) to map the authenticated session to the [Contracts request](../Contracts/ProstoERP.Contracts.Content/Contracts/InformationPage/Request/InformationPagesRequest.cs) via MagicMapper. The request filter runs FluentValidation before resolving the [legacy adapter](../Modules/ProstoERP.Modules.Content/Services/InformationPage/LegacyInformationPageAdapter.cs). Caller-provided identity, brand and paging parameters are ignored.
 4. Content uses its read-only Unit of Work and [repository](../Modules/ProstoERP.Modules.Content/Persistence/Repositories/InformationPagesRepository.cs). [dbo.MobileApi_InfoPages](../../Database/Mobile_API/002_Procedures.sql#L69) takes only the authenticated actor ID. The procedure owns brand, active role, deletion, publication and time-window checks. Both connections must see the same current authorization data. Do not route permission-sensitive reads to a lagging replica.
-5. The reader preserves the first result set's order and associates effective role IDs from the second result by PageID. Missing audience results fail closed. The [mapping profile](../Modules/ProstoERP.Modules.Content/Mappings/InformationPagesProfile.cs) maps rows to the public contract. The response retains Success, Count, Data, Session, bilingual column names, nulls and UTC timestamps.
+5. The [legacy reader](../Modules/ProstoERP.Modules.Content/Persistence/Legacy/InformationPagesLegacyReader.cs) preserves the first result set's order and associates effective role IDs from the second result by PageID. Missing audience results fail closed. The [mapping profile](../Modules/ProstoERP.Modules.Content/Core/Mapping/MappingProfile.cs) maps persistence rows to response items and combines the list and authenticated session into the public envelope. The response retains Success, Count, Data, Session, bilingual column names, nulls and UTC timestamps.
+6. The [employee exception handler](../Services/ProstoERP.Services.Api/Mobile/EmployeeExceptionHandler.cs) preserves the localized error envelope after authentication. The session filter handles authentication failures and applies private, no-store caching to both success and error responses.
 
 The request derives from DataGridRequest. This legacy list returns the full authorized result from SQL, so the generic default page size is never applied. There is no new client-controlled grid or cross-module data replica. The compatibility adapter reuses the existing stored procedure without adding SQL joins. If ownership later splits, use registered events to synchronize shared records under R03 and R04.
+
+## Modern paged query
+
+[InformationPageService.GetAllAsync](../Modules/ProstoERP.Modules.Content/Services/InformationPage/InformationPageService.cs) is internal and has no HTTP route. It uses the generic read-only repository and returns `BaseResponse<PagedResult<InformationPageContentResponse>>`. The [grid request](../Contracts/ProstoERP.Contracts.Content/Contracts/InformationPage/Request/InformationPageGridRequest.cs) derives from `DataGridRequest`. Its [Contracts validator](../Contracts/ProstoERP.Contracts.Content/Contracts/InformationPage/Validators/InformationPageGridRequestValidator.cs) allows sorting by Id, ItemOrder or localized Title and filtering by an exact nonnegative ItemOrder. Search covers the current translation’s title, summary and details. Default order is ItemOrder then Id.
+
+Before exposing this query, validate the request through the shared filter and resolve [EmployeePageAccess](../Modules/ProstoERP.Modules.Content/Services/InformationPage/EmployeePageAccess.cs) from the authenticated employee’s verified active brand and user type. The current mobile session alone does not supply that membership. Never bind these IDs from the grid. Verify revocation freshness, active role and brand state and permission to view the returned assignment lists. The role 1 override affects role filtering only. Publication, schedule, employee audience, brand, locale and soft deletion still apply. The clock is sampled once per query. The start is inclusive and the end exclusive.
+
+The target query must remain disconnected from the mobile route until database, authorization and client-contract checks are complete.
+
+## Target EF model
+
+These mappings describe a proposed `Content` schema. No tables or migrations have been created. Both contexts discover the model through the existing module provider scan. The existing repository still calls `dbo.MobileApi_InfoPages`.
+
+| Entity | Target table and primary key | Responsibility |
+|---|---|---|
+| [InformationPage](../Modules/ProstoERP.Modules.Content/Core/Entities/InformationPageEntity/InformationPage.cs) | `Content.InformationPages (Id)` | Integer identity, unique object key, ordering, publication window, audience, version, access revision and audit fields |
+| [InformationPageDetail](../Modules/ProstoERP.Modules.Content/Core/Entities/InformationPageEntity/InformationPageDetail.cs) | `Content.InformationPageDetails (InformationPageId, Locale)` | Normalized locale, Unicode title up to 250 characters, summary up to 2,000 and full-length details |
+| [InformationPageBrand](../Modules/ProstoERP.Modules.Content/Core/Entities/InformationPageEntity/InformationPageBrand.cs) | `Content.InformationPageBrands (InformationPageId, BrandId)` | Explicit brand assignments |
+| [InformationPageRole](../Modules/ProstoERP.Modules.Content/Core/Entities/InformationPageEntity/InformationPageRole.cs) | `Content.InformationPageRoles (InformationPageId, UserTypeId)` | Explicit legacy user-type assignments |
+
+All four entities use soft-delete filters. Children also exclude deleted parents. Locale filtering applies to translations only. Object keys and assignment soft-delete flags are additions to the legacy design. The common audit fields retain integer actor IDs through conversion. Supply UTC schedule values and preserve UTC audit timestamps at second precision. Future writes must maintain both revision counters and provide the required creation audit values.
+
+The [normalized response](../Contracts/ProstoERP.Contracts.Content/Contracts/InformationPage/Response/InformationPageContentResponse.cs) exposes the loaded translations and assignments. The legacy response keeps both languages and the effective user types computed by SQL. Never use explicit links alone to grant access. Customer assignments, history, access logs and authorization changes remain outside this model update.
+
+Before a separately approved transition, reconcile source page IDs, generate stable object keys, and backfill one translation each for `ar` and `en`. Verify both texts, order, schedules, audit fields, version and access revisions, and explicit brand and role links. Compare effective permissions independently. Keep the existing procedure as the read path until parity is established. Preserve the original tables and restore the legacy route on rollback before allowing new writes.
 
 ## Verification and cutover gates
 

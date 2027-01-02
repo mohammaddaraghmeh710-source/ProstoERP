@@ -34,9 +34,15 @@ public static class GridQuery
             };
         }
 
+        ordered ??= definition.OrderBy?.Invoke(query);
         return ordered?.ThenBy(definition.UniqueKey) ?? query.OrderBy(definition.UniqueKey);
     }
 
-    public static IQueryable<TEntity> Page<TEntity>(this IOrderedQueryable<TEntity> query, DataGridRequest request) =>
-        query.Skip(checked((request.PageIndex - 1) * request.PageSize)).Take(request.PageSize);
+    public static IQueryable<TEntity> Page<TEntity>(this IOrderedQueryable<TEntity> query, DataGridRequest request)
+    {
+        if (request.PageIndex < 1 || request.PageSize is < 1 or > DataGridRequest.MaxPageSize)
+            throw new ArgumentOutOfRangeException(nameof(request));
+
+        return query.Skip(checked((request.PageIndex - 1) * request.PageSize)).Take(request.PageSize);
+    }
 }

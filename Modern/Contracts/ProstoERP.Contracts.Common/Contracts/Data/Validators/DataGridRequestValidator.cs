@@ -11,7 +11,7 @@ public class DataGridRequestValidator : AbstractValidator<DataGridRequest>
         bool supportsSearch)
     {
         RuleFor(x => x.PageIndex).GreaterThan(0).WithMessage(_ => SharedResource.PageIndex);
-        RuleFor(x => x.PageSize).InclusiveBetween(1, 200).WithMessage(_ => SharedResource.PageSize);
+        RuleFor(x => x.PageSize).InclusiveBetween(1, DataGridRequest.MaxPageSize).WithMessage(_ => SharedResource.PageSize);
         RuleFor(x => x.PageIndex)
             .Must((request, index) => ((long)index - 1) * request.PageSize <= int.MaxValue)
             .WithMessage(_ => SharedResource.PageOffset);

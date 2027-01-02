@@ -4,7 +4,7 @@
 
 ## Configuration and boundaries
 
-Use an isolated restored SQL Server database and supply both settings to the **API process** through environment variables or an approved secret provider. When using Aspire, ensure the API resource receives both values. No credentials belong in source control.
+The API [declares both connection keys](../Services/ProstoERP.Services.Api/appsettings.json) with blank values. For approved database checks, use an isolated restored SQL Server database and supply both settings to the **API process** through environment variables or an approved secret provider. In Development, the [local override file](../README.md#api-configuration) also accepts `ConnectionStrings` with keys `ProstoERPDbContext` and `ProstoERPReadOnlyDbContext`. When using Aspire, ensure the API resource receives both values. No credentials belong in source control.
 
 | Environment variable | Scope |
 |---|---|
@@ -20,7 +20,7 @@ The first access to a missing connection fails with the configuration key. The r
 3. Use the write Unit of Work for mutations. ExecuteAsync opens a transaction at the requested isolation level and saves and commits on successful completion. Throw on failure to trigger rollback through disposal. A returned failure object still counts as normal completion. Avoid nested transactions and implicit retries. Preserve legacy application locks and idempotency keys.
 4. Wrap stored procedures in module-specific methods with a constant schema-qualified name and typed SqlParameter values. The [adapter](../Framework/ProstoERP.Framework.Data/Persistence/Repositories/StoredProcedure.cs) reuses the current EF transaction. Consume all result sets within the callback using NextResultAsync and the cancellation token. Preserve parameter sizes, null handling and output semantics.
 5. For grids, derive the feature request from DataGridRequest. In the feature Contracts validator include DataGridRequestValidator with the permitted field/operator/value combinations, sort names and search policy. Register the concrete IValidator and attach ValidateRequest to the endpoint before dispatch. Preserve established error envelopes when adapting legacy endpoints.
-6. Define matching SQL-translatable expressions in GridDefinition. Apply the authenticated scope before GetPageAsync or Export. Use a unique tie-breaker. The shared query counts filtered rows before paging and exports the filtered set without pagination. The current shared page size limit is 200. Preserve existing client contracts when introducing an adapter.
+6. Define matching SQL-translatable expressions in GridDefinition. Pass a server-owned predicate to GetByIncludePagedResult or Export. Use the typed repositories on the module’s Units of Work under [R14–R18](ARCHITECTURE_RULES.md#mandatory-feature-rules). Use a unique tie-breaker. The shared query counts filtered rows before paging and exports the filtered set without pagination. The current shared page size limit is 200. Preserve existing client contracts when introducing an adapter.
 7. Supply MagicMapper profiles from the module and check SQL translation of projections. The separate AutoMapper package is forbidden. No business data crosses a module boundary through these shared contexts. Follow R03 and R04 for new shared data.
 
 ## Baseline and verification

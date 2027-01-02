@@ -10,4 +10,7 @@
     <ProjectReference Include="../../Modules/ProstoERP.Modules.SystemManagement/ProstoERP.Modules.SystemManagement.csproj" />
     <ProjectReference Include="../../Orchestration/ProstoERP.Orchestration.ServiceDefaults/ProstoERP.Orchestration.ServiceDefaults.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Update="appsettings.Local.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+  </ItemGroup>
 </Project>
